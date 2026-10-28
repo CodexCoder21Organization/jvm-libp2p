@@ -60,6 +60,12 @@ Legend:
 
 For autonomous Netty loops, another connection on the same loop, competing handshakes or queued work send computation to the shared workers. This keeps established connections responsive while a new connection is set up, including when the established connection uses another secure protocol. An isolated loop keeps computation inline; closing its other connections restores that path. Once a handshake uses the workers, subsequent computations keep their per-channel order there. Embedded channels remain synchronous on their caller-driven loops.
 
+## Multistream readiness
+
+Default multistream bindings prepare negotiation before host readiness. Starting a host opens no
+preparation connection and invokes no application callback. Each connection retains its own
+negotiation progress, framing state and timeout; closing one negotiation leaves the others usable.
+
 ## Noise algorithm preparation
 
 TCP and WebSocket hosts built with `host { ... }` prepare the configured Noise handshake and cipher algorithm

@@ -198,7 +198,6 @@ abstract class PlainNettyTransport(
             listenersToClose
                 .map { closeNettyChannelOnce(it) }
 
-
         val channelsClosed =
             channelsToClose
                 .map { closeNettyChannelOnce(it) }

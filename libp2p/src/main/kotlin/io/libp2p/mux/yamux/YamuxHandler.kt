@@ -614,10 +614,10 @@ open class YamuxHandler(
         )
         // Closing the child can settle its writes before the mux promise delivers this cause.
         child.attr(WRITE_FAILURE).set(cause)
-        if (!queuedWriteOverflowWarned) {
-            // Publish the marker before a logger callback can re-enter this connection.
+        val warn = !queuedWriteOverflowWarned
+        if (warn) {
+            // Reserve the warning before cleanup or logger callbacks can re-enter this connection.
             queuedWriteOverflowWarned = true
-            LoggerFactory.getLogger(YamuxHandler::class.java).warn(cause.message)
         } else if (suppressedQueuedWriteOverflowWarnings < Long.MAX_VALUE) {
             suppressedQueuedWriteOverflowWarnings++
         }
@@ -627,6 +627,14 @@ open class YamuxHandler(
             if (resetFailure !== cause) cause.addSuppressed(resetFailure)
         } finally {
             child.close()
+        }
+        if (warn) {
+            try {
+                LoggerFactory.getLogger(YamuxHandler::class.java).warn(cause.message)
+            } catch (loggingFailure: Exception) {
+                // Keep diagnostics on the write failure without disrupting cleanup or the pipeline.
+                if (loggingFailure !== cause) cause.addSuppressed(loggingFailure)
+            }
         }
         return cause
     }

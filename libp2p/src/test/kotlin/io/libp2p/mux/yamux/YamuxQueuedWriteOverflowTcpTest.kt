@@ -15,13 +15,6 @@ import io.netty.buffer.Unpooled
 import io.netty.channel.ChannelHandlerContext
 import io.netty.channel.ChannelOutboundHandlerAdapter
 import io.netty.channel.SimpleChannelInboundHandler
-import java.io.ByteArrayOutputStream
-import java.util.concurrent.Callable
-import java.util.concurrent.CompletableFuture
-import java.util.concurrent.CopyOnWriteArrayList
-import java.util.concurrent.ExecutionException
-import java.util.concurrent.TimeUnit
-import java.util.concurrent.atomic.AtomicBoolean
 import org.apache.logging.log4j.Level
 import org.apache.logging.log4j.LogManager
 import org.apache.logging.log4j.core.LogEvent
@@ -37,6 +30,13 @@ import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
+import java.io.ByteArrayOutputStream
+import java.util.concurrent.Callable
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.ExecutionException
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 
 class YamuxQueuedWriteOverflowTcpTest {
     @ParameterizedTest
@@ -61,7 +61,7 @@ class YamuxQueuedWriteOverflowTcpTest {
                             val bytes = ByteArray(msg.readableBytes())
                             msg.readBytes(bytes)
                             received.write(bytes)
-                            if (received.size() >= siblingPayload.size) {
+                            if (!stream.isInitiator && received.size() >= siblingPayload.size) {
                                 receivedSibling.complete(received.toByteArray())
                             }
                         }

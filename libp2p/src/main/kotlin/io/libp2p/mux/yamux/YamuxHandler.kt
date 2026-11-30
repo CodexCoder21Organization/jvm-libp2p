@@ -369,6 +369,9 @@ open class YamuxHandler(
     private var activeChildWriteBytes = 0L
     private var firstUnwritableNanos: Long? = null
     private var terminalWriteFailure: YamuxOutboundBufferExceededException? = null
+    // Child write admission and parent teardown share the connection's event loop.
+    private var queuedWriteOverflowWarned = false
+    private var suppressedQueuedWriteOverflowWarnings = 0L
 
     /**
      * Would contain GoAway error code when received, or would be completed with [ConnectionClosedException]
@@ -387,6 +390,15 @@ open class YamuxHandler(
         }
 
     override fun channelUnregistered(ctx: ChannelHandlerContext?) {
+        val suppressed = suppressedQueuedWriteOverflowWarnings
+        suppressedQueuedWriteOverflowWarnings = 0
+        if (suppressed > 0) {
+            LoggerFactory.getLogger(YamuxHandler::class.java).warn(
+                "Yamux queued write overflow warnings suppressed; " +
+                    "connection=${getChannelHandlerContext().channel().id().asLongText()}, " +
+                    "suppressedWarnings=$suppressed. Connection closed."
+            )
+        }
         streamHandlers.values.forEach { it.dispose() }
 
         if (!goAwayPromise.isDone) {
@@ -600,7 +612,13 @@ open class YamuxHandler(
         )
         // Closing the child can settle its writes before the mux promise delivers this cause.
         child.attr(WRITE_FAILURE).set(cause)
-        LoggerFactory.getLogger(YamuxHandler::class.java).warn(cause.message)
+        if (!queuedWriteOverflowWarned) {
+            // Publish the marker before a logger callback can re-enter this connection.
+            queuedWriteOverflowWarned = true
+            LoggerFactory.getLogger(YamuxHandler::class.java).warn(cause.message)
+        } else if (suppressedQueuedWriteOverflowWarnings < Long.MAX_VALUE) {
+            suppressedQueuedWriteOverflowWarnings++
+        }
         try {
             streamHandlers[child.id]?.onLocalClose(cause)
         } catch (resetFailure: Throwable) {

@@ -393,6 +393,13 @@ open class YamuxHandler(
     override fun channelUnregistered(ctx: ChannelHandlerContext?) {
         val suppressed = suppressedQueuedWriteOverflowWarnings
         suppressedQueuedWriteOverflowWarnings = 0
+        streamHandlers.values.forEach { it.dispose() }
+
+        if (!goAwayPromise.isDone) {
+            goAwayPromise.completeExceptionally(ConnectionClosedException("Connection was closed without Go Away message"))
+        }
+        super.channelUnregistered(ctx)
+        // Finish teardown and propagate unregistration before invoking a log appender.
         if (suppressed > 0) {
             LoggerFactory.getLogger(YamuxHandler::class.java).warn(
                 "Yamux queued write overflow warnings suppressed; " +
@@ -400,12 +407,6 @@ open class YamuxHandler(
                     "suppressedWarnings=$suppressed. Connection closed."
             )
         }
-        streamHandlers.values.forEach { it.dispose() }
-
-        if (!goAwayPromise.isDone) {
-            goAwayPromise.completeExceptionally(ConnectionClosedException("Connection was closed without Go Away message"))
-        }
-        super.channelUnregistered(ctx)
     }
 
     override fun channelRead(ctx: ChannelHandlerContext, msg: Any) {

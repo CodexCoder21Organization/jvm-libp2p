@@ -152,7 +152,10 @@ class YamuxSizedReplacementTest {
             assertThat(rejected.isDone).isTrue()
             assertThat(rejected.cause())
                 .isInstanceOf(io.libp2p.mux.WriteBufferOverflowMuxerException::class.java)
-                .hasMessage("Overflowed send buffer (129/128). Last stream attempting to write: $overflowId")
+                .hasMessage(
+                    "Yamux queued write exceeds connection limit; stream=$overflowId, " +
+                        "queuedBytes=128, attemptedWriteBytes=1, projectedBytes=129, limitBytes=128. Resetting stream."
+                )
             assertThat(extra.refCnt()).isZero()
             assertThatThrownBy { channel.checkException() }
                 .isInstanceOf(io.libp2p.mux.YamuxOutboundBufferExceededException::class.java)
@@ -203,7 +206,10 @@ class YamuxSizedReplacementTest {
             assertThat(caller.isDone).describedAs("64 queued + 65 substituted bytes must fail before flush").isTrue()
             assertThat(caller.cause())
                 .isInstanceOf(io.libp2p.mux.WriteBufferOverflowMuxerException::class.java)
-                .hasMessage("Overflowed send buffer (129/128). Last stream attempting to write: $streamId")
+                .hasMessage(
+                    "Yamux queued write exceeds connection limit; stream=$streamId, " +
+                        "queuedBytes=64, attemptedWriteBytes=65, projectedBytes=129, limitBytes=128. Resetting stream."
+                )
             assertThat(completions).isEqualTo(1)
             assertThat(original.refCnt()).isZero()
             assertThat(replacements).hasSize(1).allMatch { it.refCnt() == 0 }

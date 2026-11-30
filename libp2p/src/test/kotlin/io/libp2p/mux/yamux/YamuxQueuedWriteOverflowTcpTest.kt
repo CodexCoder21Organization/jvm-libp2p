@@ -12,8 +12,8 @@ import io.libp2p.transport.implementation.StreamOverNetty
 import io.libp2p.transport.tcp.TcpTransport
 import io.netty.buffer.ByteBuf
 import io.netty.buffer.Unpooled
-import io.netty.channel.ChannelOutboundHandlerAdapter
 import io.netty.channel.ChannelHandlerContext
+import io.netty.channel.ChannelOutboundHandlerAdapter
 import io.netty.channel.SimpleChannelInboundHandler
 import org.apache.logging.log4j.Level
 import org.apache.logging.log4j.LogManager
@@ -93,21 +93,32 @@ class YamuxQueuedWriteOverflowTcpTest {
             val firstData = if (queuedBytes == 0) null else Unpooled.buffer(queuedBytes).writeZero(queuedBytes)
             val overflowData = Unpooled.buffer(attemptedBytes).writeZero(attemptedBytes)
             var firstWrite: CompletableFuture<Unit>? = null
+            val reenteredWrite = CompletableFuture<CompletableFuture<Unit>>()
             lateinit var overflowWrite: CompletableFuture<Unit>
             val streamId = stream.nettyChannel.id().asLongText()
             val expected = "Yamux queued write exceeds connection limit; stream=$streamId, " +
                 "queuedBytes=$queuedBytes, attemptedWriteBytes=$attemptedBytes, " +
                 "projectedBytes=${queuedBytes.toLong() + attemptedBytes}, " +
                 "limitBytes=$DEFAULT_MAX_BUFFERED_CONNECTION_WRITES. Resetting stream."
-            stream.nettyChannel.eventLoop().submit(Callable {
-                if (firstData != null) {
-                    firstWrite = stream.writeAndFlushWithFuture(firstData)
-                    assertFalse(firstWrite!!.isDone, "The first buffer must remain pending without receive credit")
+            stream.nettyChannel.eventLoop().submit(
+                Callable {
+                    if (firstData != null) {
+                        firstWrite = stream.writeAndFlushWithFuture(firstData)
+                        assertFalse(firstWrite!!.isDone, "The first buffer must remain pending without receive credit")
+                        firstWrite!!.whenComplete { _, _ ->
+                            // A caller can write and close again while its pending write is failed.
+                            reenteredWrite.complete(stream.writeAndFlushWithFuture(Unpooled.buffer(1).writeByte(1)))
+                            stream.close()
+                        }
+                    }
+                    overflowWrite = stream.writeAndFlushWithFuture(overflowData)
                 }
-                overflowWrite = stream.writeAndFlushWithFuture(overflowData)
-            }).get(10, TimeUnit.SECONDS)
+            ).get(10, TimeUnit.SECONDS)
             val overflowFailure = writeFailure(overflowWrite)
             val firstFailure = firstWrite?.let(::writeFailure)
+            val reenteredFailure = firstWrite?.let {
+                writeFailure(reenteredWrite.get(10, TimeUnit.SECONDS))
+            }
             stream.closeFuture().get(10, TimeUnit.SECONDS)
             // A barrier observes the completed close and all diagnostics from this write.
             stream.nettyChannel.eventLoop().submit {}.get(10, TimeUnit.SECONDS)
@@ -119,6 +130,7 @@ class YamuxQueuedWriteOverflowTcpTest {
                     if (firstWrite != null) {
                         assertInstanceOf(WriteBufferOverflowMuxerException::class.java, firstFailure)
                         assertSame(overflowFailure, firstFailure, "Pending writes must retain the overflow reason")
+                        assertSame(overflowFailure, reenteredFailure, "Reentrant writes must retain the terminal reason")
                     }
                 },
                 { assertEquals(listOf(expected), logs.map { it.message.formattedMessage }) },

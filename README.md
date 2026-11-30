@@ -183,7 +183,11 @@ fun sendRequest(stream: Stream, request: ByteArray): CompletableFuture<Unit> =
 
 Yamux enforces the `maxBufferedConnectionWrites` setting across the complete connection write path: application payloads queued in child stream channels, flow-control-buffered payloads, and frames queued on the parent Netty connection. The default is `10 * 1024 * 1024` bytes (10 MiB), configured with `StreamMuxerProtocol.getYamux(maxBufferedConnectionWrites = ...)`.
 
-When child-stream payloads would cross that connection-wide budget, Yamux resets the offending stream and fails its retained writes. When a Yamux frame would push the parent transport past the budget, jvm-libp2p deliberately closes the connection and fails affected writes with a descriptive `YamuxOutboundBufferExceededException` that includes the peer, pending bytes, attempted frame bytes, projected bytes, budget, duration, and channel. Together these gates prevent a stalled peer from retaining unbounded outbound `ByteBuf`s before or after Yamux framing.
+When child-stream payloads would cross that connection-wide budget, Yamux resets the offending stream and fails its retained writes.
+
+`Stream.writeAndFlushWithFuture()` reports a `WriteBufferOverflowMuxerException` naming the stream, bytes already queued, attempted write size, projected bytes, and configured byte limit. Yamux logs that reason once at WARN before resetting the stream; pending writes keep this reason even if the reset also encounters a parent transport failure.
+
+When a Yamux frame would push the parent transport past the budget, jvm-libp2p deliberately closes the connection and fails affected writes with a descriptive `YamuxOutboundBufferExceededException` that includes the peer, pending bytes, attempted frame bytes, projected bytes, budget, duration, and channel. Together these gates prevent a stalled peer from retaining unbounded outbound `ByteBuf`s before or after Yamux framing.
 
 An outbound handler may replace a child write's `ByteBuf` with retained slices,
 a composite, or a copy, including a different readable length, while forwarding the same promise.

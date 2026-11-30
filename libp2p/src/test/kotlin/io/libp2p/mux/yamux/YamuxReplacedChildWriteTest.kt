@@ -417,7 +417,10 @@ class YamuxReplacedChildWriteTest {
             assertThat(rejected.isCompletedExceptionally).isTrue()
             assertThat(rejected.handle { _, cause -> cause }.join())
                 .isInstanceOf(io.libp2p.mux.WriteBufferOverflowMuxerException::class.java)
-                .hasMessage("Overflowed send buffer (129/128). Last stream attempting to write: $overflowId")
+                .hasMessage(
+                    "Yamux queued write exceeds connection limit; stream=$overflowId, " +
+                        "queuedBytes=128, attemptedWriteBytes=1, projectedBytes=129, limitBytes=128. Resetting stream."
+                )
             assertThat(extra.refCnt()).isZero()
             assertThat(first.isDone).isFalse()
             assertThat(second.isDone).isFalse()

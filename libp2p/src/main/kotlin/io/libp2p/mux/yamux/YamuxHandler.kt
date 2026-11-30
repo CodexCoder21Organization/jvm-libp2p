@@ -594,9 +594,13 @@ open class YamuxHandler(
         }
 
         val cause = WriteBufferOverflowMuxerException(
-            "Overflowed send buffer ($projectedBytes/$maxBufferedConnectionWrites). " +
-                "Last stream attempting to write: ${child.id}"
+            "Yamux queued write exceeds connection limit; stream=${child.id}, " +
+                "queuedBytes=$pendingChildWriteBytes, attemptedWriteBytes=$dataSize, " +
+                "projectedBytes=$projectedBytes, limitBytes=$maxBufferedConnectionWrites. Resetting stream."
         )
+        // Closing the child can settle its writes before the mux promise delivers this cause.
+        child.attr(WRITE_FAILURE).set(cause)
+        LoggerFactory.getLogger(YamuxHandler::class.java).warn(cause.message)
         try {
             streamHandlers[child.id]?.onLocalClose(cause)
         } catch (resetFailure: Throwable) {

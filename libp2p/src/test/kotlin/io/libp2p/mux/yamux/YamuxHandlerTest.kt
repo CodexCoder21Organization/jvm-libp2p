@@ -613,7 +613,11 @@ class YamuxHandlerTest : MuxHandlerAbstractTest() {
         assertThat(writeResult.isSuccess).isFalse()
         assertThat(writeResult.cause())
             .isInstanceOf(Libp2pException::class.java)
-            .hasMessage("Overflowed send buffer (${messageBytes * 6}/512). Last stream attempting to write: $muxId")
+            .hasMessage(
+                "Yamux queued write exceeds connection limit; stream=$muxId, " +
+                    "queuedBytes=${messageBytes * 5}, attemptedWriteBytes=$messageBytes, " +
+                    "projectedBytes=${messageBytes * 6}, limitBytes=512. Resetting stream."
+            )
         assertThat(pendingWrites).allMatch { it.isDone && !it.isSuccess }
 
         val frame = readYamuxFrameOrThrow()

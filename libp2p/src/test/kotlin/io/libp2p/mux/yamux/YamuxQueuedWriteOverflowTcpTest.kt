@@ -15,12 +15,20 @@ import io.netty.buffer.Unpooled
 import io.netty.channel.ChannelHandlerContext
 import io.netty.channel.ChannelOutboundHandlerAdapter
 import io.netty.channel.SimpleChannelInboundHandler
+import java.io.ByteArrayOutputStream
+import java.util.concurrent.Callable
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.ExecutionException
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import org.apache.logging.log4j.Level
 import org.apache.logging.log4j.LogManager
 import org.apache.logging.log4j.core.LogEvent
 import org.apache.logging.log4j.core.Logger
 import org.apache.logging.log4j.core.appender.AbstractAppender
 import org.junit.jupiter.api.Assertions.assertAll
+import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertInstanceOf
@@ -29,26 +37,34 @@ import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
-import java.util.concurrent.Callable
-import java.util.concurrent.CompletableFuture
-import java.util.concurrent.CopyOnWriteArrayList
-import java.util.concurrent.ExecutionException
-import java.util.concurrent.TimeUnit
 
 class YamuxQueuedWriteOverflowTcpTest {
     @ParameterizedTest
     @ValueSource(ints = [0, 7_600_000, 10 * 1024 * 1024])
     fun `overflow reports its reason to pending writers and logs once`(queuedBytes: Int) {
         val protocol = "/test/yamux-queued-write-overflow/1.0.0"
+        val pauseFirstReceiver = AtomicBoolean(true)
+        val siblingPayload = ByteArray(513) { it.toByte() }
+        val receivedSibling = CompletableFuture<ByteArray>()
         val binding = object : StrictProtocolBinding<Stream>(
             protocol,
             object : P2PChannelHandler<Stream> {
                 override fun initChannel(ch: P2PChannel): CompletableFuture<Stream> {
                     val stream = ch as StreamOverNetty
                     // No receive credit is returned, so a large accepted write stays pending.
-                    if (!stream.isInitiator) stream.nettyChannel.config().isAutoRead = false
+                    if (!stream.isInitiator && pauseFirstReceiver.compareAndSet(true, false)) {
+                        stream.nettyChannel.config().isAutoRead = false
+                    }
+                    val received = ByteArrayOutputStream()
                     stream.pushHandler(object : SimpleChannelInboundHandler<ByteBuf>() {
-                        override fun channelRead0(ctx: ChannelHandlerContext, msg: ByteBuf) {}
+                        override fun channelRead0(ctx: ChannelHandlerContext, msg: ByteBuf) {
+                            val bytes = ByteArray(msg.readableBytes())
+                            msg.readBytes(bytes)
+                            received.write(bytes)
+                            if (received.size() >= siblingPayload.size) {
+                                receivedSibling.complete(received.toByteArray())
+                            }
+                        }
                     })
                     return CompletableFuture.completedFuture(stream)
                 }
@@ -146,7 +162,8 @@ class YamuxQueuedWriteOverflowTcpTest {
                 assertFalse(stream.connection.closeFuture().isDone, "Overflow must reset only the offending stream")
                 val sibling = client.newStream<Stream>(listOf(protocol), stream.connection)
                     .controller.get(10, TimeUnit.SECONDS)
-                sibling.writeAndFlushWithFuture(Unpooled.wrappedBuffer(byteArrayOf(1))).get(10, TimeUnit.SECONDS)
+                sibling.writeAndFlushWithFuture(Unpooled.wrappedBuffer(siblingPayload)).get(10, TimeUnit.SECONDS)
+                assertArrayEquals(siblingPayload, receivedSibling.get(10, TimeUnit.SECONDS), "Sibling payload must arrive intact and in order")
                 sibling.close().get(10, TimeUnit.SECONDS)
             }
             assertEquals(listOf(expected), events.filter { it.message.formattedMessage.contains(streamId) }.map { it.message.formattedMessage })

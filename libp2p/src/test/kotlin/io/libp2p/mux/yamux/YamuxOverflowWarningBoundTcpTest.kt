@@ -12,6 +12,7 @@ import io.libp2p.transport.implementation.StreamOverNetty
 import io.libp2p.transport.tcp.TcpTransport
 import io.netty.buffer.ByteBuf
 import io.netty.buffer.Unpooled
+import io.netty.channel.ChannelInboundHandlerAdapter
 import io.netty.channel.ChannelHandlerContext
 import io.netty.channel.ChannelOutboundHandlerAdapter
 import io.netty.channel.SimpleChannelInboundHandler
@@ -81,6 +82,13 @@ class YamuxOverflowWarningBoundTcpTest {
                     .controller.get(10, TimeUnit.SECONDS) as StreamOverNetty
                 val parent = holder.nettyChannel.parent()
                 val connectionId = parent.id().asLongText()
+                val unregistered = CompletableFuture<Unit>()
+                parent.pipeline().addLast(object : ChannelInboundHandlerAdapter() {
+                    override fun channelUnregistered(ctx: ChannelHandlerContext) {
+                        unregistered.complete(Unit)
+                        super.channelUnregistered(ctx)
+                    }
+                })
                 holder.pushHandler(object : ChannelOutboundHandlerAdapter() {
                     override fun flush(ctx: ChannelHandlerContext) {}
                 })
@@ -118,12 +126,13 @@ class YamuxOverflowWarningBoundTcpTest {
                 assertEquals(firstWarnings, events.drop(start).map { it.message.formattedMessage }, "Sustained overflow must emit at most one immediate WARN per connection")
                 holder.connection.close().get(10, TimeUnit.SECONDS)
                 holder.connection.close().get(10, TimeUnit.SECONDS)
+                unregistered.get(10, TimeUnit.SECONDS)
                 parent.eventLoop().submit {}.get(10, TimeUnit.SECONDS)
                 assertThrows(ExecutionException::class.java) { retainedWrite.get(10, TimeUnit.SECONDS) }
                 assertEquals(0, retainedData.refCnt(), "Closing the parent must release the retained queue")
-                val expectedWarnings = if (rejectedStreams <= 1) firstWarnings else firstWarnings +
-                    ("Yamux queued write overflow warnings suppressed; connection=$connectionId, " +
-                    "suppressedWarnings=${rejectedStreams - 1}. Connection closed.")
+                val summary = "Yamux queued write overflow warnings suppressed; connection=$connectionId, " +
+                    "suppressedWarnings=${rejectedStreams - 1}. Connection closed."
+                val expectedWarnings = if (rejectedStreams <= 1) firstWarnings else firstWarnings + summary
                 assertEquals(expectedWarnings, events.drop(start).map { it.message.formattedMessage }, "Close must report the suppressed count exactly once")
             }
         } finally {

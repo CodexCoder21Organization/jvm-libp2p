@@ -370,6 +370,10 @@ open class YamuxHandler(
     private var firstUnwritableNanos: Long? = null
     private var terminalWriteFailure: YamuxOutboundBufferExceededException? = null
 
+    // Child write admission and parent teardown share the connection's event loop.
+    private var queuedWriteOverflowWarned = false
+    private var suppressedQueuedWriteOverflowWarnings = 0L
+
     /**
      * Would contain GoAway error code when received, or would be completed with [ConnectionClosedException]
      * when the connection closed without GoAway message
@@ -387,12 +391,22 @@ open class YamuxHandler(
         }
 
     override fun channelUnregistered(ctx: ChannelHandlerContext?) {
+        val suppressed = suppressedQueuedWriteOverflowWarnings
+        suppressedQueuedWriteOverflowWarnings = 0
         streamHandlers.values.forEach { it.dispose() }
 
         if (!goAwayPromise.isDone) {
             goAwayPromise.completeExceptionally(ConnectionClosedException("Connection was closed without Go Away message"))
         }
         super.channelUnregistered(ctx)
+        // Finish teardown and propagate unregistration before invoking a log appender.
+        if (suppressed > 0) {
+            LoggerFactory.getLogger(YamuxHandler::class.java).warn(
+                "Yamux queued write overflow warnings suppressed; " +
+                    "connection=${getChannelHandlerContext().channel().id().asLongText()}, " +
+                    "suppressedWarnings=$suppressed. Connection closed."
+            )
+        }
     }
 
     override fun channelRead(ctx: ChannelHandlerContext, msg: Any) {
@@ -594,15 +608,33 @@ open class YamuxHandler(
         }
 
         val cause = WriteBufferOverflowMuxerException(
-            "Overflowed send buffer ($projectedBytes/$maxBufferedConnectionWrites). " +
-                "Last stream attempting to write: ${child.id}"
+            "Yamux queued write exceeds connection limit; stream=${child.id}, " +
+                "queuedBytes=$pendingChildWriteBytes, attemptedWriteBytes=$dataSize, " +
+                "projectedBytes=$projectedBytes, limitBytes=$maxBufferedConnectionWrites. Resetting stream."
         )
+        // Closing the child can settle its writes before the mux promise delivers this cause.
+        child.attr(WRITE_FAILURE).set(cause)
+        val warn = !queuedWriteOverflowWarned
+        if (warn) {
+            // Reserve the warning before cleanup or logger callbacks can re-enter this connection.
+            queuedWriteOverflowWarned = true
+        } else if (suppressedQueuedWriteOverflowWarnings < Long.MAX_VALUE) {
+            suppressedQueuedWriteOverflowWarnings++
+        }
         try {
             streamHandlers[child.id]?.onLocalClose(cause)
         } catch (resetFailure: Throwable) {
             if (resetFailure !== cause) cause.addSuppressed(resetFailure)
         } finally {
             child.close()
+        }
+        if (warn) {
+            try {
+                LoggerFactory.getLogger(YamuxHandler::class.java).warn(cause.message)
+            } catch (loggingFailure: Exception) {
+                // Keep diagnostics on the write failure without disrupting cleanup or the pipeline.
+                if (loggingFailure !== cause) cause.addSuppressed(loggingFailure)
+            }
         }
         return cause
     }

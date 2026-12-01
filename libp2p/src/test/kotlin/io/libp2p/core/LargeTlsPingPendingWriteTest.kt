@@ -2,6 +2,7 @@ package io.libp2p.core
 
 import io.libp2p.core.dsl.HostBuilder
 import io.libp2p.core.mux.StreamMuxerProtocol
+import io.libp2p.etc.util.netty.mux.MuxId
 import io.libp2p.mux.yamux.YamuxFrame
 import io.libp2p.protocol.Ping
 import io.libp2p.security.tls.TlsSecureChannel
@@ -23,6 +24,7 @@ class LargeTlsPingPendingWriteTest {
     fun `a reply received before write completion leaves the next reply usable`() {
         val size = 200 * 1024
         val heldReplies = AtomicInteger()
+        val pendingRepliesAtNextRequest = AtomicInteger()
         val fragmentedRequests = AtomicInteger()
         val client = HostBuilder()
             .transport(::TcpTransport)
@@ -58,14 +60,16 @@ class LargeTlsPingPendingWriteTest {
                 builder.debug.muxFramesHandler.addHandler { connection ->
                     connection.pushHandler(object : ChannelDuplexHandler() {
                         var held: ChannelPromise? = null
+                        var heldStreamId: MuxId? = null
                         var transportDone = false
                         var nextRequestRead = false
-                        var requests = 0
+                        var nextRequestBytes = 0
 
                         override fun write(ctx: ChannelHandlerContext, msg: Any, promise: ChannelPromise) {
                             if (msg is YamuxFrame && msg.data?.readableBytes() == size && held == null) {
                                 heldReplies.incrementAndGet()
                                 held = promise
+                                heldStreamId = msg.id
                                 val transport = ctx.newPromise()
                                 transport.addListener { result ->
                                     transportDone = true
@@ -83,7 +87,12 @@ class LargeTlsPingPendingWriteTest {
                         }
 
                         override fun channelRead(ctx: ChannelHandlerContext, msg: Any) {
-                            val next = msg is YamuxFrame && msg.data?.readableBytes() == size && ++requests == 2
+                            // The next request can span several DATA frames on this stream.
+                            if (!nextRequestRead && held != null && msg is YamuxFrame && msg.id == heldStreamId) {
+                                nextRequestBytes += msg.data?.readableBytes() ?: 0
+                            }
+                            val next = !nextRequestRead && nextRequestBytes >= size
+                            if (next && held?.isDone == false) pendingRepliesAtNextRequest.incrementAndGet()
                             ctx.fireChannelRead(msg)
                             if (next) {
                                 nextRequestRead = true
@@ -112,6 +121,7 @@ class LargeTlsPingPendingWriteTest {
                 }.doesNotThrowAnyException()
             }
             assertThat(heldReplies.get()).isEqualTo(1)
+            assertThat(pendingRepliesAtNextRequest.get()).isEqualTo(1)
             assertThat(fragmentedRequests.get()).isEqualTo(1)
             assertThat(connection.closeFuture().isDone).isFalse()
         } finally {

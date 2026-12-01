@@ -4,7 +4,7 @@ Plan:
 - [completed] Check claims, claim the handoff if eligible, read its document and recent reports.
 - [completed] Verify named pull requests, queue activity and current default-branch state; record FINISHED, OBSOLETE or WORK.
 - [completed] If WORK, select one nearest landable piece, reproduce and verify any behavior change, and push an open pull request.
-- [in progress] Record evidence, ordered remainder, clean up owned processes/checkouts and upload the report.
+- [completed] Record evidence, ordered remainder, clean up owned processes/checkouts and upload the report.
 
 OBSERVED: Started lane L36 on 2026-12-01. Supervisor reserves merges, handoff completion, deployment and publishing. No agents will be started.
 
@@ -38,3 +38,12 @@ OBSERVED: Exact-head required CI run https://github.com/CodexCoder21Organization
 OBSERVED: Existing tests/assertions edited: NONE. New tests: NONE. New runtime behavior: NONE. This is an already-green release metadata PR, so red/green/revert controls and changed-test repetition counts do not apply. The author's 192/192 native Yamux claim remains historical; this lane independently verified the exact-head successful first-attempt CI run, not a new native test run. No build or test process was started.
 REVIEW PASS — test comprehensiveness: Read CODE_REVIEW.md, PHILOSOPHY.md and TESTING.md in full, and both touched files (FORK.md and build.gradle) whole. The only two changes agree on the published coordinate. No public behavior, shared fixture, persisted record, limits, timeouts, assertions or iterations change. Per Test the Public API Only and Weakening an Existing Test, no new behavioral test or test edit is warranted. No findings.
 REVIEW PASS — code review: Re-read the two-line diff against whole-file context separately from the test pass. Applied Written Justifications Deserve Extra Scrutiny by checking source ancestry, POM coordinates and actual published JAR hash independently; applied Work-in-Progress Support Files by keeping lane evidence off the product branch. No new API, resource owner, concurrency path, unbounded input, dependency or production deployment is introduced. No findings. Supervisor still owns independent/final review and merge.
+
+OBSERVED: `gh pr edit --body-file` failed before updating the description with `GraphQL: Projects (classic) is being deprecated ... (repository.pullRequest.projectCards)`. Used the ordinary REST pull-request PATCH with a JSON body file; it succeeded and kept the same open, non-draft head. Source branch push returned Everything up-to-date.
+
+OBSERVED: Final selected PR check is OPEN, non-draft, CLEAN at unchanged head 62a0683a3c40e172e179b8a6bd52114ce74307dd; required bld-build SUCCESS. All seven checks are SUCCESS. PR description now opens with the original request and links the tracked handoff. Remote source head equals local head. No background test/build/watcher or Handoff JVM remained before final report upload.
+
+RESULT: LANDABLE
+PR: https://github.com/CodexCoder21Organization/jvm-libp2p/pull/110 head=62a0683a3c40e172e179b8a6bd52114ce74307dd required-checks=bld-build:SUCCESS
+REMAINING: 1. Supervisor final review and merge of https://github.com/CodexCoder21Organization/jvm-libp2p/pull/110; 2. Coordinate recent external work on https://github.com/CodexCoder21Organization/ContainerNursery/pull/1205; 3. Split/qualify the remaining https://github.com/CodexCoder21Organization/UrlProtocol/pull/1216 draft; 4. Coordinate externally active https://github.com/CodexCoder21Organization/FiledropServiceServer/pull/51 and https://github.com/CodexCoder21Organization/directory.kotlin.www.server/pull/39; 5. Triage eight unported cleanup scenarios from closed https://github.com/CodexCoder21Organization/ContainerNursery/pull/1197 and UrlResolver depth-error follow-ups; 6. Verify final deployed versions and unresolved upload failures using existing deployment evidence (supervisor only); 7. Resolve the old kotlin.directory host-access investigation if still current.
+STATUS: DONE

@@ -81,6 +81,7 @@ open class PingProtocol(var pingSize: Int) : ProtocolHandler<PingController>(Lon
     }
 
     open inner class PingInitiator : ProtocolMessageHandler<ByteBuf>, PingController {
+        private val requestSize = pingSize
         val activeFuture = CompletableFuture<PingController>()
         val requests = Collections.synchronizedMap(mutableMapOf<String, Pair<Long, CompletableFuture<Long>>>())
         private val timeoutTasks = mutableMapOf<String, ScheduledFuture<*>>()
@@ -139,7 +140,7 @@ open class PingProtocol(var pingSize: Int) : ProtocolHandler<PingController>(Lon
 
         override fun ping(): CompletableFuture<Long> {
             val ret = CompletableFuture<Long>()
-            val data = ByteArray(pingSize)
+            val data = ByteArray(requestSize)
             random.nextBytes(data)
             val dataS = data.toHex()
 

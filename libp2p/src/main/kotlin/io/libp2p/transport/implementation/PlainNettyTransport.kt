@@ -106,19 +106,40 @@ abstract class PlainNettyTransport(
     // Closing this transport settles its callers without interrupting shared algorithm setup.
     private val readiness = CompletableFuture<Unit>()
 
+    // Guarded by this transport monitor; the shared initializer is owned by Noise.
+    private var preparationThread: Thread? = null
+
     private val preparation by lazy {
         val preparations = upgrader.startupPreparationsSnapshot()
         if (preparations.isEmpty()) {
             readiness.complete(Unit)
         } else {
-            Thread({
-                try {
-                    preparations.forEach { it() }
-                    readiness.complete(Unit)
-                } catch (failure: Throwable) {
-                    readiness.completeExceptionally(failure)
+            synchronized(this@PlainNettyTransport) {
+                if (!closed) {
+                    preparationThread = Thread({
+                        var failure: Throwable? = null
+                        try {
+                            if (!closed) {
+                                preparations.forEach { it() }
+                            }
+                        } catch (cause: Throwable) {
+                            failure = cause
+                        }
+                        // Leave the interruptible phase before publishing to caller callbacks.
+                        // Close interrupts under this same monitor, so it cannot retain a
+                        // thread reference past this transition. If close won, it owns the
+                        // readiness result, including when its interrupt ended our wait.
+                        val publish = synchronized(this@PlainNettyTransport) {
+                            preparationThread = null
+                            !closed
+                        }
+                        if (publish) {
+                            if (failure == null) readiness.complete(Unit) else readiness.completeExceptionally(failure)
+                        }
+                    }, "libp2p-transport-preparation").apply { isDaemon = true }
+                    preparationThread!!.start()
                 }
-            }, "libp2p-transport-preparation").apply { isDaemon = true }.start()
+            }
         }
         readiness
     }
@@ -234,6 +255,12 @@ abstract class PlainNettyTransport(
         // Completing an already-settled readiness future can drain its remaining callbacks.
         // Install all cleanup first, so a readiness callback can await a reentrant close
         // without preventing the first shutdown from scheduling that cleanup.
+        // Interrupt only while the worker still belongs to the waiting phase.
+        // Noise owns the shared setup worker; caller callbacks run after deregistration.
+        synchronized(this@PlainNettyTransport) {
+            if (preparationThread !== Thread.currentThread()) preparationThread?.interrupt()
+            preparationThread = null
+        }
         readiness.completeExceptionally(Libp2pException("Transport is closed"))
         return completion.thenApply { Unit }
     } // close

@@ -11,6 +11,7 @@ import io.libp2p.etc.types.toByteArray
 import io.libp2p.etc.types.toByteBuf
 import io.libp2p.etc.types.toHex
 import io.netty.buffer.ByteBuf
+import io.netty.handler.codec.FixedLengthFrameDecoder
 import java.time.Duration
 import java.util.Collections
 import java.util.IdentityHashMap
@@ -43,6 +44,10 @@ open class PingProtocol(var pingSize: Int) : ProtocolHandler<PingController>(Lon
     var pingTimeout = Duration.ofSeconds(10)
 
     constructor() : this(32)
+
+    override fun initProtocolStream(stream: Stream) {
+        stream.pushHandler(FixedLengthFrameDecoder(pingSize))
+    }
 
     override fun onStartInitiator(stream: Stream): CompletableFuture<PingController> {
         val handler = PingInitiator()

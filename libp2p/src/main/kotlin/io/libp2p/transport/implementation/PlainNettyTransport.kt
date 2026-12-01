@@ -117,17 +117,24 @@ abstract class PlainNettyTransport(
             synchronized(this@PlainNettyTransport) {
                 if (!closed) {
                     preparationThread = Thread({
+                        var failure: Throwable? = null
                         try {
                             if (!closed) {
                                 preparations.forEach { it() }
-                                readiness.complete(Unit)
                             }
-                        } catch (failure: Throwable) {
-                            readiness.completeExceptionally(failure)
-                        } finally {
-                            synchronized(this@PlainNettyTransport) {
-                                preparationThread = null
-                            }
+                        } catch (cause: Throwable) {
+                            failure = cause
+                        }
+                        // Leave the interruptible phase before publishing to caller callbacks.
+                        // Close interrupts under this same monitor, so it cannot retain a
+                        // thread reference past this transition. If close won, it owns the
+                        // readiness result, including when its interrupt ended our wait.
+                        val publish = synchronized(this@PlainNettyTransport) {
+                            preparationThread = null
+                            !closed
+                        }
+                        if (publish) {
+                            if (failure == null) readiness.complete(Unit) else readiness.completeExceptionally(failure)
                         }
                     }, "libp2p-transport-preparation").apply { isDaemon = true }
                     preparationThread!!.start()
@@ -185,11 +192,8 @@ abstract class PlainNettyTransport(
         // listener can slip in during the shutdownGracefully phase below.
         val listenersToClose: List<Channel>
         val channelsToClose: List<Channel>
-        val preparationToInterrupt: Thread?
         synchronized(this@PlainNettyTransport) {
             closed = true
-            preparationToInterrupt = preparationThread
-            preparationThread = null
             listenersToClose = listeners.values.toList()
             channelsToClose = channels.toList()
         }
@@ -251,9 +255,12 @@ abstract class PlainNettyTransport(
         // Completing an already-settled readiness future can drain its remaining callbacks.
         // Install all cleanup first, so a readiness callback can await a reentrant close
         // without preventing the first shutdown from scheduling that cleanup.
-        // Only the transport waiter is interrupted. Noise owns the shared setup worker.
-        // A readiness callback may close this transport from the completing worker itself.
-        if (preparationToInterrupt !== Thread.currentThread()) preparationToInterrupt?.interrupt()
+        // Interrupt only while the worker still belongs to the waiting phase.
+        // Noise owns the shared setup worker; caller callbacks run after deregistration.
+        synchronized(this@PlainNettyTransport) {
+            if (preparationThread !== Thread.currentThread()) preparationThread?.interrupt()
+            preparationThread = null
+        }
         readiness.completeExceptionally(Libp2pException("Transport is closed"))
         return completion.thenApply { Unit }
     } // close

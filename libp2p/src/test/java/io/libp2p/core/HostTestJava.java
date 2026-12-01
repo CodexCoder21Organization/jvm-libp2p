@@ -17,10 +17,29 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import kotlin.Pair;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class HostTestJava {
+  private Host clientHost;
+  private Host serverHost;
+
+  @AfterEach
+  void stopHosts() throws Exception {
+    try {
+      if (clientHost != null) {
+        clientHost.stop().get(5, TimeUnit.SECONDS);
+        System.out.println("Client stopped");
+      }
+    } finally {
+      if (serverHost != null) {
+        serverHost.stop().get(5, TimeUnit.SECONDS);
+        System.out.println("Server stopped");
+      }
+    }
+  }
+
   @Test
   void ping() throws Exception {
     /*        HostImpl clientHost = BuildersJKt.hostJ(b -> {
@@ -36,14 +55,14 @@ public class HostTestJava {
     */
     String localListenAddress = "/ip4/127.0.0.1/tcp/0";
 
-    Host clientHost =
+    clientHost =
         new HostBuilder()
             .transport(TcpTransport::new)
             .secureChannel(TlsSecureChannel::ECDSA)
             .muxer(StreamMuxerProtocol::getYamux)
             .build();
 
-    Host serverHost =
+    serverHost =
         new HostBuilder()
             .transport(TcpTransport::new)
             .secureChannel(TlsSecureChannel::ECDSA)
@@ -91,11 +110,6 @@ public class HostTestJava {
 
     Assertions.assertThrows(
         ExecutionException.class, () -> pingCtr.ping().get(5, TimeUnit.SECONDS));
-
-    clientHost.stop().get(5, TimeUnit.SECONDS);
-    System.out.println("Client stopped");
-    serverHost.stop().get(5, TimeUnit.SECONDS);
-    System.out.println("Server stopped");
   }
 
   @Test
@@ -103,14 +117,14 @@ public class HostTestJava {
     int pingSize = 200 * 1024;
     String localListenAddress = "/ip4/127.0.0.1/tcp/0";
 
-    Host clientHost =
+    clientHost =
         new HostBuilder()
             .transport(TcpTransport::new)
             .secureChannel(TlsSecureChannel::ECDSA)
             .muxer(StreamMuxerProtocol::getYamux)
             .build();
 
-    Host serverHost =
+    serverHost =
         new HostBuilder()
             .transport(TcpTransport::new)
             .secureChannel(TlsSecureChannel::ECDSA)
@@ -158,11 +172,6 @@ public class HostTestJava {
 
     Assertions.assertThrows(
         ExecutionException.class, () -> pingCtr.ping().get(5, TimeUnit.SECONDS));
-
-    clientHost.stop().get(5, TimeUnit.SECONDS);
-    System.out.println("Client stopped");
-    serverHost.stop().get(5, TimeUnit.SECONDS);
-    System.out.println("Server stopped");
   }
 
   @Test
@@ -170,7 +179,7 @@ public class HostTestJava {
     int blobSize = 1024 * 1024;
     String localListenAddress = "/ip4/127.0.0.1/tcp/0";
 
-    Host clientHost =
+    clientHost =
         new HostBuilder()
             .transport(TcpTransport::new)
             .secureChannel(NoiseXXSecureChannel::new)
@@ -179,7 +188,7 @@ public class HostTestJava {
                 b -> b.getDebug().getMuxFramesHandler().addCompactLogger(LogLevel.ERROR, "client"))
             .build();
 
-    Host serverHost =
+    serverHost =
         new HostBuilder()
             .transport(TcpTransport::new)
             .secureChannel(NoiseXXSecureChannel::new)
@@ -229,25 +238,20 @@ public class HostTestJava {
 
     Assertions.assertThrows(
         ExecutionException.class, () -> blobCtr.blob().get(5, TimeUnit.SECONDS));
-
-    clientHost.stop().get(5, TimeUnit.SECONDS);
-    System.out.println("Client stopped");
-    serverHost.stop().get(5, TimeUnit.SECONDS);
-    System.out.println("Server stopped");
   }
 
   @Test
   void addPingAfterHostStart() throws Exception {
     String localListenAddress = "/ip4/127.0.0.1/tcp/0";
 
-    Host clientHost =
+    clientHost =
         new HostBuilder()
             .transport(TcpTransport::new)
             .secureChannel(TlsSecureChannel::ECDSA)
             .muxer(StreamMuxerProtocol::getYamux)
             .build();
 
-    Host serverHost =
+    serverHost =
         new HostBuilder()
             .transport(TcpTransport::new)
             .secureChannel(TlsSecureChannel::ECDSA)
@@ -296,11 +300,6 @@ public class HostTestJava {
 
     Assertions.assertThrows(
         ExecutionException.class, () -> pingCtr.ping().get(5, TimeUnit.SECONDS));
-
-    clientHost.stop().get(5, TimeUnit.SECONDS);
-    System.out.println("Client stopped");
-    serverHost.stop().get(5, TimeUnit.SECONDS);
-    System.out.println("Server stopped");
   }
 
   @Test

@@ -217,6 +217,7 @@ class PingConcurrentLifetimeTest {
             }
 
             assertThat(binding.initializationFailures).hasSize(32)
+            assertThat(binding.channelHandlerInstalls.get()).isEqualTo(32)
             assertThat(binding.installedFailures.get()).isEqualTo(16)
             binding.initializationFailures.forEach { assertThat(it).isSameAs(registrationFailure) }
             assertThat(scheduler.isShutdown)
@@ -265,6 +266,7 @@ class PingConcurrentLifetimeTest {
             )
             closeConcurrentPingStream(failedStream)
             assertThat(binding.initializationFailures).containsExactly(registrationFailure)
+            assertThat(binding.channelHandlerInstalls.get()).isEqualTo(1)
             assertConcurrentPingSchedulerTerminated(
                 failedScheduler,
                 "the scheduler captured by the only failed registration"
@@ -459,6 +461,7 @@ private class PingPushHandlerFailureStream(
     private val delegate: Stream,
     private val failure: Throwable,
     private val installBeforeFailure: Boolean,
+    private val onChannelHandlerInstalled: () -> Unit,
     private val onInstalled: () -> Unit
 ) : Stream by delegate {
     override fun <TMessage> pushHandler(protocolHandler: ProtocolMessageHandler<TMessage>) {
@@ -470,11 +473,8 @@ private class PingPushHandlerFailureStream(
     }
 
     override fun pushHandler(handler: ChannelHandler) {
-        if (installBeforeFailure) {
-            delegate.pushHandler(handler)
-            onInstalled()
-        }
-        throw failure
+        delegate.pushHandler(handler)
+        onChannelHandlerInstalled()
     }
 }
 
@@ -486,12 +486,18 @@ private class PingRegistrationFailureBinding(
     val initializationFailures = ConcurrentLinkedQueue<Throwable>()
     val installBeforeFailure = AtomicBoolean(false)
     val installedFailures = AtomicInteger()
+    val channelHandlerInstalls = AtomicInteger()
 
     override fun initChannel(ch: P2PChannel, selectedProtocol: String): CompletableFuture<out PingController> {
         return try {
             if (failRegistrations.get()) {
                 super.initChannel(
-                    PingPushHandlerFailureStream(ch as Stream, failure, installBeforeFailure.get()) {
+                    PingPushHandlerFailureStream(
+                        ch as Stream,
+                        failure,
+                        installBeforeFailure.get(),
+                        { channelHandlerInstalls.incrementAndGet() }
+                    ) {
                         installedFailures.incrementAndGet()
                     },
                     selectedProtocol

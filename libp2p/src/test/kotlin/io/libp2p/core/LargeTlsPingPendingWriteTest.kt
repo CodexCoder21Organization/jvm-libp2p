@@ -9,6 +9,8 @@ import io.libp2p.transport.tcp.TcpTransport
 import io.netty.channel.ChannelDuplexHandler
 import io.netty.channel.ChannelHandlerContext
 import io.netty.channel.ChannelPromise
+import io.netty.util.concurrent.Future
+import io.netty.util.concurrent.PromiseCombiner
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatCode
 import org.junit.jupiter.api.RepeatedTest
@@ -21,10 +23,30 @@ class LargeTlsPingPendingWriteTest {
     fun `a reply received before write completion leaves the next reply usable`() {
         val size = 200 * 1024
         val heldReplies = AtomicInteger()
+        val fragmentedRequests = AtomicInteger()
         val client = HostBuilder()
             .transport(::TcpTransport)
             .secureChannel(TlsSecureChannel::ECDSA)
             .muxer(StreamMuxerProtocol::getYamux)
+            .builderModifier { builder ->
+                builder.debug.muxFramesHandler.addHandler { connection ->
+                    connection.pushHandler(object : ChannelDuplexHandler() {
+                        override fun write(ctx: ChannelHandlerContext, msg: Any, promise: ChannelPromise) {
+                            val data = (msg as? YamuxFrame)?.data
+                            if (msg is YamuxFrame && data?.readableBytes() == size && fragmentedRequests.compareAndSet(0, 1)) {
+                                val first = YamuxFrame(msg.id, msg.type, msg.flags, (size / 2).toLong(), data.retainedSlice(data.readerIndex(), size / 2))
+                                val second = YamuxFrame(msg.id, msg.type, emptySet(), (size / 2).toLong(), data.retainedSlice(data.readerIndex() + size / 2, size / 2))
+                                msg.release()
+                                val completion = PromiseCombiner(ctx.executor())
+                                listOf<Future<*>>(ctx.write(first), ctx.write(second)).forEach { completion.add(it) }
+                                completion.finish(promise)
+                            } else {
+                                ctx.write(msg, promise)
+                            }
+                        }
+                    })
+                }
+            }
             .build()
         val server = HostBuilder()
             .transport(::TcpTransport)
@@ -90,6 +112,7 @@ class LargeTlsPingPendingWriteTest {
                 }.doesNotThrowAnyException()
             }
             assertThat(heldReplies.get()).isEqualTo(1)
+            assertThat(fragmentedRequests.get()).isEqualTo(1)
             assertThat(connection.closeFuture().isDone).isFalse()
         } finally {
             CompletableFuture.allOf(client.stop(), server.stop()).get(5, TimeUnit.SECONDS)

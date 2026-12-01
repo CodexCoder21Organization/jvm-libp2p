@@ -47,7 +47,11 @@ Fork releases are published to [kotlin.directory](https://kotlin.directory) unde
 The version assigned to the current source is below; publication is a separate release step.
 This release uses `io.netty:netty-transport:4.2.10.3-codexcoder21-auto-read`, which
 combines the child-channel automatic-read policy with the organization's Netty
-4.2.10.2 shutdown fixes. Other Netty pins remain unchanged.
+4.2.10.2 shutdown fixes. The remaining Netty modules keep their existing direct
+pins. Native TLS uses `io.netty:netty-tcnative-boringssl-static:2.0.77.Final`,
+which includes the [upstream APR lock detection fix for Linux ARM64 builds](https://github.com/netty/netty-tcnative/pull/977).
+The 2.0.76 ARM64 library could not create a TLS context because its APR lock
+operation returned `APR_ENOTIMPL`.
 
 ```
 community.kotlin.libp2p:jvm-libp2p:1.3.0-codexcoder21-snapshot-55

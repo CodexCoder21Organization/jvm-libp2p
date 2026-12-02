@@ -26,17 +26,35 @@ public class HostTestJava {
   private Host serverHost;
 
   @AfterEach
-  void stopHosts() throws Exception {
+  void stopHosts() throws Throwable {
+    Throwable failure = null;
     try {
-      if (clientHost != null) {
-        clientHost.stop().get(5, TimeUnit.SECONDS);
-        System.out.println("Client stopped");
+      try {
+        if (clientHost != null) {
+          clientHost.stop().get(5, TimeUnit.SECONDS);
+          System.out.println("Client stopped");
+        }
+      } catch (Throwable t) {
+        failure = t;
+      }
+      try {
+        if (serverHost != null) {
+          serverHost.stop().get(5, TimeUnit.SECONDS);
+          System.out.println("Server stopped");
+        }
+      } catch (Throwable t) {
+        if (failure == null) {
+          failure = t;
+        } else if (failure != t) {
+          failure.addSuppressed(t);
+        }
+      }
+      if (failure != null) {
+        throw failure;
       }
     } finally {
-      if (serverHost != null) {
-        serverHost.stop().get(5, TimeUnit.SECONDS);
-        System.out.println("Server stopped");
-      }
+      clientHost = null;
+      serverHost = null;
     }
   }
 

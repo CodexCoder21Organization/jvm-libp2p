@@ -51,3 +51,21 @@ Slot request still queued after about 22 minutes; no experiment started. To matc
 
 ## OBSERVED — 2026-12-03T23:04:56.492083+00:00
 One slot request has waited about 27 minutes. No admission marker, build log, test XML or test result exists. Prepared runner syntax passes bash -n; it keeps the named green and revert-only-fix red runs inside the same hold, then compares both HEAD and the working diff with the green snapshot after restoring source. All Gradle commands are bounded at 1200 seconds with forced cleanup after ten more seconds. No build has been attempted or retried. Proposed source patch, red baseline, protocol contract, branch reconciliation and review are preserved remotely, satisfying the useful checkpoint requirement while admission remains pending.
+
+## OBSERVED — 2026-12-03T23:11:22.475830+00:00
+Slot request remains queued after roughly 34 minutes, with no admission marker or native test record. No product changes since the proposed role guard and README wording; no existing Ping tests changed. Runner and interim evidence are remote at https://github.com/CodexCoder21Organization/jvm-libp2p/tree/wip/Q216-ping-size-evidence, now 3e78bc673eb43afc16c17892e65513a0348a8348 (remote verified). Work remains active within the fixed 90-minute task budget.
+
+## OBSERVED — 2026-12-03T23:12:24.652524+00:00
+Read-only /proc fdinfo confirms both machine slots are held by other processes: slot1 has slot wrapper PID 2994417 and inherited descriptors in 2999814/3134753; slot2 has slot wrapper PID 2895397 and inherited descriptors in 3074458/3074472/3135364/3135365/3135411. Each matching descriptor reports FLOCK ADVISORY WRITE on the expected slot file. Q216 wrapper PID 3001925 is alive and queued. No other process or checkout was changed. This establishes real slot admission contention, not a stopped Q216 runner.
+
+## OBSERVED — 2026-12-03T23:14:57.311940+00:00
+Single slot admitted at 2026-12-03T23:14:14.225010+00:00. Fresh fetch/develop merge completed; green baseline HEAD is 59ae2445f79f837ead2c942db30ac753bc18a38f. First named green invocation is executing, with Gradle output in green.log. No test record yet. Selection: *Ping*, HostTestJava.ping, QuicServerTestJava.pingJava, QuicServerTestJava.tlsAndQuicInSameHostPing, plus Spotless and Detekt. Source and tests will not change until that invocation finishes, except the already-scripted later remove-only-fix control.
+
+## OBSERVED — 2026-12-03T23:20:32.989536+00:00
+First named green run progressed through production compilation, scheduler build and test-fixture compilation. Test-source compilation is next; no per-test XML or result is yet claimed. Updated RUNNING report upload succeeded. The active single hold retains the prepared red control and exact restoration check. No source/test changes during this run.
+
+## OBSERVED — 2026-12-03T23:26:19.645980+00:00
+Runner-owned native XML shows 73/73 first-attempt passes, zero failures/errors/skips/retry records. All six PingResponderSizeTest pairs pass (0.057–0.477 seconds); LargeTlsPingPendingWriteTest passes all ten repetitions unchanged. QuicServerTestJava.pingJava passes in 4.613 seconds and tlsAndQuicInSameHostPing in 4.833 seconds, keeping their 1,000-ping loops and original waits. The command also passed Spotless; awaiting its remaining static check before the scripted red control starts. Initial census saved as green-initial-census.txt; final copied XML/census will be in green-results/ and green-census.txt. No source/test edits made during verification.
+
+## OBSERVED — 2026-12-03T23:26:36.262748+00:00
+Full first green command exited 0: BUILD SUCCESSFUL in 11m 43s, 30 executed tasks, including Spotless and Detekt. This supersedes the preceding entry's stale “awaiting static check” phrase. Copied runner census confirms 73/73 passes and zero failures/errors/skips/retries. The script then reverted only Ping.kt to the reconciled baseline and started the six-pair red control under the SAME slot hold; README and all tests remain unchanged.

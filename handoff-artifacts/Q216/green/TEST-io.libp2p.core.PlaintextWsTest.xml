@@ -1,0 +1,1216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="io.libp2p.core.PlaintextWsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-03T23:23:40.748Z" hostname="476526914a8a" time="0.122">
+  <properties/>
+  <testcase name="multiplePingChannelsOnTheSameConnection()" classname="io.libp2p.core.PlaintextWsTest" time="0.122"/>
+  <system-out><![CDATA[Client started
+Server started
+23:23:40.760 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] USER_EVENT: ProtocolNegotiationSucceeded(proto=/mplex/6.7.0)
+23:23:40.760 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] ACTIVE
+23:23:40.760 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.760 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] USER_EVENT: ProtocolNegotiationSucceeded(proto=/mplex/6.7.0)
+23:23:40.761 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] ACTIVE
+23:23:40.761 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.761 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE, MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=OPEN(init), data=EmptyByteBufBE), 0B
+23:23:40.761 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.761 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(init), data=AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 0, widx: 20, cap: 256)), 20B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 13 2f 6d 75 6c 74 69 73 74 72 65 61 6d 2f 31 2e |./multistream/1.|
+|00000010| 30 2e 30 0a                                     |0.0.            |
++--------+-------------------------------------------------+----------------+
+23:23:40.761 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.761 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(init), data=AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 0, widx: 18, cap: 256)), 18B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 11 2f 69 70 66 73 2f 70 69 6e 67 2f 31 2e 30 2e |./ipfs/ping/1.0.|
+|00000010| 30 0a                                           |0.              |
++--------+-------------------------------------------------+----------------+
+23:23:40.761 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.761 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ, MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=OPEN(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 0, cap: 0/0, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 7, widx: 7, cap: 64))), 0B
+23:23:40.761 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(resp), data=AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 0, widx: 20, cap: 256)), 20B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 13 2f 6d 75 6c 74 69 73 74 72 65 61 6d 2f 31 2e |./multistream/1.|
+|00000010| 30 2e 30 0a                                     |0.0.            |
++--------+-------------------------------------------------+----------------+
+23:23:40.761 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.761 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 20, cap: 20/20, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 27, widx: 27, cap: 64))), 20B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 13 2f 6d 75 6c 74 69 73 74 72 65 61 6d 2f 31 2e |./multistream/1.|
+|00000010| 30 2e 30 0a                                     |0.0.            |
++--------+-------------------------------------------------+----------------+
+23:23:40.761 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 18, cap: 18/18, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 25, widx: 25, cap: 64))), 18B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 11 2f 69 70 66 73 2f 70 69 6e 67 2f 31 2e 30 2e |./ipfs/ping/1.0.|
+|00000010| 30 0a                                           |0.              |
++--------+-------------------------------------------------+----------------+
+Ping stream created
+23:23:40.761 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(resp), data=AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 0, widx: 18, cap: 256)), 18B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 11 2f 69 70 66 73 2f 70 69 6e 67 2f 31 2e 30 2e |./ipfs/ping/1.0.|
+|00000010| 30 0a                                           |0.              |
++--------+-------------------------------------------------+----------------+
+23:23:40.761 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.762 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.762 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 20, cap: 20/20, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 27, widx: 27, cap: 64))), 20B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 13 2f 6d 75 6c 74 69 73 74 72 65 61 6d 2f 31 2e |./multistream/1.|
+|00000010| 30 2e 30 0a                                     |0.0.            |
++--------+-------------------------------------------------+----------------+
+23:23:40.762 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 18, cap: 18/18, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 25, widx: 25, cap: 64))), 18B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 11 2f 69 70 66 73 2f 70 69 6e 67 2f 31 2e 30 2e |./ipfs/ping/1.0.|
+|00000010| 30 0a                                           |0.              |
++--------+-------------------------------------------------+----------------+
+23:23:40.762 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping controller created
+23:23:40.763 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE, MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=OPEN(init), data=EmptyByteBufBE), 0B
+23:23:40.763 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.763 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(init), data=AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 0, widx: 20, cap: 256)), 20B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 13 2f 6d 75 6c 74 69 73 74 72 65 61 6d 2f 31 2e |./multistream/1.|
+|00000010| 30 2e 30 0a                                     |0.0.            |
++--------+-------------------------------------------------+----------------+
+23:23:40.763 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.763 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(init), data=AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 0, widx: 18, cap: 256)), 18B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 11 2f 69 70 66 73 2f 70 69 6e 67 2f 31 2e 30 2e |./ipfs/ping/1.0.|
+|00000010| 30 0a                                           |0.              |
++--------+-------------------------------------------------+----------------+
+23:23:40.763 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.763 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ, MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=OPEN(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 0, cap: 0/0, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 7, widx: 7, cap: 64))), 0B
+23:23:40.764 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(resp), data=AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 0, widx: 20, cap: 256)), 20B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 13 2f 6d 75 6c 74 69 73 74 72 65 61 6d 2f 31 2e |./multistream/1.|
+|00000010| 30 2e 30 0a                                     |0.0.            |
++--------+-------------------------------------------------+----------------+
+23:23:40.764 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.764 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 20, cap: 20/20, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 27, widx: 27, cap: 64))), 20B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 13 2f 6d 75 6c 74 69 73 74 72 65 61 6d 2f 31 2e |./multistream/1.|
+|00000010| 30 2e 30 0a                                     |0.0.            |
++--------+-------------------------------------------------+----------------+
+23:23:40.764 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 18, cap: 18/18, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 25, widx: 25, cap: 64))), 18B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 11 2f 69 70 66 73 2f 70 69 6e 67 2f 31 2e 30 2e |./ipfs/ping/1.0.|
+|00000010| 30 0a                                           |0.              |
++--------+-------------------------------------------------+----------------+
+23:23:40.765 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 20, cap: 20/20, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 27, widx: 27, cap: 64))), 20B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 13 2f 6d 75 6c 74 69 73 74 72 65 61 6d 2f 31 2e |./multistream/1.|
+|00000010| 30 2e 30 0a                                     |0.0.            |
++--------+-------------------------------------------------+----------------+
+23:23:40.765 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping stream created
+23:23:40.769 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(resp), data=AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 0, widx: 18, cap: 256)), 18B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 11 2f 69 70 66 73 2f 70 69 6e 67 2f 31 2e 30 2e |./ipfs/ping/1.0.|
+|00000010| 30 0a                                           |0.              |
++--------+-------------------------------------------------+----------------+
+23:23:40.771 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.773 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.773 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 18, cap: 18/18, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 25, widx: 25, cap: 64))), 18B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 11 2f 69 70 66 73 2f 70 69 6e 67 2f 31 2e 30 2e |./ipfs/ping/1.0.|
+|00000010| 30 0a                                           |0.              |
++--------+-------------------------------------------------+----------------+
+23:23:40.774 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping controller created
+23:23:40.774 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE, MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=OPEN(init), data=EmptyByteBufBE), 0B
+23:23:40.774 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.774 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(init), data=AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 0, widx: 20, cap: 256)), 20B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 13 2f 6d 75 6c 74 69 73 74 72 65 61 6d 2f 31 2e |./multistream/1.|
+|00000010| 30 2e 30 0a                                     |0.0.            |
++--------+-------------------------------------------------+----------------+
+23:23:40.774 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.774 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(init), data=AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 0, widx: 18, cap: 256)), 18B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 11 2f 69 70 66 73 2f 70 69 6e 67 2f 31 2e 30 2e |./ipfs/ping/1.0.|
+|00000010| 30 0a                                           |0.              |
++--------+-------------------------------------------------+----------------+
+23:23:40.774 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+Ping stream created
+23:23:40.779 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ, MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=OPEN(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 0, cap: 0/0, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 7, widx: 7, cap: 64))), 0B
+23:23:40.779 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(resp), data=AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 0, widx: 20, cap: 256)), 20B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 13 2f 6d 75 6c 74 69 73 74 72 65 61 6d 2f 31 2e |./multistream/1.|
+|00000010| 30 2e 30 0a                                     |0.0.            |
++--------+-------------------------------------------------+----------------+
+23:23:40.779 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.779 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 20, cap: 20/20, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 27, widx: 27, cap: 64))), 20B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 13 2f 6d 75 6c 74 69 73 74 72 65 61 6d 2f 31 2e |./multistream/1.|
+|00000010| 30 2e 30 0a                                     |0.0.            |
++--------+-------------------------------------------------+----------------+
+23:23:40.779 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 18, cap: 18/18, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 25, widx: 25, cap: 64))), 18B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 11 2f 69 70 66 73 2f 70 69 6e 67 2f 31 2e 30 2e |./ipfs/ping/1.0.|
+|00000010| 30 0a                                           |0.              |
++--------+-------------------------------------------------+----------------+
+23:23:40.779 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(resp), data=AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 0, widx: 18, cap: 256)), 18B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 11 2f 69 70 66 73 2f 70 69 6e 67 2f 31 2e 30 2e |./ipfs/ping/1.0.|
+|00000010| 30 0a                                           |0.              |
++--------+-------------------------------------------------+----------------+
+23:23:40.779 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.779 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.779 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 20, cap: 20/20, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 27, widx: 27, cap: 64))), 20B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 13 2f 6d 75 6c 74 69 73 74 72 65 61 6d 2f 31 2e |./multistream/1.|
+|00000010| 30 2e 30 0a                                     |0.0.            |
++--------+-------------------------------------------------+----------------+
+23:23:40.779 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 18, cap: 18/18, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 25, widx: 25, cap: 64))), 18B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 11 2f 69 70 66 73 2f 70 69 6e 67 2f 31 2e 30 2e |./ipfs/ping/1.0.|
+|00000010| 30 0a                                           |0.              |
++--------+-------------------------------------------------+----------------+
+23:23:40.779 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping controller created
+23:23:40.780 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| db c7 80 00 96 8a 8c 2b 05 f0 2e de be 24 b2 26 |.......+.....$.&|
+|00000010| a6 6e 85 de fb e6 8a a6 ba 14 46 04 a1 83 fc 12 |.n........F.....|
++--------+-------------------------------------------------+----------------+
+23:23:40.780 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.780 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| db c7 80 00 96 8a 8c 2b 05 f0 2e de be 24 b2 26 |.......+.....$.&|
+|00000010| a6 6e 85 de fb e6 8a a6 ba 14 46 04 a1 83 fc 12 |.n........F.....|
++--------+-------------------------------------------------+----------------+
+23:23:40.780 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| db c7 80 00 96 8a 8c 2b 05 f0 2e de be 24 b2 26 |.......+.....$.&|
+|00000010| a6 6e 85 de fb e6 8a a6 ba 14 46 04 a1 83 fc 12 |.n........F.....|
++--------+-------------------------------------------------+----------------+
+23:23:40.780 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.780 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.781 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| db c7 80 00 96 8a 8c 2b 05 f0 2e de be 24 b2 26 |.......+.....$.&|
+|00000010| a6 6e 85 de fb e6 8a a6 ba 14 46 04 a1 83 fc 12 |.n........F.....|
++--------+-------------------------------------------------+----------------+
+23:23:40.781 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping 0/1 is 1ms
+23:23:40.782 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| d0 d6 87 26 d9 01 da 90 0c 95 ee 3b d0 28 ce 73 |...&.......;.(.s|
+|00000010| d7 14 58 6a 3c 19 fd ed 22 46 eb 54 09 8d 77 fe |..Xj<..."F.T..w.|
++--------+-------------------------------------------------+----------------+
+23:23:40.782 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.782 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| d0 d6 87 26 d9 01 da 90 0c 95 ee 3b d0 28 ce 73 |...&.......;.(.s|
+|00000010| d7 14 58 6a 3c 19 fd ed 22 46 eb 54 09 8d 77 fe |..Xj<..."F.T..w.|
++--------+-------------------------------------------------+----------------+
+23:23:40.783 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| d0 d6 87 26 d9 01 da 90 0c 95 ee 3b d0 28 ce 73 |...&.......;.(.s|
+|00000010| d7 14 58 6a 3c 19 fd ed 22 46 eb 54 09 8d 77 fe |..Xj<..."F.T..w.|
++--------+-------------------------------------------------+----------------+
+23:23:40.783 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.783 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.786 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| d0 d6 87 26 d9 01 da 90 0c 95 ee 3b d0 28 ce 73 |...&.......;.(.s|
+|00000010| d7 14 58 6a 3c 19 fd ed 22 46 eb 54 09 8d 77 fe |..Xj<..."F.T..w.|
++--------+-------------------------------------------------+----------------+
+23:23:40.786 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping 1/1 is 5ms
+23:23:40.787 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 77 84 cc c4 33 ae 08 a6 27 a4 b2 0d 10 b1 f3 d5 |w...3...'.......|
+|00000010| 4f 56 09 ad a1 2b 8b 8f 94 52 d0 f4 9e d2 58 51 |OV...+...R....XQ|
++--------+-------------------------------------------------+----------------+
+23:23:40.787 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.788 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 77 84 cc c4 33 ae 08 a6 27 a4 b2 0d 10 b1 f3 d5 |w...3...'.......|
+|00000010| 4f 56 09 ad a1 2b 8b 8f 94 52 d0 f4 9e d2 58 51 |OV...+...R....XQ|
++--------+-------------------------------------------------+----------------+
+23:23:40.788 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 77 84 cc c4 33 ae 08 a6 27 a4 b2 0d 10 b1 f3 d5 |w...3...'.......|
+|00000010| 4f 56 09 ad a1 2b 8b 8f 94 52 d0 f4 9e d2 58 51 |OV...+...R....XQ|
++--------+-------------------------------------------------+----------------+
+23:23:40.788 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.788 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.788 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 77 84 cc c4 33 ae 08 a6 27 a4 b2 0d 10 b1 f3 d5 |w...3...'.......|
+|00000010| 4f 56 09 ad a1 2b 8b 8f 94 52 d0 f4 9e d2 58 51 |OV...+...R....XQ|
++--------+-------------------------------------------------+----------------+
+23:23:40.788 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping 2/1 is 2ms
+23:23:40.788 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| c3 d3 00 20 54 a6 58 a6 b4 dc a7 36 99 fc 6a 82 |... T.X....6..j.|
+|00000010| 24 7d 59 a2 56 0a ca 9a 65 7a 84 ff 84 e6 ca 7d |$}Y.V...ez.....}|
++--------+-------------------------------------------------+----------------+
+23:23:40.788 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.788 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| c3 d3 00 20 54 a6 58 a6 b4 dc a7 36 99 fc 6a 82 |... T.X....6..j.|
+|00000010| 24 7d 59 a2 56 0a ca 9a 65 7a 84 ff 84 e6 ca 7d |$}Y.V...ez.....}|
++--------+-------------------------------------------------+----------------+
+23:23:40.788 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| c3 d3 00 20 54 a6 58 a6 b4 dc a7 36 99 fc 6a 82 |... T.X....6..j.|
+|00000010| 24 7d 59 a2 56 0a ca 9a 65 7a 84 ff 84 e6 ca 7d |$}Y.V...ez.....}|
++--------+-------------------------------------------------+----------------+
+23:23:40.788 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.788 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.788 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| c3 d3 00 20 54 a6 58 a6 b4 dc a7 36 99 fc 6a 82 |... T.X....6..j.|
+|00000010| 24 7d 59 a2 56 0a ca 9a 65 7a 84 ff 84 e6 ca 7d |$}Y.V...ez.....}|
++--------+-------------------------------------------------+----------------+
+23:23:40.788 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping 0/2 is 0ms
+23:23:40.788 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 0e 66 15 b0 83 49 31 9d 1b dd 59 c6 38 d7 ee de |.f...I1...Y.8...|
+|00000010| 11 74 28 9f 5b 5f 49 cb 2a 49 56 e8 d4 7e ba 8a |.t(.[_I.*IV..~..|
++--------+-------------------------------------------------+----------------+
+23:23:40.788 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.789 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 0e 66 15 b0 83 49 31 9d 1b dd 59 c6 38 d7 ee de |.f...I1...Y.8...|
+|00000010| 11 74 28 9f 5b 5f 49 cb 2a 49 56 e8 d4 7e ba 8a |.t(.[_I.*IV..~..|
++--------+-------------------------------------------------+----------------+
+23:23:40.790 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 0e 66 15 b0 83 49 31 9d 1b dd 59 c6 38 d7 ee de |.f...I1...Y.8...|
+|00000010| 11 74 28 9f 5b 5f 49 cb 2a 49 56 e8 d4 7e ba 8a |.t(.[_I.*IV..~..|
++--------+-------------------------------------------------+----------------+
+23:23:40.790 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.790 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.791 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 0e 66 15 b0 83 49 31 9d 1b dd 59 c6 38 d7 ee de |.f...I1...Y.8...|
+|00000010| 11 74 28 9f 5b 5f 49 cb 2a 49 56 e8 d4 7e ba 8a |.t(.[_I.*IV..~..|
++--------+-------------------------------------------------+----------------+
+23:23:40.792 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping 1/2 is 4ms
+23:23:40.794 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 93 63 e1 6c 19 3e 82 3a 43 7f a6 28 f1 fb 65 d7 |.c.l.>.:C..(..e.|
+|00000010| f4 b6 e3 2d 04 f9 75 df 3f 3a d0 5e 1a 80 b3 fe |...-..u.?:.^....|
++--------+-------------------------------------------------+----------------+
+23:23:40.794 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.794 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 93 63 e1 6c 19 3e 82 3a 43 7f a6 28 f1 fb 65 d7 |.c.l.>.:C..(..e.|
+|00000010| f4 b6 e3 2d 04 f9 75 df 3f 3a d0 5e 1a 80 b3 fe |...-..u.?:.^....|
++--------+-------------------------------------------------+----------------+
+23:23:40.794 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 93 63 e1 6c 19 3e 82 3a 43 7f a6 28 f1 fb 65 d7 |.c.l.>.:C..(..e.|
+|00000010| f4 b6 e3 2d 04 f9 75 df 3f 3a d0 5e 1a 80 b3 fe |...-..u.?:.^....|
++--------+-------------------------------------------------+----------------+
+23:23:40.794 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.794 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 93 63 e1 6c 19 3e 82 3a 43 7f a6 28 f1 fb 65 d7 |.c.l.>.:C..(..e.|
+|00000010| f4 b6 e3 2d 04 f9 75 df 3f 3a d0 5e 1a 80 b3 fe |...-..u.?:.^....|
++--------+-------------------------------------------------+----------------+
+23:23:40.794 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping 2/2 is 1ms
+23:23:40.794 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| f3 f3 ae 13 04 c0 d5 b9 1b 45 10 59 7a 47 76 cb |.........E.YzGv.|
+|00000010| 50 d3 91 03 77 80 f2 b9 43 6d 75 73 d7 d7 64 74 |P...w...Cmus..dt|
++--------+-------------------------------------------------+----------------+
+23:23:40.794 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.794 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.795 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| f3 f3 ae 13 04 c0 d5 b9 1b 45 10 59 7a 47 76 cb |.........E.YzGv.|
+|00000010| 50 d3 91 03 77 80 f2 b9 43 6d 75 73 d7 d7 64 74 |P...w...Cmus..dt|
++--------+-------------------------------------------------+----------------+
+23:23:40.795 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| f3 f3 ae 13 04 c0 d5 b9 1b 45 10 59 7a 47 76 cb |.........E.YzGv.|
+|00000010| 50 d3 91 03 77 80 f2 b9 43 6d 75 73 d7 d7 64 74 |P...w...Cmus..dt|
++--------+-------------------------------------------------+----------------+
+23:23:40.795 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.795 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.795 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| f3 f3 ae 13 04 c0 d5 b9 1b 45 10 59 7a 47 76 cb |.........E.YzGv.|
+|00000010| 50 d3 91 03 77 80 f2 b9 43 6d 75 73 d7 d7 64 74 |P...w...Cmus..dt|
++--------+-------------------------------------------------+----------------+
+23:23:40.795 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping 0/3 is 1ms
+23:23:40.796 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| b1 46 ae 47 45 3f ee e2 13 d5 41 e0 bf ba 5b 67 |.F.GE?....A...[g|
+|00000010| c9 78 9d cd 31 80 e0 a7 9a 6a b0 1e 00 27 d5 b8 |.x..1....j...'..|
++--------+-------------------------------------------------+----------------+
+23:23:40.797 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.800 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| b1 46 ae 47 45 3f ee e2 13 d5 41 e0 bf ba 5b 67 |.F.GE?....A...[g|
+|00000010| c9 78 9d cd 31 80 e0 a7 9a 6a b0 1e 00 27 d5 b8 |.x..1....j...'..|
++--------+-------------------------------------------------+----------------+
+23:23:40.800 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| b1 46 ae 47 45 3f ee e2 13 d5 41 e0 bf ba 5b 67 |.F.GE?....A...[g|
+|00000010| c9 78 9d cd 31 80 e0 a7 9a 6a b0 1e 00 27 d5 b8 |.x..1....j...'..|
++--------+-------------------------------------------------+----------------+
+23:23:40.801 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.801 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.802 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| b1 46 ae 47 45 3f ee e2 13 d5 41 e0 bf ba 5b 67 |.F.GE?....A...[g|
+|00000010| c9 78 9d cd 31 80 e0 a7 9a 6a b0 1e 00 27 d5 b8 |.x..1....j...'..|
++--------+-------------------------------------------------+----------------+
+Ping 1/3 is 6ms
+23:23:40.802 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.802 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| b6 2b 91 ed 72 4e 09 6c a0 86 d4 aa 5c 4d ad fe |.+..rN.l....\M..|
+|00000010| aa 19 c2 ba 82 ba d3 3b ea f7 25 d8 7d 3c 92 8a |.......;..%.}<..|
++--------+-------------------------------------------------+----------------+
+23:23:40.802 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.803 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| b6 2b 91 ed 72 4e 09 6c a0 86 d4 aa 5c 4d ad fe |.+..rN.l....\M..|
+|00000010| aa 19 c2 ba 82 ba d3 3b ea f7 25 d8 7d 3c 92 8a |.......;..%.}<..|
++--------+-------------------------------------------------+----------------+
+23:23:40.803 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| b6 2b 91 ed 72 4e 09 6c a0 86 d4 aa 5c 4d ad fe |.+..rN.l....\M..|
+|00000010| aa 19 c2 ba 82 ba d3 3b ea f7 25 d8 7d 3c 92 8a |.......;..%.}<..|
++--------+-------------------------------------------------+----------------+
+23:23:40.803 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.804 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.804 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| b6 2b 91 ed 72 4e 09 6c a0 86 d4 aa 5c 4d ad fe |.+..rN.l....\M..|
+|00000010| aa 19 c2 ba 82 ba d3 3b ea f7 25 d8 7d 3c 92 8a |.......;..%.}<..|
++--------+-------------------------------------------------+----------------+
+Ping 2/3 is 2ms
+23:23:40.804 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.804 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| cd 3b d1 28 35 e1 21 2f bb fe ab d8 26 90 f9 6a |.;.(5.!/....&..j|
+|00000010| 62 1b bc cb 0c d0 69 aa 9e fc dd c0 ab 5f 65 f0 |b.....i......_e.|
++--------+-------------------------------------------------+----------------+
+23:23:40.804 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.804 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| cd 3b d1 28 35 e1 21 2f bb fe ab d8 26 90 f9 6a |.;.(5.!/....&..j|
+|00000010| 62 1b bc cb 0c d0 69 aa 9e fc dd c0 ab 5f 65 f0 |b.....i......_e.|
++--------+-------------------------------------------------+----------------+
+23:23:40.805 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| cd 3b d1 28 35 e1 21 2f bb fe ab d8 26 90 f9 6a |.;.(5.!/....&..j|
+|00000010| 62 1b bc cb 0c d0 69 aa 9e fc dd c0 ab 5f 65 f0 |b.....i......_e.|
++--------+-------------------------------------------------+----------------+
+23:23:40.806 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.806 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.806 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| cd 3b d1 28 35 e1 21 2f bb fe ab d8 26 90 f9 6a |.;.(5.!/....&..j|
+|00000010| 62 1b bc cb 0c d0 69 aa 9e fc dd c0 ab 5f 65 f0 |b.....i......_e.|
++--------+-------------------------------------------------+----------------+
+Ping 0/4 is 2ms
+23:23:40.806 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.806 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 28 91 62 ef ca da cb b4 63 dc 78 7c a3 1f 65 03 |(.b.....c.x|..e.|
+|00000010| 02 97 9e 2a 48 36 c0 7a 66 76 f4 fe db 6a 56 a5 |...*H6.zfv...jV.|
++--------+-------------------------------------------------+----------------+
+23:23:40.810 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.811 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 28 91 62 ef ca da cb b4 63 dc 78 7c a3 1f 65 03 |(.b.....c.x|..e.|
+|00000010| 02 97 9e 2a 48 36 c0 7a 66 76 f4 fe db 6a 56 a5 |...*H6.zfv...jV.|
++--------+-------------------------------------------------+----------------+
+23:23:40.811 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 28 91 62 ef ca da cb b4 63 dc 78 7c a3 1f 65 03 |(.b.....c.x|..e.|
+|00000010| 02 97 9e 2a 48 36 c0 7a 66 76 f4 fe db 6a 56 a5 |...*H6.zfv...jV.|
++--------+-------------------------------------------------+----------------+
+23:23:40.811 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.811 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.814 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 28 91 62 ef ca da cb b4 63 dc 78 7c a3 1f 65 03 |(.b.....c.x|..e.|
+|00000010| 02 97 9e 2a 48 36 c0 7a 66 76 f4 fe db 6a 56 a5 |...*H6.zfv...jV.|
++--------+-------------------------------------------------+----------------+
+23:23:40.814 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping 1/4 is 8ms
+23:23:40.822 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| d9 0f d5 3e 85 ec 82 90 16 75 34 e3 8c e6 b4 fd |...>.....u4.....|
+|00000010| c1 a9 f0 01 01 7e 42 aa b5 7d c4 4d d0 b5 07 47 |.....~B..}.M...G|
++--------+-------------------------------------------------+----------------+
+23:23:40.822 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.823 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| d9 0f d5 3e 85 ec 82 90 16 75 34 e3 8c e6 b4 fd |...>.....u4.....|
+|00000010| c1 a9 f0 01 01 7e 42 aa b5 7d c4 4d d0 b5 07 47 |.....~B..}.M...G|
++--------+-------------------------------------------------+----------------+
+23:23:40.823 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| d9 0f d5 3e 85 ec 82 90 16 75 34 e3 8c e6 b4 fd |...>.....u4.....|
+|00000010| c1 a9 f0 01 01 7e 42 aa b5 7d c4 4d d0 b5 07 47 |.....~B..}.M...G|
++--------+-------------------------------------------------+----------------+
+23:23:40.824 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.824 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.824 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| d9 0f d5 3e 85 ec 82 90 16 75 34 e3 8c e6 b4 fd |...>.....u4.....|
+|00000010| c1 a9 f0 01 01 7e 42 aa b5 7d c4 4d d0 b5 07 47 |.....~B..}.M...G|
++--------+-------------------------------------------------+----------------+
+Ping 2/4 is 2ms
+23:23:40.824 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.824 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 5a 3e 26 9c 4a c4 86 eb 5c a1 a7 63 52 30 6e 6c |Z>&.J...\..cR0nl|
+|00000010| 78 55 f4 8e d6 e9 8a 18 42 5a bf 71 45 d0 b4 ca |xU......BZ.qE...|
++--------+-------------------------------------------------+----------------+
+23:23:40.824 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.824 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 5a 3e 26 9c 4a c4 86 eb 5c a1 a7 63 52 30 6e 6c |Z>&.J...\..cR0nl|
+|00000010| 78 55 f4 8e d6 e9 8a 18 42 5a bf 71 45 d0 b4 ca |xU......BZ.qE...|
++--------+-------------------------------------------------+----------------+
+23:23:40.824 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 5a 3e 26 9c 4a c4 86 eb 5c a1 a7 63 52 30 6e 6c |Z>&.J...\..cR0nl|
+|00000010| 78 55 f4 8e d6 e9 8a 18 42 5a bf 71 45 d0 b4 ca |xU......BZ.qE...|
++--------+-------------------------------------------------+----------------+
+23:23:40.824 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.824 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 5a 3e 26 9c 4a c4 86 eb 5c a1 a7 63 52 30 6e 6c |Z>&.J...\..cR0nl|
+|00000010| 78 55 f4 8e d6 e9 8a 18 42 5a bf 71 45 d0 b4 ca |xU......BZ.qE...|
++--------+-------------------------------------------------+----------------+
+Ping 0/5 is 0ms
+23:23:40.825 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.825 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.825 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 06 ae c5 ad 13 8b 9e 64 3d 99 4e e6 97 8b f6 18 |.......d=.N.....|
+|00000010| 27 f1 b8 74 bc 54 4f 2d 87 a7 61 33 65 0c 5e 3c |'..t.TO-..a3e.^<|
++--------+-------------------------------------------------+----------------+
+23:23:40.825 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.825 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 06 ae c5 ad 13 8b 9e 64 3d 99 4e e6 97 8b f6 18 |.......d=.N.....|
+|00000010| 27 f1 b8 74 bc 54 4f 2d 87 a7 61 33 65 0c 5e 3c |'..t.TO-..a3e.^<|
++--------+-------------------------------------------------+----------------+
+23:23:40.825 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 06 ae c5 ad 13 8b 9e 64 3d 99 4e e6 97 8b f6 18 |.......d=.N.....|
+|00000010| 27 f1 b8 74 bc 54 4f 2d 87 a7 61 33 65 0c 5e 3c |'..t.TO-..a3e.^<|
++--------+-------------------------------------------------+----------------+
+23:23:40.827 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.827 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.832 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 06 ae c5 ad 13 8b 9e 64 3d 99 4e e6 97 8b f6 18 |.......d=.N.....|
+|00000010| 27 f1 b8 74 bc 54 4f 2d 87 a7 61 33 65 0c 5e 3c |'..t.TO-..a3e.^<|
++--------+-------------------------------------------------+----------------+
+23:23:40.832 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping 1/5 is 7ms
+23:23:40.832 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 9d f3 8d 6d 6e b3 5d 1c c5 e0 2b 4e b1 7c dd ab |...mn.]...+N.|..|
+|00000010| 6e 29 db a7 7b 68 94 2f 45 89 f8 c0 51 d9 ea f2 |n)..{h./E...Q...|
++--------+-------------------------------------------------+----------------+
+23:23:40.833 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.835 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 9d f3 8d 6d 6e b3 5d 1c c5 e0 2b 4e b1 7c dd ab |...mn.]...+N.|..|
+|00000010| 6e 29 db a7 7b 68 94 2f 45 89 f8 c0 51 d9 ea f2 |n)..{h./E...Q...|
++--------+-------------------------------------------------+----------------+
+23:23:40.835 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 9d f3 8d 6d 6e b3 5d 1c c5 e0 2b 4e b1 7c dd ab |...mn.]...+N.|..|
+|00000010| 6e 29 db a7 7b 68 94 2f 45 89 f8 c0 51 d9 ea f2 |n)..{h./E...Q...|
++--------+-------------------------------------------------+----------------+
+23:23:40.835 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.835 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.835 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 9d f3 8d 6d 6e b3 5d 1c c5 e0 2b 4e b1 7c dd ab |...mn.]...+N.|..|
+|00000010| 6e 29 db a7 7b 68 94 2f 45 89 f8 c0 51 d9 ea f2 |n)..{h./E...Q...|
++--------+-------------------------------------------------+----------------+
+23:23:40.835 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping 2/5 is 3ms
+23:23:40.851 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| c4 2f b4 a6 fc 17 c4 5e 87 44 5c ab 2a 00 ba f0 |./.....^.D\.*...|
+|00000010| 14 91 14 a5 2c 24 a1 b2 fe ef 28 db 9e ed 4c 33 |....,$....(...L3|
++--------+-------------------------------------------------+----------------+
+23:23:40.851 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.851 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| c4 2f b4 a6 fc 17 c4 5e 87 44 5c ab 2a 00 ba f0 |./.....^.D\.*...|
+|00000010| 14 91 14 a5 2c 24 a1 b2 fe ef 28 db 9e ed 4c 33 |....,$....(...L3|
++--------+-------------------------------------------------+----------------+
+23:23:40.852 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| c4 2f b4 a6 fc 17 c4 5e 87 44 5c ab 2a 00 ba f0 |./.....^.D\.*...|
+|00000010| 14 91 14 a5 2c 24 a1 b2 fe ef 28 db 9e ed 4c 33 |....,$....(...L3|
++--------+-------------------------------------------------+----------------+
+23:23:40.852 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.852 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.852 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| c4 2f b4 a6 fc 17 c4 5e 87 44 5c ab 2a 00 ba f0 |./.....^.D\.*...|
+|00000010| 14 91 14 a5 2c 24 a1 b2 fe ef 28 db 9e ed 4c 33 |....,$....(...L3|
++--------+-------------------------------------------------+----------------+
+Ping 0/6 is 1ms
+23:23:40.852 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.852 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 83 27 f0 31 f4 69 53 dc 17 e6 7d a8 42 dd 45 86 |.'.1.iS...}.B.E.|
+|00000010| 84 c1 fc 06 c1 b2 6c d2 7a ed 6a fc d4 41 ee b3 |......l.z.j..A..|
++--------+-------------------------------------------------+----------------+
+23:23:40.852 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.852 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 83 27 f0 31 f4 69 53 dc 17 e6 7d a8 42 dd 45 86 |.'.1.iS...}.B.E.|
+|00000010| 84 c1 fc 06 c1 b2 6c d2 7a ed 6a fc d4 41 ee b3 |......l.z.j..A..|
++--------+-------------------------------------------------+----------------+
+23:23:40.853 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 83 27 f0 31 f4 69 53 dc 17 e6 7d a8 42 dd 45 86 |.'.1.iS...}.B.E.|
+|00000010| 84 c1 fc 06 c1 b2 6c d2 7a ed 6a fc d4 41 ee b3 |......l.z.j..A..|
++--------+-------------------------------------------------+----------------+
+23:23:40.853 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.853 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.853 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 83 27 f0 31 f4 69 53 dc 17 e6 7d a8 42 dd 45 86 |.'.1.iS...}.B.E.|
+|00000010| 84 c1 fc 06 c1 b2 6c d2 7a ed 6a fc d4 41 ee b3 |......l.z.j..A..|
++--------+-------------------------------------------------+----------------+
+Ping 1/6 is 1ms
+23:23:40.853 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.853 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| c5 ec 5e a8 9d ef f3 cd 8f 58 3c f4 6b c8 a0 f6 |..^......X<.k...|
+|00000010| 4b 0b 9e f9 7d 91 80 b6 43 19 eb bf f0 da f3 90 |K...}...C.......|
++--------+-------------------------------------------------+----------------+
+23:23:40.853 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.853 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| c5 ec 5e a8 9d ef f3 cd 8f 58 3c f4 6b c8 a0 f6 |..^......X<.k...|
+|00000010| 4b 0b 9e f9 7d 91 80 b6 43 19 eb bf f0 da f3 90 |K...}...C.......|
++--------+-------------------------------------------------+----------------+
+23:23:40.853 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| c5 ec 5e a8 9d ef f3 cd 8f 58 3c f4 6b c8 a0 f6 |..^......X<.k...|
+|00000010| 4b 0b 9e f9 7d 91 80 b6 43 19 eb bf f0 da f3 90 |K...}...C.......|
++--------+-------------------------------------------------+----------------+
+23:23:40.853 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.853 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.853 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| c5 ec 5e a8 9d ef f3 cd 8f 58 3c f4 6b c8 a0 f6 |..^......X<.k...|
+|00000010| 4b 0b 9e f9 7d 91 80 b6 43 19 eb bf f0 da f3 90 |K...}...C.......|
++--------+-------------------------------------------------+----------------+
+Ping 2/6 is 1ms
+23:23:40.854 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.854 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| db 16 e2 13 d7 92 42 b0 0b cd 93 80 cc 55 e5 06 |......B......U..|
+|00000010| 9c b6 bf 7c 78 06 89 f7 28 05 84 28 e2 64 1f 09 |...|x...(..(.d..|
++--------+-------------------------------------------------+----------------+
+23:23:40.854 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.854 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| db 16 e2 13 d7 92 42 b0 0b cd 93 80 cc 55 e5 06 |......B......U..|
+|00000010| 9c b6 bf 7c 78 06 89 f7 28 05 84 28 e2 64 1f 09 |...|x...(..(.d..|
++--------+-------------------------------------------------+----------------+
+23:23:40.854 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| db 16 e2 13 d7 92 42 b0 0b cd 93 80 cc 55 e5 06 |......B......U..|
+|00000010| 9c b6 bf 7c 78 06 89 f7 28 05 84 28 e2 64 1f 09 |...|x...(..(.d..|
++--------+-------------------------------------------------+----------------+
+23:23:40.854 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.854 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.854 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| db 16 e2 13 d7 92 42 b0 0b cd 93 80 cc 55 e5 06 |......B......U..|
+|00000010| 9c b6 bf 7c 78 06 89 f7 28 05 84 28 e2 64 1f 09 |...|x...(..(.d..|
++--------+-------------------------------------------------+----------------+
+Ping 0/7 is 0ms
+23:23:40.854 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.855 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| f9 8a fd 79 93 3f 22 7c 2d 4f 9d 51 c0 bb 79 08 |...y.?"|-O.Q..y.|
+|00000010| cc d3 07 e0 1c e7 0d 11 be c1 c1 0c 10 9d 59 ca |..............Y.|
++--------+-------------------------------------------------+----------------+
+23:23:40.855 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.855 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| f9 8a fd 79 93 3f 22 7c 2d 4f 9d 51 c0 bb 79 08 |...y.?"|-O.Q..y.|
+|00000010| cc d3 07 e0 1c e7 0d 11 be c1 c1 0c 10 9d 59 ca |..............Y.|
++--------+-------------------------------------------------+----------------+
+23:23:40.855 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| f9 8a fd 79 93 3f 22 7c 2d 4f 9d 51 c0 bb 79 08 |...y.?"|-O.Q..y.|
+|00000010| cc d3 07 e0 1c e7 0d 11 be c1 c1 0c 10 9d 59 ca |..............Y.|
++--------+-------------------------------------------------+----------------+
+23:23:40.855 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.855 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.855 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| f9 8a fd 79 93 3f 22 7c 2d 4f 9d 51 c0 bb 79 08 |...y.?"|-O.Q..y.|
+|00000010| cc d3 07 e0 1c e7 0d 11 be c1 c1 0c 10 9d 59 ca |..............Y.|
++--------+-------------------------------------------------+----------------+
+Ping 1/7 is 1ms
+23:23:40.855 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.855 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| b8 d4 75 fc 56 92 aa 63 99 11 f6 3d 54 65 c6 19 |..u.V..c...=Te..|
+|00000010| d6 9b 56 66 ab ae 0d fe da 72 21 d9 d2 8c 2f ac |..Vf.....r!.../.|
++--------+-------------------------------------------------+----------------+
+23:23:40.856 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.856 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| b8 d4 75 fc 56 92 aa 63 99 11 f6 3d 54 65 c6 19 |..u.V..c...=Te..|
+|00000010| d6 9b 56 66 ab ae 0d fe da 72 21 d9 d2 8c 2f ac |..Vf.....r!.../.|
++--------+-------------------------------------------------+----------------+
+23:23:40.856 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| b8 d4 75 fc 56 92 aa 63 99 11 f6 3d 54 65 c6 19 |..u.V..c...=Te..|
+|00000010| d6 9b 56 66 ab ae 0d fe da 72 21 d9 d2 8c 2f ac |..Vf.....r!.../.|
++--------+-------------------------------------------------+----------------+
+23:23:40.856 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.856 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.856 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| b8 d4 75 fc 56 92 aa 63 99 11 f6 3d 54 65 c6 19 |..u.V..c...=Te..|
+|00000010| d6 9b 56 66 ab ae 0d fe da 72 21 d9 d2 8c 2f ac |..Vf.....r!.../.|
++--------+-------------------------------------------------+----------------+
+Ping 2/7 is 1ms
+23:23:40.856 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.856 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 93 0e 31 b1 bb d6 cd 23 7a ca 13 73 cc 54 3c 8f |..1....#z..s.T<.|
+|00000010| d7 60 fd 87 b6 e4 74 7c 18 f4 fe 0d f4 93 cc 75 |.`....t|.......u|
++--------+-------------------------------------------------+----------------+
+23:23:40.856 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.856 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 93 0e 31 b1 bb d6 cd 23 7a ca 13 73 cc 54 3c 8f |..1....#z..s.T<.|
+|00000010| d7 60 fd 87 b6 e4 74 7c 18 f4 fe 0d f4 93 cc 75 |.`....t|.......u|
++--------+-------------------------------------------------+----------------+
+23:23:40.857 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 93 0e 31 b1 bb d6 cd 23 7a ca 13 73 cc 54 3c 8f |..1....#z..s.T<.|
+|00000010| d7 60 fd 87 b6 e4 74 7c 18 f4 fe 0d f4 93 cc 75 |.`....t|.......u|
++--------+-------------------------------------------------+----------------+
+23:23:40.857 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.857 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.857 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 93 0e 31 b1 bb d6 cd 23 7a ca 13 73 cc 54 3c 8f |..1....#z..s.T<.|
+|00000010| d7 60 fd 87 b6 e4 74 7c 18 f4 fe 0d f4 93 cc 75 |.`....t|.......u|
++--------+-------------------------------------------------+----------------+
+Ping 0/8 is 1ms
+23:23:40.857 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.857 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 6a 5a 1c 41 ee 55 50 ec fc 1f 18 c8 1e 56 d5 30 |jZ.A.UP......V.0|
+|00000010| 93 0e b3 dd a7 d3 ab 38 57 8d e2 5a 37 43 3b b4 |.......8W..Z7C;.|
++--------+-------------------------------------------------+----------------+
+23:23:40.857 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.857 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 6a 5a 1c 41 ee 55 50 ec fc 1f 18 c8 1e 56 d5 30 |jZ.A.UP......V.0|
+|00000010| 93 0e b3 dd a7 d3 ab 38 57 8d e2 5a 37 43 3b b4 |.......8W..Z7C;.|
++--------+-------------------------------------------------+----------------+
+23:23:40.857 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 6a 5a 1c 41 ee 55 50 ec fc 1f 18 c8 1e 56 d5 30 |jZ.A.UP......V.0|
+|00000010| 93 0e b3 dd a7 d3 ab 38 57 8d e2 5a 37 43 3b b4 |.......8W..Z7C;.|
++--------+-------------------------------------------------+----------------+
+23:23:40.857 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.857 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.857 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 6a 5a 1c 41 ee 55 50 ec fc 1f 18 c8 1e 56 d5 30 |jZ.A.UP......V.0|
+|00000010| 93 0e b3 dd a7 d3 ab 38 57 8d e2 5a 37 43 3b b4 |.......8W..Z7C;.|
++--------+-------------------------------------------------+----------------+
+Ping 1/8 is 0ms
+23:23:40.857 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.857 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 01 ea 17 d4 31 f5 ea b8 cf 24 f5 e9 75 01 78 93 |....1....$..u.x.|
+|00000010| ef 3a 68 58 38 8f b4 4f 3b b7 20 fd cf 06 f7 b4 |.:hX8..O;. .....|
++--------+-------------------------------------------------+----------------+
+23:23:40.857 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.857 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 01 ea 17 d4 31 f5 ea b8 cf 24 f5 e9 75 01 78 93 |....1....$..u.x.|
+|00000010| ef 3a 68 58 38 8f b4 4f 3b b7 20 fd cf 06 f7 b4 |.:hX8..O;. .....|
++--------+-------------------------------------------------+----------------+
+23:23:40.858 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 01 ea 17 d4 31 f5 ea b8 cf 24 f5 e9 75 01 78 93 |....1....$..u.x.|
+|00000010| ef 3a 68 58 38 8f b4 4f 3b b7 20 fd cf 06 f7 b4 |.:hX8..O;. .....|
++--------+-------------------------------------------------+----------------+
+23:23:40.858 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.858 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 01 ea 17 d4 31 f5 ea b8 cf 24 f5 e9 75 01 78 93 |....1....$..u.x.|
+|00000010| ef 3a 68 58 38 8f b4 4f 3b b7 20 fd cf 06 f7 b4 |.:hX8..O;. .....|
++--------+-------------------------------------------------+----------------+
+23:23:40.858 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping 2/8 is 1ms
+23:23:40.858 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 82 97 2b ce 5a 24 b3 b7 ab e4 f4 33 af 8d e9 98 |..+.Z$.....3....|
+|00000010| 75 c6 5c 0c fa 4a 93 2b aa ef fd 13 e6 a0 18 70 |u.\..J.+.......p|
++--------+-------------------------------------------------+----------------+
+23:23:40.858 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.858 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.858 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 82 97 2b ce 5a 24 b3 b7 ab e4 f4 33 af 8d e9 98 |..+.Z$.....3....|
+|00000010| 75 c6 5c 0c fa 4a 93 2b aa ef fd 13 e6 a0 18 70 |u.\..J.+.......p|
++--------+-------------------------------------------------+----------------+
+23:23:40.858 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 82 97 2b ce 5a 24 b3 b7 ab e4 f4 33 af 8d e9 98 |..+.Z$.....3....|
+|00000010| 75 c6 5c 0c fa 4a 93 2b aa ef fd 13 e6 a0 18 70 |u.\..J.+.......p|
++--------+-------------------------------------------------+----------------+
+23:23:40.858 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.858 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.859 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(resp), data=SimpleLeakAwareByteBuf(UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64)))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 82 97 2b ce 5a 24 b3 b7 ab e4 f4 33 af 8d e9 98 |..+.Z$.....3....|
+|00000010| 75 c6 5c 0c fa 4a 93 2b aa ef fd 13 e6 a0 18 70 |u.\..J.+.......p|
++--------+-------------------------------------------------+----------------+
+23:23:40.859 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping 0/9 is 1ms
+23:23:40.859 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| f7 0d 86 68 53 1c 22 02 c6 00 f6 97 e0 72 37 0c |...hS."......r7.|
+|00000010| d3 0c 19 80 d0 00 fb ba 50 9e c8 f0 18 74 a7 8c |........P....t..|
++--------+-------------------------------------------------+----------------+
+23:23:40.859 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.859 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| f7 0d 86 68 53 1c 22 02 c6 00 f6 97 e0 72 37 0c |...hS."......r7.|
+|00000010| d3 0c 19 80 d0 00 fb ba 50 9e c8 f0 18 74 a7 8c |........P....t..|
++--------+-------------------------------------------------+----------------+
+23:23:40.859 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| f7 0d 86 68 53 1c 22 02 c6 00 f6 97 e0 72 37 0c |...hS."......r7.|
+|00000010| d3 0c 19 80 d0 00 fb ba 50 9e c8 f0 18 74 a7 8c |........P....t..|
++--------+-------------------------------------------------+----------------+
+23:23:40.859 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.859 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.859 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| f7 0d 86 68 53 1c 22 02 c6 00 f6 97 e0 72 37 0c |...hS."......r7.|
+|00000010| d3 0c 19 80 d0 00 fb ba 50 9e c8 f0 18 74 a7 8c |........P....t..|
++--------+-------------------------------------------------+----------------+
+23:23:40.859 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+Ping 1/9 is 0ms
+23:23:40.860 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| d1 81 08 3f 99 6d 55 7f 5f 5c ef 51 cd dc c2 63 |...?.mU._\.Q...c|
+|00000010| 5c a5 2c 22 71 67 78 6a 1b 09 9b 05 f5 9d d9 b0 |\.,"qgxj........|
++--------+-------------------------------------------------+----------------+
+23:23:40.860 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.860 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| d1 81 08 3f 99 6d 55 7f 5f 5c ef 51 cd dc c2 63 |...?.mU._\.Q...c|
+|00000010| 5c a5 2c 22 71 67 78 6a 1b 09 9b 05 f5 9d d9 b0 |\.,"qgxj........|
++--------+-------------------------------------------------+----------------+
+23:23:40.860 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| d1 81 08 3f 99 6d 55 7f 5f 5c ef 51 cd dc c2 63 |...?.mU._\.Q...c|
+|00000010| 5c a5 2c 22 71 67 78 6a 1b 09 9b 05 f5 9d d9 b0 |\.,"qgxj........|
++--------+-------------------------------------------------+----------------+
+23:23:40.860 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.860 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| d1 81 08 3f 99 6d 55 7f 5f 5c ef 51 cd dc c2 63 |...?.mU._\.Q...c|
+|00000010| 5c a5 2c 22 71 67 78 6a 1b 09 9b 05 f5 9d d9 b0 |\.,"qgxj........|
++--------+-------------------------------------------------+----------------+
+23:23:40.862 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.862 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+Ping 2/9 is 1ms
+23:23:40.863 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 64 f9 60 81 be de 62 3f 37 d9 8c 42 72 ed 57 ed |d.`...b?7..Br.W.|
+|00000010| 85 b3 d4 42 e9 38 95 12 bf 58 b7 f9 83 e1 4c ff |...B.8...X....L.|
++--------+-------------------------------------------------+----------------+
+23:23:40.863 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.863 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 64 f9 60 81 be de 62 3f 37 d9 8c 42 72 ed 57 ed |d.`...b?7..Br.W.|
+|00000010| 85 b3 d4 42 e9 38 95 12 bf 58 b7 f9 83 e1 4c ff |...B.8...X....L.|
++--------+-------------------------------------------------+----------------+
+23:23:40.863 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/16/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 64 f9 60 81 be de 62 3f 37 d9 8c 42 72 ed 57 ed |d.`...b?7..Br.W.|
+|00000010| 85 b3 d4 42 e9 38 95 12 bf 58 b7 f9 83 e1 4c ff |...B.8...X....L.|
++--------+-------------------------------------------------+----------------+
+23:23:40.863 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.863 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.863 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/16/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 64 f9 60 81 be de 62 3f 37 d9 8c 42 72 ed 57 ed |d.`...b?7..Br.W.|
+|00000010| 85 b3 d4 42 e9 38 95 12 bf 58 b7 f9 83 e1 4c ff |...B.8...X....L.|
++--------+-------------------------------------------------+----------------+
+Ping 0/10 is 1ms
+23:23:40.863 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.863 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 68 25 f5 94 e8 9a d9 00 13 24 f7 b4 7d cf fa 0b |h%.......$..}...|
+|00000010| 69 c7 eb b0 18 c9 ad 43 32 ad af 96 b9 61 82 f9 |i......C2....a..|
++--------+-------------------------------------------------+----------------+
+23:23:40.863 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.863 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 68 25 f5 94 e8 9a d9 00 13 24 f7 b4 7d cf fa 0b |h%.......$..}...|
+|00000010| 69 c7 eb b0 18 c9 ad 43 32 ad af 96 b9 61 82 f9 |i......C2....a..|
++--------+-------------------------------------------------+----------------+
+23:23:40.864 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/17/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 68 25 f5 94 e8 9a d9 00 13 24 f7 b4 7d cf fa 0b |h%.......$..}...|
+|00000010| 69 c7 eb b0 18 c9 ad 43 32 ad af 96 b9 61 82 f9 |i......C2....a..|
++--------+-------------------------------------------------+----------------+
+23:23:40.864 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.864 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.864 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/17/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 68 25 f5 94 e8 9a d9 00 13 24 f7 b4 7d cf fa 0b |h%.......$..}...|
+|00000010| 69 c7 eb b0 18 c9 ad 43 32 ad af 96 b9 61 82 f9 |i......C2....a..|
++--------+-------------------------------------------------+----------------+
+Ping 1/10 is 1ms
+23:23:40.864 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.864 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(init), data=UnpooledHeapByteBuf(ridx: 0, widx: 32, cap: 32/32)), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 7a c9 1f 9b 4f b0 ca da 3b 91 18 04 d0 98 54 ba |z...O...;.....T.|
+|00000010| 46 4e c5 e3 31 ec 72 f5 31 42 cc b5 05 2c 27 ff |FN..1.r.1B...,'.|
++--------+-------------------------------------------------+----------------+
+23:23:40.864 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] FLUSH
+23:23:40.864 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(init), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 7a c9 1f 9b 4f b0 ca da 3b 91 18 04 d0 98 54 ba |z...O...;.....T.|
+|00000010| 46 4e c5 e3 31 ec 72 f5 31 42 cc b5 05 2c 27 ff |FN..1.r.1B...,'.|
++--------+-------------------------------------------------+----------------+
+23:23:40.864 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] WRITE: MplexFrame(id=c62c89fffe62622d-003010cc-000000b0-ada4226355780352-8f688e8f/18/false, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 7a c9 1f 9b 4f b0 ca da 3b 91 18 04 d0 98 54 ba |z...O...;.....T.|
+|00000010| 46 4e c5 e3 31 ec 72 f5 31 42 cc b5 05 2c 27 ff |FN..1.r.1B...,'.|
++--------+-------------------------------------------------+----------------+
+23:23:40.864 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] FLUSH
+23:23:40.864 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.864 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ: MplexFrame(id=c62c89fffe62622d-003010cc-000000af-346b146355780350-a6ae6918/18/true, flag=DATA(resp), data=UnpooledSlicedByteBuf(ridx: 0, widx: 32, cap: 32/32, unwrapped: AdaptivePoolingAllocator$AdaptiveByteBuf(ridx: 39, widx: 39, cap: 64))), 32B
+         +-------------------------------------------------+
+         |  0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f |
++--------+-------------------------------------------------+----------------+
+|00000000| 7a c9 1f 9b 4f b0 ca da 3b 91 18 04 d0 98 54 ba |z...O...;.....T.|
+|00000010| 46 4e c5 e3 31 ec 72 f5 31 42 cc b5 05 2c 27 ff |FN..1.r.1B...,'.|
++--------+-------------------------------------------------+----------------+
+Ping 2/10 is 0ms
+23:23:40.865 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] READ COMPLETE
+23:23:40.865 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 - R:/127.0.0.1:4002] CLOSE
+23:23:40.866 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 ! R:/127.0.0.1:4002] INACTIVE
+23:23:40.866 [libp2p-nio-worker-3-7] [?[32mINFO?[m] client-host - [id: 0xa6ae6918, L:/127.0.0.1:36682 ! R:/127.0.0.1:4002] UNREGISTERED
+Client Host stopped
+23:23:40.866 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 - R:/127.0.0.1:36682] READ COMPLETE
+23:23:40.867 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 ! R:/127.0.0.1:36682] CLOSE
+23:23:40.867 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 ! R:/127.0.0.1:36682] INACTIVE
+23:23:40.868 [libp2p-nio-worker-3-8] [?[32mINFO?[m] server-host - [id: 0x8f688e8f, L:/127.0.0.1:4002 ! R:/127.0.0.1:36682] UNREGISTERED
+Server Host stopped
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

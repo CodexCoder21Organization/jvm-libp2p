@@ -1,0 +1,24 @@
+The handoff asks for the combined Netty/libp2p release to be held until the remaining Ping failure is resolved. The current task specifically asks to “fix the responder so the test passes, keeping existing tests unchanged”; the required native run failed when a default-size responder received 500-byte requests in both QUIC and TCP/TLS cases. See url://handoff/handoffs/hf-2026-10-28-resolve-the-largeping-buffer-failure-before-approving-the-combined-netty-libp2p-release.
+
+The release now assembles complete Ping replies only on initiating streams. Responders echo the received bytes independently of their own configured request size. The [protocol specification](https://github.com/libp2p/specs/blob/master/ping/ping.md) uses 32-byte echo requests with no size negotiation; custom sizes remain this library's existing extension. A 32-byte responder previously returned only 480 of the first 500 request bytes and held 20, so the caller could not complete its reply. The responder still retains its borrowed buffer before writing, preserving the ownership repair from https://github.com/CodexCoder21Organization/jvm-libp2p/pull/99. The README states the caller/responder contract without requiring matching sizes.
+
+The six-pair real TCP/TLS/Yamux regression is preserved from https://github.com/CodexCoder21Organization/jvm-libp2p/commit/b03810d4b3bb60d4048277fc3e10b0f0d33bad73. Both divergent branch histories are preserved by a merge; current develop's transport preparation and Java-host cleanup changes are retained. No existing test, assertion, repetition, payload size, or wait was changed for this correction.
+
+Fresh local verification, all inside one machine-slot hold:
+
+| Run | Runner-owned first-attempt result |
+| --- | --- |
+| Q210 test-only baseline | Six failures, zero retries (saved census) |
+| Corrected responder, all named Ping tests and both failing native cases | 73/73 passes; zero failures, errors, skips or retry records; Spotless and Detekt pass; Gradle exit 0 in 11m 43s |
+| Remove only responder role guard, same six-pair regression | 6/6 assertion failures at the public Ping completion wait; zero errors, skips or retry records; Gradle exit 1 in 7m 50s |
+| Restore guard | Restored source HEAD and complete working diff match the green-run snapshot byte for byte; no extra test rerun |
+
+The green named gate selects `*Ping*`, `HostTestJava.ping`, `QuicServerTestJava.pingJava`, and `QuicServerTestJava.tlsAndQuicInSameHostPing`, plus Spotless and Detekt. It includes split/combined/default/custom replies, partial-close/sibling behavior, captured stream size, held writes, and Ping lifetime/scheduler tests. The two existing native cases retain their 1,000 pings and original waits. The largest new unequal-size request is 204801 bytes; it is below Yamux's 256 KiB receive window and is not presented as above-window coverage.
+
+The verified correction is [73970d0309e5dc54c3aade5e5ce2b8d2ad913ac1](https://github.com/CodexCoder21Organization/jvm-libp2p/commit/73970d0309e5dc54c3aade5e5ce2b8d2ad913ac1). Its committed diff matches the source patch used by the green run exactly. Fresh runner XML, full logs, first-attempt censuses, restoration proof, commands and separate review passes: https://github.com/CodexCoder21Organization/jvm-libp2p/tree/wip/Q216-ping-size-evidence/handoff-artifacts/Q216 . The six red failures were individually checked as assertion failures containing `TimeoutException` from `controller.ping().get(...)`, rather than setup or compilation failures.
+
+The release also prepares `community.kotlin.libp2p:jvm-libp2p:1.3.0-codexcoder21-snapshot-55` with published `io.netty:netty-transport:4.2.10.3-codexcoder21-auto-read` from merged https://github.com/CodexCoder21Organization/netty/pull/7, upstream tcnative 2.0.77 ARM64 support, and the R8/D8 8.1.56 correction. Other Netty modules retain their upstream 4.2.10.Final pins. No dependency version changed during the responder correction.
+
+Historical release work and its native XML/control records remain at https://github.com/CodexCoder21Organization/netty/tree/wip/q047-netty-libp2p-release-evidence-20261201/release-evidence/run3 and https://github.com/CodexCoder21Organization/netty/tree/wip/J91-release-evidence/release-evidence/J91. Those historical checks do not replace the current required native gate. No full-repository/Android run is claimed for this correction; the orchestrator owns the required `bld-build` gate, final review, and merge decision.
+
+No publication, release, or deploy was performed. Snapshot-55 POM/JAR returned HTTP 404 on 2026-12-03. After approved merge, recheck an unused immutable coordinate, build and stage the main JAR/POM through the documented manual release flow, publish only with authorization, verify resolution, then refresh consumer mediation/bootstrap proofs and open consumer pin PRs. Netty .3 is already merged and published and needs no republication.

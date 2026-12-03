@@ -1,0 +1,34 @@
+diff --git a/README.md b/README.md
+index 265993d0..3ce3fdb5 100644
+--- a/README.md
++++ b/README.md
+@@ -96,10 +96,11 @@ controller from reporting parent closure.
+ 
+ ## Ping binding and circuit lifetimes
+ 
+-Ping reconstructs complete payloads across split or combined transport reads.
+-Each stream keeps the `pingSize` configured before it opens (32 bytes by default).
++A Ping initiator reconstructs complete replies across split or combined transport reads.
++Each initiating stream keeps the `pingSize` configured before it opens (32 bytes by default).
+ Changing `PingProtocol.pingSize` configures later streams; existing streams keep
+-their size. Both endpoints of a custom-size Ping stream must use the same size.
++their size. A responder echoes the received bytes regardless of its own configured
++request size. Custom request sizes extend the standard 32-byte Ping payload.
+ 
+ One `Ping` or `PingBinding` can serve streams on multiple roots of the same host. Closing
+ one initiator leaves its siblings usable, and new streams can use the same binding after
+diff --git a/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt b/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt
+index b9ba6b96..cbc39096 100644
+--- a/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt
++++ b/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt
+@@ -46,7 +46,9 @@ open class PingProtocol(var pingSize: Int) : ProtocolHandler<PingController>(Lon
+     constructor() : this(32)
+ 
+     override fun initProtocolStream(stream: Stream) {
+-        stream.pushHandler(FixedLengthFrameDecoder(pingSize))
++        if (stream.isInitiator) {
++            stream.pushHandler(FixedLengthFrameDecoder(pingSize))
++        }
+     }
+ 
+     override fun onStartInitiator(stream: Stream): CompletableFuture<PingController> {

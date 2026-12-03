@@ -96,10 +96,10 @@ controller from reporting parent closure.
 
 ## Ping binding and circuit lifetimes
 
-Ping reconstructs complete payloads across split or combined transport reads.
-Each stream keeps the `pingSize` configured before it opens (32 bytes by default).
+An initiating Ping stream reconstructs complete replies across split or combined transport reads.
+It keeps the `pingSize` configured before it opens (32 bytes by default).
 Changing `PingProtocol.pingSize` configures later streams; existing streams keep
-their size. Both endpoints of a custom-size Ping stream must use the same size.
+their size. A responder echoes received bytes independently of its own configured size.
 
 One `Ping` or `PingBinding` can serve streams on multiple roots of the same host. Closing
 one initiator leaves its siblings usable, and new streams can use the same binding after

@@ -46,7 +46,9 @@ open class PingProtocol(var pingSize: Int) : ProtocolHandler<PingController>(Lon
     constructor() : this(32)
 
     override fun initProtocolStream(stream: Stream) {
-        stream.pushHandler(FixedLengthFrameDecoder(pingSize))
+        if (stream.isInitiator) {
+            stream.pushHandler(FixedLengthFrameDecoder(pingSize))
+        }
     }
 
     override fun onStartInitiator(stream: Stream): CompletableFuture<PingController> {

@@ -1,0 +1,41 @@
+# Q216 findings
+
+## OBSERVED — 2026-12-03 22:38 UTC
+Plan: (in progress) verify/claim/read handoff and reconcile branch history; (pending) state size contract and implement verified responder correction; (pending) one slot hold for named green/red/restore tests, review, push existing PR; (pending) append handoff and release. No merge, publication, deployment, service changes, or archive authorized.
+
+Initial claims lookup returned no claims. Claim attempt failed with handoff client bytecode transfer errors, including `ForwardedStreamingBytecodeResponse ... reached RpcResponse.toJson()/encodeValueForJson`. Retry is running. No source edited before claim acquisition. One bounded slot hold was requested at about 22:36 UTC, within five minutes of launch. The hold waits for an experiment script, runs it once, and has an 80-minute outer bound.
+
+GraphQL repository discovery confirms https://github.com/CodexCoder21Organization/jvm-libp2p and default develop at 14cba3b9223f3873b6cd135bf3ac7af9137da120. https://github.com/CodexCoder21Organization/jvm-libp2p/pull/90 is OPEN, non-draft, remote head 49c64c68f055b1bc550f36e9823da3e9606437d4, no comments/reviews, required bld-build FAILURE. Saved snapshot pr-state.json. Fresh clone requested in lane directory, per task-specific path override of generic workspace rule.
+
+## OBSERVED / INFERRED — 2026-12-03 22:41 UTC
+Claim retry succeeded. Handoff read in full; its historical instruction not to call handoff-cli is overridden by this task's explicit hc bookkeeping. Verdict: REAL WORK REMAINS. Existing required native gate and the saved first-attempt Q210 runner census show the unequal-size regression: 6/6 failures, no retries. Its committed test is https://github.com/CodexCoder21Organization/jvm-libp2p/commit/b03810d4b3bb60d4048277fc3e10b0f0d33bad73 . This regression is introduced by the open release branch; develop has no reply decoder. The task-specific direction to continue that release and use the established red test takes precedence over generic reproduce-on-default wording.
+
+Branch reconciliation: --cherry-pick comparison identifies eleven patch-equivalent commits with different identities, plus Q210's regression and two develop commits. Merged remote release into Q210 head with no content conflicts, preserving both histories. A subsequent ordinary rebase tried to flatten/replay duplicate histories and conflicted in FORK.md; aborted it completely. The merge already contains current develop. Will merge freshly fetched develop before builds/PR updates as explicitly permitted in this task, preserving everyone's original commits instead of replaying them.
+
+Correct behavior in one sentence: a Ping responder echoes the peer's bytes regardless of its own configured request size, while an initiator uses its stream's configured size to assemble complete replies (32 bytes is the standard protocol payload; custom sizes are this library's existing extension).
+
+Protocol read: https://github.com/libp2p/specs/blob/master/ping/ping.md specifies 32-byte echo and repeated requests, with no size negotiation. Source path: PingBinding registers /ipfs/ping/1.0.0; ProtocolHandler.initChannel calls common initProtocolStream for both stream roles, then role startup; ProtocolMessageHandlerAdapter delivers and releases borrowed ByteBufs. The mechanism to fix is the unconditional FixedLengthFrameDecoder(pingSize) in PingProtocol.initProtocolStream; it holds bytes on a responder whenever the peer's request is not a multiple of the responder size. Reproducer is Q210's real TCP/TLS/Yamux six-pair public-controller test, which sends one request and waits before sending another.
+
+Invariant table before code changes:
+| Contract/resource | Creation, ownership, release | Terminal/re-entry behavior | Public proof |
+| --- | --- | --- | --- |
+| Responder borrowed payload | pipeline lends; adapter releases; retain transfers separate reference to write | no payload held for a configured local length; close releases writes | six unequal-size cases; existing pending-write and retention tests |
+| Initiator reply framing | pipeline creates/owns decoder using stream setup size | partial reply is held until complete or close; siblings remain live | existing split/combined/default/custom/partial-close/sibling cases |
+| Per-stream request size | binding sets new stream size; initiator captures it | binding mutation affects later streams only | existing PingStreamSizeTest |
+| Pending request/scheduler | initiator owns requests and timeout handles | exactly one result; close fails pending requests and releases scheduler use | existing Ping lifecycle/scheduler tests |
+| Hosts/connections | isolated test creates real loopback hosts, port zero | finally stops both even when assertion fails | regression cleanup and existing host/Ping tests |
+
+Plan: claim/read/reconcile DONE; contract/mechanism DONE; minimal conditional responder correction and one-held-slot experiment IN PROGRESS; reviews/push/PR/handoff PENDING. Existing tests will remain unchanged.
+
+## OBSERVED — 2026-12-03 22:43 UTC
+Test-only reconciled history pushed and verified: https://github.com/CodexCoder21Organization/jvm-libp2p/tree/wip/Q216-ping-size-reconciled at https://github.com/CodexCoder21Organization/jvm-libp2p/commit/59ae2445f79f837ead2c942db30ac753bc18a38f . Both prior release and Q210 test heads remain ancestors; content equals Q210 head. Uncommitted fix is only Ping.kt initiator conditional plus README contract correction. Existing tests unchanged. Slot remains queued; no test output exists yet. All experiment runs are prepared inside the single hold, with bounded execution and restoration on every exit.
+
+Related PR state reverified by GraphQL: https://github.com/CodexCoder21Organization/jvm-libp2p/pull/99 and https://github.com/CodexCoder21Organization/jvm-libp2p/pull/111 are MERGED at the handoff's exact commits; https://github.com/CodexCoder21Organization/jvm-libp2p/pull/110 is MERGED; https://github.com/CodexCoder21Organization/jvm-libp2p/pull/95 and https://github.com/CodexCoder21Organization/jvm-libp2p/pull/101 are CLOSED; https://github.com/CodexCoder21Organization/netty/pull/7 is MERGED. Every linked Netty/UrlResolver evidence branch head matches the handoff via git ls-remote. No additional linked handoff needs pickup.
+
+Read the report-challenge skill for repeated client-code transfer failure. Its CLI automatically merges its report, forbidden by this task, so did not invoke it. Exact error files retained in lane for handoff; inferred durable action belongs in relay streaming forwarding, but this task does not authorize that separate implementation. rg is unavailable; using find and standard text tools.
+
+## OBSERVED — 2026-12-03T22:45:15.311229+00:00
+Correction to inherited evidence: YamuxHandler.kt:35 defines INITIAL_WINDOW_SIZE = 256 * 1024. The largest Q210 pair uses 204801 bytes, below that window; the earlier handoff/review description of it as above-window is incorrect. No test size was changed, and no above-window claim is made by this review. The six pairs still force mismatched segmentation deterministically. Read-only publication probes return Netty .3 POM 200, libp2p snapshot-55 POM/JAR 404. Separate full-document review passes are saved in out/Q216-review.md; their runtime verdict remains pending.
+
+## OBSERVED — 2026-12-03T22:47:19.889269+00:00
+One slot request remains queued, no admission marker/test log/test XML. No run is claimed. RUNNING report upload succeeded and refreshed the claim. Milestone handoff-body update failed at client bytecode retrieval with relay forwarding errors; repeating the same bounded update once. Correction to commentary: the report is uploaded; body append is not yet confirmed. The PR description draft preserves release motivation/dependency details and separates historical proof from the pending fresh named gate.

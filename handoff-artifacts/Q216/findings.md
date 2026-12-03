@@ -39,3 +39,15 @@ Correction to inherited evidence: YamuxHandler.kt:35 defines INITIAL_WINDOW_SIZE
 
 ## OBSERVED — 2026-12-03T22:47:19.889269+00:00
 One slot request remains queued, no admission marker/test log/test XML. No run is claimed. RUNNING report upload succeeded and refreshed the claim. Milestone handoff-body update failed at client bytecode retrieval with relay forwarding errors; repeating the same bounded update once. Correction to commentary: the report is uploaded; body append is not yet confirmed. The PR description draft preserves release motivation/dependency details and separates historical proof from the pending fresh named gate.
+
+## OBSERVED — 2026-12-03T22:54:02.055198+00:00
+Preserved proposed fix patch, full protocol text, Q210 first-attempt census, current findings and separate review notes on evidence-only branch https://github.com/CodexCoder21Organization/jvm-libp2p/tree/wip/Q216-ping-size-evidence at https://github.com/CodexCoder21Organization/jvm-libp2p/commit/2fd536fa3c6093e32cd918f1df3839b74bb1ff28 . Remote SHA verified. This branch is explicitly unverified and has no PR. Source PR remains unchanged. Handoff checkpoint body update succeeded on its second bounded attempt. Slot request remains queued, with no admission marker or test log at this check.
+
+## OBSERVED — 2026-12-03T22:56:16.459740+00:00
+Reverified PR OPEN/non-draft, unchanged remote head and failing rollup. Claim LIVE for Q216. One slot request still queued without test records. Twenty-minute RUNNING checkpoint prepared for upload. No additional source changes; no existing tests edited.
+
+## OBSERVED — 2026-12-03T22:59:12.875053+00:00
+Slot request still queued after about 22 minutes; no experiment started. To match the exact requested bar and avoid an unneeded third compile, the prepared hold now runs the named green gate and the revert-only-fix red control, then restores Ping.kt and compares the complete working diff byte-for-byte with the green-run diff. Each Gradle invocation has the same 1200-second execution bound. No test is removed from the green selection; no test, assertion, wait, payload, repetition or product resource cap changed. The twenty-minute status upload succeeded and refreshed the claim.
+
+## OBSERVED — 2026-12-03T23:04:56.492083+00:00
+One slot request has waited about 27 minutes. No admission marker, build log, test XML or test result exists. Prepared runner syntax passes bash -n; it keeps the named green and revert-only-fix red runs inside the same hold, then compares both HEAD and the working diff with the green snapshot after restoring source. All Gradle commands are bounded at 1200 seconds with forced cleanup after ten more seconds. No build has been attempted or retried. Proposed source patch, red baseline, protocol contract, branch reconciliation and review are preserved remotely, satisfying the useful checkpoint requirement while admission remains pending.

@@ -11,6 +11,7 @@ import io.libp2p.etc.types.toByteArray
 import io.libp2p.etc.types.toByteBuf
 import io.libp2p.etc.types.toHex
 import io.netty.buffer.ByteBuf
+import io.netty.handler.codec.FixedLengthFrameDecoder
 import java.time.Duration
 import java.util.Collections
 import java.util.IdentityHashMap
@@ -44,6 +45,12 @@ open class PingProtocol(var pingSize: Int) : ProtocolHandler<PingController>(Lon
 
     constructor() : this(32)
 
+    override fun initProtocolStream(stream: Stream) {
+        if (stream.isInitiator) {
+            stream.pushHandler(FixedLengthFrameDecoder(pingSize))
+        }
+    }
+
     override fun onStartInitiator(stream: Stream): CompletableFuture<PingController> {
         val handler = PingInitiator()
         try {
@@ -70,12 +77,17 @@ open class PingProtocol(var pingSize: Int) : ProtocolHandler<PingController>(Lon
             stream.writeAndFlush(msg.retain())
         }
 
+        override fun onReadClosed(stream: Stream) {
+            stream.closeWrite()
+        }
+
         override fun ping(): CompletableFuture<Long> {
             throw Libp2pException("This is ping responder only")
         }
     }
 
     open inner class PingInitiator : ProtocolMessageHandler<ByteBuf>, PingController {
+        private val requestSize = pingSize
         val activeFuture = CompletableFuture<PingController>()
         val requests = Collections.synchronizedMap(mutableMapOf<String, Pair<Long, CompletableFuture<Long>>>())
         private val timeoutTasks = mutableMapOf<String, ScheduledFuture<*>>()
@@ -134,7 +146,7 @@ open class PingProtocol(var pingSize: Int) : ProtocolHandler<PingController>(Lon
 
         override fun ping(): CompletableFuture<Long> {
             val ret = CompletableFuture<Long>()
-            val data = ByteArray(pingSize)
+            val data = ByteArray(requestSize)
             random.nextBytes(data)
             val dataS = data.toHex()
 

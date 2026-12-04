@@ -2,6 +2,7 @@ package io.libp2p.core
 
 import io.libp2p.core.dsl.HostBuilder
 import io.libp2p.core.mux.StreamMuxerProtocol
+import io.libp2p.etc.util.netty.mux.MuxId
 import io.libp2p.mux.yamux.YamuxFrame
 import io.libp2p.protocol.Ping
 import io.libp2p.security.tls.TlsSecureChannel
@@ -9,6 +10,8 @@ import io.libp2p.transport.tcp.TcpTransport
 import io.netty.channel.ChannelDuplexHandler
 import io.netty.channel.ChannelHandlerContext
 import io.netty.channel.ChannelPromise
+import io.netty.util.concurrent.Future
+import io.netty.util.concurrent.PromiseCombiner
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatCode
 import org.junit.jupiter.api.RepeatedTest
@@ -21,10 +24,31 @@ class LargeTlsPingPendingWriteTest {
     fun `a reply received before write completion leaves the next reply usable`() {
         val size = 200 * 1024
         val heldReplies = AtomicInteger()
+        val pendingRepliesAtNextRequest = AtomicInteger()
+        val fragmentedRequests = AtomicInteger()
         val client = HostBuilder()
             .transport(::TcpTransport)
             .secureChannel(TlsSecureChannel::ECDSA)
             .muxer(StreamMuxerProtocol::getYamux)
+            .builderModifier { builder ->
+                builder.debug.muxFramesHandler.addHandler { connection ->
+                    connection.pushHandler(object : ChannelDuplexHandler() {
+                        override fun write(ctx: ChannelHandlerContext, msg: Any, promise: ChannelPromise) {
+                            val data = (msg as? YamuxFrame)?.data
+                            if (msg is YamuxFrame && data?.readableBytes() == size && fragmentedRequests.compareAndSet(0, 1)) {
+                                val first = YamuxFrame(msg.id, msg.type, msg.flags, (size / 2).toLong(), data.retainedSlice(data.readerIndex(), size / 2))
+                                val second = YamuxFrame(msg.id, msg.type, emptySet(), (size / 2).toLong(), data.retainedSlice(data.readerIndex() + size / 2, size / 2))
+                                msg.release()
+                                val completion = PromiseCombiner(ctx.executor())
+                                listOf<Future<*>>(ctx.write(first), ctx.write(second)).forEach { completion.add(it) }
+                                completion.finish(promise)
+                            } else {
+                                ctx.write(msg, promise)
+                            }
+                        }
+                    })
+                }
+            }
             .build()
         val server = HostBuilder()
             .transport(::TcpTransport)
@@ -36,14 +60,16 @@ class LargeTlsPingPendingWriteTest {
                 builder.debug.muxFramesHandler.addHandler { connection ->
                     connection.pushHandler(object : ChannelDuplexHandler() {
                         var held: ChannelPromise? = null
+                        var heldStreamId: MuxId? = null
                         var transportDone = false
                         var nextRequestRead = false
-                        var requests = 0
+                        var nextRequestBytes = 0
 
                         override fun write(ctx: ChannelHandlerContext, msg: Any, promise: ChannelPromise) {
                             if (msg is YamuxFrame && msg.data?.readableBytes() == size && held == null) {
                                 heldReplies.incrementAndGet()
                                 held = promise
+                                heldStreamId = msg.id
                                 val transport = ctx.newPromise()
                                 transport.addListener { result ->
                                     transportDone = true
@@ -61,7 +87,12 @@ class LargeTlsPingPendingWriteTest {
                         }
 
                         override fun channelRead(ctx: ChannelHandlerContext, msg: Any) {
-                            val next = msg is YamuxFrame && msg.data?.readableBytes() == size && ++requests == 2
+                            // The next request can span several DATA frames on this stream.
+                            if (!nextRequestRead && held != null && msg is YamuxFrame && msg.id == heldStreamId) {
+                                nextRequestBytes += msg.data?.readableBytes() ?: 0
+                            }
+                            val next = !nextRequestRead && nextRequestBytes >= size
+                            if (next && held?.isDone == false) pendingRepliesAtNextRequest.incrementAndGet()
                             ctx.fireChannelRead(msg)
                             if (next) {
                                 nextRequestRead = true
@@ -90,6 +121,8 @@ class LargeTlsPingPendingWriteTest {
                 }.doesNotThrowAnyException()
             }
             assertThat(heldReplies.get()).isEqualTo(1)
+            assertThat(pendingRepliesAtNextRequest.get()).isEqualTo(1)
+            assertThat(fragmentedRequests.get()).isEqualTo(1)
             assertThat(connection.closeFuture().isDone).isFalse()
         } finally {
             CompletableFuture.allOf(client.stop(), server.stop()).get(5, TimeUnit.SECONDS)

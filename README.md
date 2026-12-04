@@ -96,6 +96,14 @@ controller from reporting parent closure.
 
 ## Ping binding and circuit lifetimes
 
+A Ping initiator reconstructs complete replies across split or combined transport reads.
+Each initiating stream keeps the `pingSize` configured before it opens (32 bytes by default).
+Changing `PingProtocol.pingSize` configures later streams; existing streams keep
+their size. A responder echoes the received bytes regardless of its own configured
+request size. Custom request sizes extend the standard 32-byte Ping payload.
+When the peer ends writing, the responder ends its write side after accepted replies
+have drained. This closes the Ping child while leaving the connection and other streams usable.
+
 One `Ping` or `PingBinding` can serve streams on multiple roots of the same host. Closing
 one initiator leaves its siblings usable, and new streams can use the same binding after
 the earlier streams close. A call on a closed controller still fails with
@@ -468,10 +476,10 @@ Add the library to the `dependencies` section of the pom file:
 
 ## Building the project 
 
-This fork uses `io.netty:netty-transport:4.2.10.1-codexcoder21-auto-read` from
-[kotlin.directory](https://kotlin.directory/io/netty/netty-transport/4.2.10.1-codexcoder21-auto-read/)
+This fork uses `io.netty:netty-transport:4.2.10.3-codexcoder21-auto-read` from
+[kotlin.directory](https://kotlin.directory/io/netty/netty-transport/4.2.10.3-codexcoder21-auto-read/)
 to keep paused child delivery separate from explicit read requests. The
-[release backport](https://github.com/CodexCoder21Organization/netty/pull/5) contains the
+[combined release](https://github.com/CodexCoder21Organization/netty/pull/7) contains the
 [automatic-read policy change](https://github.com/CodexCoder21Organization/netty/pull/4).
 Other Netty modules continue to use the upstream `4.2.10.Final` release.
 

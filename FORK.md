@@ -45,9 +45,16 @@ On top of the upstream `develop` snapshot (which already provides the #412 threa
 Fork releases are published to [kotlin.directory](https://kotlin.directory) under an **unambiguously non-upstream** Maven coordinate (the `community.kotlin.libp2p` group is owned by CodexCoder21 — we deliberately do **not** publish under `io.libp2p`, which belongs to upstream):
 
 The version assigned to the current source is below; publication is a separate release step.
+This release uses `io.netty:netty-transport:4.2.10.3-codexcoder21-auto-read`, which
+combines the child-channel automatic-read policy with the organization's Netty
+4.2.10.2 shutdown fixes. The remaining Netty modules keep their existing direct
+pins. Native TLS uses `io.netty:netty-tcnative-boringssl-static:2.0.77.Final`,
+which includes the [upstream APR lock detection fix for Linux ARM64 builds](https://github.com/netty/netty-tcnative/pull/977).
+The 2.0.76 ARM64 library could not create a TLS context because its APR lock
+operation returned `APR_ENOTIMPL`.
 
 ```
-community.kotlin.libp2p:jvm-libp2p:1.3.0-codexcoder21-snapshot-54
+community.kotlin.libp2p:jvm-libp2p:1.3.0-codexcoder21-snapshot-55
 ```
 
 ## When this fork goes away
@@ -59,6 +66,10 @@ This is a short-term bridge, not a long-term divergent branch — **no feature w
 This is a standard Gradle project (JDK 11+). It is **built with Gradle** and the resulting Maven artifact is **published to [kotlin.directory](https://kotlin.directory)** with the [`publish-maven-artifact`](https://github.com/CodexCoder21Organization) CLI — *not* to Cloudsmith. (The Cloudsmith references elsewhere in [README.md](README.md) and in `build.gradle`'s `publishing {}` block are inherited from upstream and apply to the upstream `io.libp2p` artifact, not to this fork's `community.kotlin.libp2p` releases.)
 
 ### Build & test
+
+The Android example uses the published R8/D8 8.1.56 compiler fix for unnamed
+enum parameters in the Netty organization jars. Its Android Gradle plugin,
+SDK targets and build checks remain unchanged.
 
 ```bash
 # Full build with an installed Kubo 0.34.1 binary:
@@ -86,7 +97,7 @@ The wrapper creates and removes the fixture used by the test; an existing fixtur
 1. **Pick the next version.** Releases are `1.3.0-codexcoder21-snapshot-N`. **Increment `N` to the next unpublished value and confirm it is not already published** — the publish API refuses to overwrite an existing version (`HTTP 409`), and version numbers have in the past been claimed by parallel branches. Check with:
 
    ```bash
-   # 200 = already published (pick a higher N); 401 = not published (free to use)
+   # 200 = already published (pick a higher N); 404 = not published (free to use)
    curl -s -o /dev/null -w "%{http_code}\n" \
      "https://kotlin.directory/community/kotlin/libp2p/jvm-libp2p/1.3.0-codexcoder21-snapshot-N/jvm-libp2p-1.3.0-codexcoder21-snapshot-N.pom"
    ```
@@ -108,7 +119,7 @@ The wrapper creates and removes the fixture used by the test; an existing fixtur
    M2=~/.m2/repository/community/kotlin/libp2p/jvm-libp2p/$V
    PUB=$(mktemp -d)
    cp "$M2/jvm-libp2p-$V.jar" "$M2/jvm-libp2p-$V.pom" "$PUB/"
-   coursier launch community.kotlin.maven.artifact.publishing:community-kotlin-maven-artifact-publishing:0.0.5 \
+   coursier launch community.kotlin.maven.artifact.publishing:community-kotlin-maven-artifact-publishing:0.0.6 \
      -r https://kotlin.directory -- \
      --artifact-dir "$PUB" \
      --api-url https://api.kotlin.directory/upload \

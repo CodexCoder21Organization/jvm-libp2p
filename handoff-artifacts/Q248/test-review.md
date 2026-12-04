@@ -12,3 +12,5 @@ No blocking test finding in this scoped change.
 - Existing-test strength: only adds hasMessage; no old assertion, iteration, payload or wait is changed.
 
 Scope is exactly B1/B2, not a new general soak or a review of the whole release. Required native check remains the full repository gate. No README change is needed: existing README already promises drain-before-EOF and parent/sibling survival.
+
+Final evidence follow-up: message control failed 1/1 on the added hasMessage assertion; old Ping source failed 1/1 at missing peer EOF after resume; restored broad gate passed82/82, including both changed cases. XML has no skips/errors/retry records. Both product controls were restored. Spotless/Detekt passed. No review finding remains open.

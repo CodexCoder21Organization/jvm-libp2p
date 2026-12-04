@@ -1,0 +1,15 @@
+diff --git a/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt b/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt
+index 80aae600..cbc39096 100644
+--- a/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt
++++ b/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt
+@@ -77,10 +77,6 @@ open class PingProtocol(var pingSize: Int) : ProtocolHandler<PingController>(Lon
+             stream.writeAndFlush(msg.retain())
+         }
+ 
+-        override fun onReadClosed(stream: Stream) {
+-            stream.closeWrite()
+-        }
+-
+         override fun ping(): CompletableFuture<Long> {
+             throw Libp2pException("This is ping responder only")
+         }

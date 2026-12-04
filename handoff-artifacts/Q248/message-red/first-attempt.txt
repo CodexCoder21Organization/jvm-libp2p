@@ -1,0 +1,42 @@
+FAIL io.libp2p.core.PingStreamFramingTest.closing a partial reply fails its ping and leaves a sibling usable() 0.717s
+org.opentest4j.AssertionFailedError: 
+Expecting message to be:
+  "Connection is closed"
+but was:
+  "Changed close message for test control"
+
+Throwable that failed the check:
+
+io.libp2p.core.ConnectionClosedException: Changed close message for test control
+	at io.libp2p.protocol.PingProtocol$PingInitiator.onClosed(Ping.kt:142)
+	at io.libp2p.protocol.ProtocolMessageHandlerAdapter.channelUnregistered(ProtocolMessageHandlerAdapter.kt:22)
+	at io.netty.channel.AbstractChannelHandlerContext.fireChannelUnregistered(AbstractChannelHandlerContext.java:191)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.channelUnregistered(DefaultChannelPipeline.java:1420)
+	at io.netty.channel.DefaultChannelPipeline.fireChannelUnregistered(DefaultChannelPipeline.java:793)
+	at io.libp2p.etc.util.netty.AbstractChildChannel.completeTeardown(AbstractChildChannel.kt:200)
+	at io.libp2p.etc.util.netty.AbstractChildChannel.doClose(AbstractChildChannel.kt:171)
+	at io.libp2p.etc.util.netty.mux.MuxChannel.doClose(MuxChannel.kt:328)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe.doClose0(AbstractChannel.java:617)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe.close(AbstractChannel.java:594)
+	at io.netty.channel.AbstractChannel$AbstractUnsafe.close(AbstractChannel.java:489)
+	at io.netty.channel.DefaultChannelPipeline$HeadContext.close(DefaultChannelPipeline.java:1384)
+	at io.netty.channel.AbstractChannelHandlerContext.close(AbstractChannelHandlerContext.java:633)
+	at io.netty.channel.AbstractChannelHandlerContext.lambda$close$6(AbstractChannelHandlerContext.java:649)
+	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:148)
+	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:141)
+	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:535)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:201)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1195)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+	at app//io.libp2p.core.PingStreamFramingTest$closing a partial reply fails its ping and leaves a sibling usable$1.invoke(PingStreamFramingTest.kt:148)
+	at app//io.libp2p.core.PingStreamFramingTest$closing a partial reply fails its ping and leaves a sibling usable$1.invoke(PingStreamFramingTest.kt:130)
+	at app//io.libp2p.core.PingStreamFramingTestKt.withFramingHosts(PingStreamFramingTest.kt:188)
+	at app//io.libp2p.core.PingStreamFramingTestKt.access$withFramingHosts(PingStreamFramingTest.kt:1)
+	at app//io.libp2p.core.PingStreamFramingTest.closing a partial reply fails its ping and leaves a sibling usable(PingStreamFramingTest.kt:130)
+	at java.base@21.0.13.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.13.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.13.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+

@@ -1,0 +1,3 @@
+Q248 evidence for https://github.com/CodexCoder21Organization/jvm-libp2p/pull/90 at https://github.com/CodexCoder21Organization/jvm-libp2p/commit/544833ff0a8cbfc759d5042cd504b641e9cbff59 .
+
+Evidence-only branch; do not merge it. All outcomes come from Gradle per-test XML, not a retry summary. initial-green is 7/7 pass; message-red changes only the default error message and fails 1/1 at hasMessage; old-red removes only the EOF callback and fails 1/1 at missing peer EOF; restored-green is 82/82 pass plus Spotless/Detekt. No skips/errors/retry records. Source controls were restored after each run. The initial capture wrapper tail failed after Gradle finished; that run's existing XML was copied manually without repeating the tests.

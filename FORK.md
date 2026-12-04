@@ -12,6 +12,8 @@ CodexCoder21 production depends on a set of jvm-libp2p fixes that are **not yet 
 
 ## What this fork carries
 
+- **Noise packet processing** (snapshot-56) — uses `community.kotlin.noise:noise-java:22.1.0-codexcoder21-1` from [the maintained Noise fork](https://github.com/CodexCoder21Organization/noise-java/pull/2). The original `tech.pegasys:noise-java` module is excluded because it supplies the same Java packages.
+
 - **Owned transport shutdown after failed channel close** (snapshot-45) — TCP and WebSocket always terminate their private acceptor group after channel close settles, including failed listener or connection closes. QUIC closes its separately owned outbound UDP parents before terminating its private worker group, including when a QUIC child close fails or the child already closed. The original channel failure remains the returned failure after cleanup, and caller cancellation/completion cannot stop cleanup. Public connection and Netty group/thread tests cover refused, thrown and delayed close results as well as caller mutation.
 
 On top of the upstream `develop` snapshot (which already provides the #412 thread-shutdown fix), this fork adds the following fixes. Each is meant to go upstream; nothing here is a long-term divergence.
@@ -47,7 +49,7 @@ Fork releases are published to [kotlin.directory](https://kotlin.directory) unde
 The version assigned to the current source is below; publication is a separate release step.
 
 ```
-community.kotlin.libp2p:jvm-libp2p:1.3.0-codexcoder21-snapshot-54
+community.kotlin.libp2p:jvm-libp2p:1.3.0-codexcoder21-snapshot-56
 ```
 
 ## When this fork goes away
@@ -80,6 +82,17 @@ python3 .github/scripts/kubo-node.py run /path/to/ipfs /tmp/kubo-native.log \
 ```
 
 The wrapper creates and removes the fixture used by the test; an existing fixture is rejected to keep concurrent runs separate.
+
+### Verify Noise dependencies
+
+```bash
+./gradlew :libp2p:verifyNoiseRuntime :libp2p:verifyNoisePom -PmavenArtifactId=jvm-libp2p
+```
+
+This verifies the selected production and test classpaths, checks that every Noise class comes
+from the fork alone, and checks the generated Maven POM for one fork dependency and old-module
+exclusions on every dependency path. `check` always verifies the classpaths; when
+`mavenArtifactId` is supplied it also generates and verifies the POM. These tasks do not publish.
 
 ### Cut a release
 

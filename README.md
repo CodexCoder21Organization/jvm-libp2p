@@ -475,6 +475,13 @@ to keep paused child delivery separate from explicit read requests. The
 [automatic-read policy change](https://github.com/CodexCoder21Organization/netty/pull/4).
 Other Netty modules continue to use the upstream `4.2.10.Final` release.
 
+Noise uses `community.kotlin.noise:noise-java:22.1.0-codexcoder21-1` from the
+[maintained fork](https://github.com/CodexCoder21Organization/noise-java/pull/2), resolved from
+kotlin.directory. It supports whole-packet ChaCha20-Poly1305 through available JDK providers
+and retains the portable implementation when that algorithm is unavailable. The original
+`tech.pegasys:noise-java` must be excluded from consumer dependency paths because both modules
+contain the same Java packages. See [dependency verification](FORK.md#verify-noise-dependencies).
+
 To build the library you will need just 
 - JDK (Java Development Kit) of version 11 or higher
  

@@ -1,0 +1,28 @@
+diff --git a/README.md b/README.md
+index 3ce3fdb5..3ecf1f1c 100644
+--- a/README.md
++++ b/README.md
+@@ -101,6 +101,8 @@ Each initiating stream keeps the `pingSize` configured before it opens (32 bytes
+ Changing `PingProtocol.pingSize` configures later streams; existing streams keep
+ their size. A responder echoes the received bytes regardless of its own configured
+ request size. Custom request sizes extend the standard 32-byte Ping payload.
++When the peer ends writing, the responder ends its write side after accepted replies
++have drained. This closes the Ping child while leaving the connection and other streams usable.
+ 
+ One `Ping` or `PingBinding` can serve streams on multiple roots of the same host. Closing
+ one initiator leaves its siblings usable, and new streams can use the same binding after
+diff --git a/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt b/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt
+index cbc39096..80aae600 100644
+--- a/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt
++++ b/libp2p/src/main/kotlin/io/libp2p/protocol/Ping.kt
+@@ -77,6 +77,10 @@ open class PingProtocol(var pingSize: Int) : ProtocolHandler<PingController>(Lon
+             stream.writeAndFlush(msg.retain())
+         }
+ 
++        override fun onReadClosed(stream: Stream) {
++            stream.closeWrite()
++        }
++
+         override fun ping(): CompletableFuture<Long> {
+             throw Libp2pException("This is ping responder only")
+         }

@@ -6,6 +6,7 @@ def noiseVersion = '22.1.0-codexcoder21-1'
 def verifyNoiseRuntime = tasks.register('verifyNoiseRuntime') {
     group = 'verification'
     description = 'Verifies that runtime and test runtime contain only the published Noise fork.'
+    dependsOn configurations.runtimeClasspath, configurations.testRuntimeClasspath
     doLast {
         ['runtimeClasspath', 'testRuntimeClasspath'].each { configurationName ->
             def artifacts = configurations.getByName(configurationName).resolvedConfiguration.resolvedArtifacts

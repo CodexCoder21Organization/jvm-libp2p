@@ -77,6 +77,10 @@ open class PingProtocol(var pingSize: Int) : ProtocolHandler<PingController>(Lon
             stream.writeAndFlush(msg.retain())
         }
 
+        override fun onReadClosed(stream: Stream) {
+            stream.closeWrite()
+        }
+
         override fun ping(): CompletableFuture<Long> {
             throw Libp2pException("This is ping responder only")
         }

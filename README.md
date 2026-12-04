@@ -101,6 +101,8 @@ Each initiating stream keeps the `pingSize` configured before it opens (32 bytes
 Changing `PingProtocol.pingSize` configures later streams; existing streams keep
 their size. A responder echoes the received bytes regardless of its own configured
 request size. Custom request sizes extend the standard 32-byte Ping payload.
+When the peer ends writing, the responder ends its write side after accepted replies
+have drained. This closes the Ping child while leaving the connection and other streams usable.
 
 One `Ping` or `PingBinding` can serve streams on multiple roots of the same host. Closing
 one initiator leaves its siblings usable, and new streams can use the same binding after

@@ -143,7 +143,9 @@ class PingStreamFramingTest {
             assertThat(pending.isDone).isFalse()
             stream.close().get(5, TimeUnit.SECONDS)
             val failure = assertThrows(ExecutionException::class.java) { pending.get(5, TimeUnit.SECONDS) }
-            assertThat(failure.cause).isExactlyInstanceOf(ConnectionClosedException::class.java)
+            assertThat(failure.cause)
+                .isExactlyInstanceOf(ConnectionClosedException::class.java)
+                .hasMessage("Connection is closed")
             val sibling = stream.connection.muxerSession().createStream(PingBinding(PingProtocol(size)))
                 .controller.get(5, TimeUnit.SECONDS)
             assertFramingReply(sibling.ping())

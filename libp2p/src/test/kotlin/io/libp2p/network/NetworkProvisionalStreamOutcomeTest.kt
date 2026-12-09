@@ -4,6 +4,7 @@ import io.libp2p.core.*
 import io.libp2p.core.dsl.host
 import io.libp2p.core.multistream.StrictProtocolBinding
 import io.libp2p.core.mux.StreamMuxerProtocol
+import io.libp2p.etc.types.forward
 import io.libp2p.protocol.ProtocolHandler
 import io.libp2p.security.noise.NoiseXXSecureChannel
 import io.libp2p.transport.implementation.ConnectionOverNetty
@@ -27,7 +28,8 @@ class NetworkProvisionalStreamOutcomeTest {
         "false,released-hold", "true,released-hold",
         "false,queued-cancel", "true,queued-cancel",
         "false,initialized-cancel", "true,initialized-cancel",
-        "false,parent-close", "true,parent-close"
+        "false,parent-close", "true,parent-close",
+        "false,pending-parent-close", "true,pending-parent-close"
     )
     fun bothResultsSettleOnOtherCreationPaths(mplex: Boolean, outcome: String) {
         val entered = CompletableFuture<Unit>()
@@ -81,10 +83,16 @@ class NetworkProvisionalStreamOutcomeTest {
             }
             val hold = checkNotNull(client.network.holdConnection(parent).awaitProvisionalOutcome("Parent hold"))
             if (outcome == "released-hold") hold.close()
-            if (outcome == "queued-cancel" || outcome == "parent-close") {
+            val parentClosedOnLoop = CompletableFuture<Unit>()
+            if (outcome == "queued-cancel" || outcome == "parent-close" || outcome == "pending-parent-close") {
                 (parent as ConnectionOverNetty).nettyChannel.eventLoop().submit {
                     blocked.countDown()
                     check(release.await(10, SECONDS)) { "The test must release queued child creation for $outcome" }
+                    if (outcome == "pending-parent-close") {
+                        // Close on the parent's own loop, before the queued child creation task runs,
+                        // so the muxer fails the still-pending child open from its close listener.
+                        parent.close().forward(parentClosedOnLoop)
+                    }
                 }
                 assertTrue(blocked.await(5, SECONDS), "The event loop must be held before creating the $outcome child")
             }
@@ -146,6 +154,21 @@ class NetworkProvisionalStreamOutcomeTest {
                     for (future in listOf(child.stream, child.controller)) {
                         val failure = future.handle { _, cause -> cause }.awaitProvisionalOutcome("Parent-closed child result")
                         assertInstanceOf(ConnectionClosedException::class.java, if (failure is CompletionException) failure.cause else failure)
+                    }
+                    assertFalse(hold.promote(), "A closed parent cannot be retained")
+                }
+                "pending-parent-close" -> {
+                    release.countDown()
+                    parentClosedOnLoop.awaitProvisionalOutcome("Parent close before queued child creation")
+                    for ((name, future) in listOf("stream" to child.stream, "controller" to child.controller)) {
+                        val result = future.handle { _, cause -> cause }.awaitProvisionalOutcome("Pending child $name after parent close")
+                        val failure = if (result is CompletionException) result.cause else result
+                        assertInstanceOf(
+                            ConnectionClosedException::class.java,
+                            failure,
+                            "The pending child $name must report the parent close so callers can select another parent"
+                        )
+                        assertEquals("Connection is closed", (failure as Throwable).message)
                     }
                     assertFalse(hold.promote(), "A closed parent cannot be retained")
                 }

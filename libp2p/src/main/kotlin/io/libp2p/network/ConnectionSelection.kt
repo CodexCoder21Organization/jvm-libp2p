@@ -252,16 +252,23 @@ internal class ConnectionSelection(
                 }
                 streamResult.whenComplete { _, failure -> if (failure != null) abandon() }
                 controllerResult.whenComplete { _, failure -> if (failure != null) abandon() }
+                // A failed stream ends the child. Settle the controller with the same cause before
+                // abandoning cancels the source controller, so callers see why the child failed
+                // (for example the parent's ConnectionClosedException) rather than a cancellation.
+                val failChild = { cause: Throwable ->
+                    controllerResult.completeExceptionally(cause)
+                    streamResult.completeExceptionally(cause)
+                }
                 source.stream.whenComplete { stream, failure ->
                     if (failure != null) {
                         childUse.close()
-                        streamResult.completeExceptionally(failure)
+                        failChild(failure)
                     } else {
                         stream.closeFuture().whenComplete { _, _ -> childUse.close() }
                         if (eligible()) {
                             streamResult.complete(stream)
                         } else {
-                            streamResult.completeExceptionally(provisionalStreamFailure(connection))
+                            failChild(provisionalStreamFailure(connection))
                         }
                     }
                 }

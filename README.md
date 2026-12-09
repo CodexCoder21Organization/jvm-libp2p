@@ -542,9 +542,11 @@ Cancel the child controller to abandon pending negotiation. If child creation is
 cancellation ends that creation before its protocol is offered. Cancellation or failed negotiation
 closes that child and releases its hold. Both futures of a `StreamPromise` settle even if creation
 is cancelled, and its `stream` future completes with a `Stream` or an exception, never `null`.
-A failed `stream` future also fails a controller that is still pending, with the same cause
-(unwrapped from any `CompletionException`), and the controller fails before the `stream` future;
-a controller that has already completed, including one its caller cancelled, keeps its outcome.
+When child creation itself fails, the failed `stream` future also fails a controller that is
+still pending, with the same cause (unwrapped from any `CompletionException`), and the controller
+fails before the `stream` future. If the caller fails or cancels `child.stream` itself, the stream
+settles first and the controller follows. A controller that has already completed, including one
+its caller cancelled, keeps its outcome.
 Closing the hold itself leaves accepted children open;
 each child continues to protect the parent until that child closes. Each caller releases only
 its own hold. Once a surplus parent's last provisional use ends, the network coordinates its

@@ -31,7 +31,8 @@ class NetworkProvisionalStreamOutcomeTest {
         "false,parent-close", "true,parent-close",
         "false,pending-parent-close", "true,pending-parent-close",
         "false,closing-parent-creation", "true,closing-parent-creation",
-        "false,cancelled-pending-parent-close", "true,cancelled-pending-parent-close"
+        "false,completed-pending-parent-close", "true,completed-pending-parent-close",
+        "false,cancelled-before-parent-close", "true,cancelled-before-parent-close"
     )
     fun bothResultsSettleOnOtherCreationPaths(mplex: Boolean, outcome: String) {
         val entered = CompletableFuture<Unit>()
@@ -90,7 +91,9 @@ class NetworkProvisionalStreamOutcomeTest {
             if (outcome == "closing-parent-creation") {
                 client.addStreamVisitor { stream -> if (stream.connection === parent) parentChildren += stream }
             }
-            val closesOnLoop = outcome == "pending-parent-close" || outcome == "cancelled-pending-parent-close"
+            val closesOnLoop = outcome == "pending-parent-close" ||
+                outcome == "completed-pending-parent-close" ||
+                outcome == "cancelled-before-parent-close"
             if (outcome == "queued-cancel" || outcome == "parent-close" || outcome == "closing-parent-creation" || closesOnLoop) {
                 (parent as ConnectionOverNetty).nettyChannel.eventLoop().submit {
                     blocked.countDown()
@@ -165,6 +168,12 @@ class NetworkProvisionalStreamOutcomeTest {
                     assertFalse(hold.promote(), "A closed parent cannot be retained")
                 }
                 "pending-parent-close" -> {
+                    // Registered before the failure, so it observes the controller at the moment the
+                    // stream future fails: the documented order settles the controller first.
+                    val controllerDoneWhenStreamFailed = CompletableFuture<Boolean>()
+                    child.stream.whenComplete { _, failure ->
+                        if (failure != null) controllerDoneWhenStreamFailed.complete(child.controller.isDone)
+                    }
                     release.countDown()
                     parentClosedOnLoop.awaitProvisionalOutcome("Parent close before queued child creation")
                     val streamResult = child.stream.handle { _, cause -> cause }.awaitProvisionalOutcome("Pending child stream after parent close")
@@ -177,6 +186,10 @@ class NetworkProvisionalStreamOutcomeTest {
                         "The pending child stream must report the parent close so callers can select another parent"
                     )
                     assertEquals("Connection is closed", (streamFailure as Throwable).message)
+                    assertTrue(
+                        controllerDoneWhenStreamFailed.awaitProvisionalOutcome("Stream failure callback"),
+                        "The controller must already be settled when a stream failure callback runs"
+                    )
                     // The controller reports the cause itself, as it does when the source controller fails.
                     val controllerFailure = child.controller.handle { _, cause -> cause }.awaitProvisionalOutcome("Pending child controller after parent close")
                     assertInstanceOf(
@@ -212,14 +225,42 @@ class NetworkProvisionalStreamOutcomeTest {
                     parent.closeFuture().awaitProvisionalOutcome("Parent close after child creation")
                     assertFalse(hold.promote(), "A closed parent cannot be retained")
                 }
-                "cancelled-pending-parent-close" -> {
+                "completed-pending-parent-close" -> {
+                    // The caller settles the controller itself while child creation is queued; the parent
+                    // close then fails the source stream. The caller's completed outcome must survive it.
+                    assertTrue(child.controller.complete(Unit), "The caller must complete the pending controller")
+                    release.countDown()
+                    parentClosedOnLoop.awaitProvisionalOutcome("Parent close after caller completion")
+                    val streamResult = child.stream.handle { _, cause -> cause }.awaitProvisionalOutcome("Completed child stream after parent close")
+                    val streamFailure = if (streamResult is CompletionException) streamResult.cause else streamResult
+                    assertInstanceOf(
+                        ConnectionClosedException::class.java,
+                        streamFailure,
+                        "The stream of a caller-completed child must still report the parent close"
+                    )
+                    assertEquals("Connection is closed", (streamFailure as Throwable).message)
+                    val controllerFailure = child.controller.handle { _, cause -> cause }.awaitProvisionalOutcome("Completed child controller")
+                    assertNull(controllerFailure, "A later stream failure must not replace the caller's completed controller")
+                    assertFalse(child.controller.isCompletedExceptionally, "The caller's completed controller must keep its outcome")
+                    assertFalse(hold.promote(), "A closed parent cannot be retained")
+                }
+                "cancelled-before-parent-close" -> {
+                    // Cancelling abandons the child at once, so its queued creation is cancelled before the
+                    // parent closes and the parent's close never reaches this child.
                     assertTrue(child.controller.cancel(false), "The caller must cancel the queued child")
                     assertFalse(parent.closeFuture().isDone, "The parent must still be open when the caller cancels")
                     assertFalse(hold.promote(), "Caller cancellation must release the hold while its parent is still open")
                     release.countDown()
                     parentClosedOnLoop.awaitProvisionalOutcome("Parent close after caller cancellation")
                     val streamResult = child.stream.handle { _, cause -> cause }.awaitProvisionalOutcome("Cancelled child stream after parent close")
-                    assertNotNull(streamResult, "The cancelled child stream must not publish a stream")
+                    val streamFailure = if (streamResult is CompletionException) streamResult.cause else streamResult
+                    assertInstanceOf(
+                        CancellationException::class.java,
+                        streamFailure,
+                        "The cancelled child stream must report the cancellation, not the later parent close"
+                    )
+                    // The cancellation comes from cancelling the queued open itself, which carries no message.
+                    assertNull((streamFailure as Throwable).message, "The cancelled child stream must carry the bare cancellation")
                     assertTrue(child.controller.isCancelled, "A later parent close must not replace the caller's cancellation")
                     assertInstanceOf(
                         CancellationException::class.java,

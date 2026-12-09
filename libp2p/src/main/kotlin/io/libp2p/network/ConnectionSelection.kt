@@ -17,6 +17,7 @@ import io.netty.buffer.ByteBuf
 import io.netty.buffer.Unpooled
 import org.slf4j.LoggerFactory
 import java.util.concurrent.CompletableFuture
+import java.util.concurrent.CompletionException
 import java.util.concurrent.atomic.AtomicBoolean
 
 private const val RETIRE = 2
@@ -255,8 +256,11 @@ internal class ConnectionSelection(
                 // A failed stream ends the child. Settle the controller with the same cause before
                 // abandoning cancels the source controller, so callers see why the child failed
                 // (for example the parent's ConnectionClosedException) rather than a cancellation.
+                // The source stream is a dependent stage, so its failure can arrive wrapped in a
+                // CompletionException; the controller reports the cause itself, as it does when the
+                // source controller fails. The stream keeps the source stream's failure unchanged.
                 val failChild = { cause: Throwable ->
-                    controllerResult.completeExceptionally(cause)
+                    controllerResult.completeExceptionally(unwrapCompletion(cause))
                     streamResult.completeExceptionally(cause)
                 }
                 source.stream.whenComplete { stream, failure ->
@@ -320,6 +324,9 @@ private class ProvisionalUse(private val release: () -> Unit) {
 private fun provisionalStreamFailure(connection: Connection) = ConnectionClosedException(
     "Cannot open a provisional stream because its hold was released or its connection is closed or excluded from selection: $connection"
 )
+
+private fun unwrapCompletion(failure: Throwable): Throwable =
+    if (failure is CompletionException) failure.cause ?: failure else failure
 
 private fun <T> failedProvisionalStream(connection: Connection): StreamPromise<T> {
     val failure = provisionalStreamFailure(connection)

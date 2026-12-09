@@ -193,9 +193,11 @@ class NetworkProvisionalStreamOutcomeTest {
                     // The close is requested while child creation is queued behind the blocked loop, and the
                     // physical close is queued after it, so the child stream is created on a parent that is
                     // already excluded from selection.
+                    // The parent's description includes its channel state, and the failure is built on the
+                    // loop before the queued physical close runs, so capture it while the loop is still held.
+                    val expected = "Cannot open a provisional stream because its hold was released or its connection is closed or excluded from selection: $parent"
                     parent.close()
                     release.countDown()
-                    val expected = "Cannot open a provisional stream because its hold was released or its connection is closed or excluded from selection: $parent"
                     for ((name, future) in listOf("stream" to child.stream, "controller" to child.controller)) {
                         val failure = future.handle { _, cause -> cause }.awaitProvisionalOutcome("Child $name created on a closing parent")
                         assertInstanceOf(

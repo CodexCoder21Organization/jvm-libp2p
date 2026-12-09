@@ -29,7 +29,9 @@ class NetworkProvisionalStreamOutcomeTest {
         "false,queued-cancel", "true,queued-cancel",
         "false,initialized-cancel", "true,initialized-cancel",
         "false,parent-close", "true,parent-close",
-        "false,pending-parent-close", "true,pending-parent-close"
+        "false,pending-parent-close", "true,pending-parent-close",
+        "false,closing-parent-creation", "true,closing-parent-creation",
+        "false,cancelled-pending-parent-close", "true,cancelled-pending-parent-close"
     )
     fun bothResultsSettleOnOtherCreationPaths(mplex: Boolean, outcome: String) {
         val entered = CompletableFuture<Unit>()
@@ -84,11 +86,16 @@ class NetworkProvisionalStreamOutcomeTest {
             val hold = checkNotNull(client.network.holdConnection(parent).awaitProvisionalOutcome("Parent hold"))
             if (outcome == "released-hold") hold.close()
             val parentClosedOnLoop = CompletableFuture<Unit>()
-            if (outcome == "queued-cancel" || outcome == "parent-close" || outcome == "pending-parent-close") {
+            val parentChildren = java.util.concurrent.CopyOnWriteArrayList<Stream>()
+            if (outcome == "closing-parent-creation") {
+                client.addStreamVisitor { stream -> if (stream.connection === parent) parentChildren += stream }
+            }
+            val closesOnLoop = outcome == "pending-parent-close" || outcome == "cancelled-pending-parent-close"
+            if (outcome == "queued-cancel" || outcome == "parent-close" || outcome == "closing-parent-creation" || closesOnLoop) {
                 (parent as ConnectionOverNetty).nettyChannel.eventLoop().submit {
                     blocked.countDown()
                     check(release.await(10, SECONDS)) { "The test must release queued child creation for $outcome" }
-                    if (outcome == "pending-parent-close") {
+                    if (closesOnLoop) {
                         // Close on the parent's own loop, before the queued child creation task runs,
                         // so the muxer fails the still-pending child open from its close listener.
                         parent.close().forward(parentClosedOnLoop)
@@ -160,17 +167,63 @@ class NetworkProvisionalStreamOutcomeTest {
                 "pending-parent-close" -> {
                     release.countDown()
                     parentClosedOnLoop.awaitProvisionalOutcome("Parent close before queued child creation")
+                    val streamResult = child.stream.handle { _, cause -> cause }.awaitProvisionalOutcome("Pending child stream after parent close")
+                    // The stream future is MuxHandler's dependent stage, so its failure may arrive wrapped,
+                    // exactly as on an ordinary (non-provisional) StreamPromise.
+                    val streamFailure = if (streamResult is CompletionException) streamResult.cause else streamResult
+                    assertInstanceOf(
+                        ConnectionClosedException::class.java,
+                        streamFailure,
+                        "The pending child stream must report the parent close so callers can select another parent"
+                    )
+                    assertEquals("Connection is closed", (streamFailure as Throwable).message)
+                    // The controller reports the cause itself, as it does when the source controller fails.
+                    val controllerFailure = child.controller.handle { _, cause -> cause }.awaitProvisionalOutcome("Pending child controller after parent close")
+                    assertInstanceOf(
+                        ConnectionClosedException::class.java,
+                        controllerFailure,
+                        "The pending child controller must fail with the parent's ConnectionClosedException itself, not a wrapper"
+                    )
+                    assertEquals("Connection is closed", controllerFailure.message)
+                    // The public API cannot separate the child's released provisional use from the closed
+                    // parent here: both make promotion fail, and a closed parent is never retired.
+                    assertFalse(hold.promote(), "A closed parent cannot be retained")
+                }
+                "closing-parent-creation" -> {
+                    // The close is requested while child creation is queued behind the blocked loop, and the
+                    // physical close is queued after it, so the child stream is created on a parent that is
+                    // already excluded from selection.
+                    parent.close()
+                    release.countDown()
+                    val expected = "Cannot open a provisional stream because its hold was released or its connection is closed or excluded from selection: $parent"
                     for ((name, future) in listOf("stream" to child.stream, "controller" to child.controller)) {
-                        val result = future.handle { _, cause -> cause }.awaitProvisionalOutcome("Pending child $name after parent close")
-                        val failure = if (result is CompletionException) result.cause else result
+                        val failure = future.handle { _, cause -> cause }.awaitProvisionalOutcome("Child $name created on a closing parent")
                         assertInstanceOf(
                             ConnectionClosedException::class.java,
                             failure,
-                            "The pending child $name must report the parent close so callers can select another parent"
+                            "The child $name created on a closing parent must report the closed selection itself"
                         )
-                        assertEquals("Connection is closed", (failure as Throwable).message)
+                        assertEquals(expected, failure.message)
                     }
+                    val created = parentChildren.single()
+                    created.closeFuture().awaitProvisionalOutcome("Created child close on a closing parent")
+                    parent.closeFuture().awaitProvisionalOutcome("Parent close after child creation")
                     assertFalse(hold.promote(), "A closed parent cannot be retained")
+                }
+                "cancelled-pending-parent-close" -> {
+                    assertTrue(child.controller.cancel(false), "The caller must cancel the queued child")
+                    assertFalse(parent.closeFuture().isDone, "The parent must still be open when the caller cancels")
+                    assertFalse(hold.promote(), "Caller cancellation must release the hold while its parent is still open")
+                    release.countDown()
+                    parentClosedOnLoop.awaitProvisionalOutcome("Parent close after caller cancellation")
+                    val streamResult = child.stream.handle { _, cause -> cause }.awaitProvisionalOutcome("Cancelled child stream after parent close")
+                    assertNotNull(streamResult, "The cancelled child stream must not publish a stream")
+                    assertTrue(child.controller.isCancelled, "A later parent close must not replace the caller's cancellation")
+                    assertInstanceOf(
+                        CancellationException::class.java,
+                        child.controller.handle { _, cause -> cause }.awaitProvisionalOutcome("Cancelled child controller")
+                    )
+                    assertFalse(hold.promote(), "A released hold on a closed parent cannot be retained")
                 }
                 else -> fail<Unit>("Unknown stream creation outcome: $outcome")
             }

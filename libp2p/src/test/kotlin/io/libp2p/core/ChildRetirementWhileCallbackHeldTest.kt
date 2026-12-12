@@ -188,6 +188,7 @@ class ChildRetirementMatrixTest {
 private enum class ChildEnding { LOCAL_RESET, LOCAL_PARENT_CLOSE, REMOTE_RESET, REMOTE_PARENT_CLOSE }
 private enum class HeldChildCallback { READ, INACTIVE }
 
+@Suppress("DEPRECATION")
 private fun checkChildRetirement(
     yamux: Boolean = true,
     ending: ChildEnding = ChildEnding.LOCAL_RESET,

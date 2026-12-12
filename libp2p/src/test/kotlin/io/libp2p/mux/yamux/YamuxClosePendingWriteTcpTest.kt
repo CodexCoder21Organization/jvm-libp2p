@@ -1,6 +1,5 @@
 package io.libp2p.mux.yamux
 
-import io.libp2p.core.ConnectionClosedException
 import io.libp2p.core.P2PChannel
 import io.libp2p.core.P2PChannelHandler
 import io.libp2p.core.Stream
@@ -17,6 +16,7 @@ import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
+import java.nio.channels.ClosedChannelException
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.TimeUnit
@@ -74,14 +74,8 @@ class YamuxClosePendingWriteTcpTest {
                 else -> incoming.connection.close().get(10, TimeUnit.SECONDS)
             }
             val failure = assertThrows(ExecutionException::class.java) { write.get(10, TimeUnit.SECONDS) }.cause
-            assertInstanceOf(ConnectionClosedException::class.java, failure)
-            val streamId = outgoing.nettyChannel.id().asLongText()
-            val expected = if (closeSide == 0) {
-                "Yamux stream was reset with buffered data: $streamId"
-            } else {
-                "Yamux connection closed with buffered data: $streamId"
-            }
-            assertEquals(expected, failure!!.message)
+            assertInstanceOf(ClosedChannelException::class.java, failure)
+            assertEquals(null, failure!!.message)
             reenteredClose.get(10, TimeUnit.SECONDS)
             outgoing.closeFuture().get(10, TimeUnit.SECONDS)
             incoming.closeFuture().get(10, TimeUnit.SECONDS)

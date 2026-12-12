@@ -1,0 +1,33 @@
+name: Q06 child retirement measurements
+
+on:
+  push:
+    branches: [wip/gha-run/q06-child-retirement]
+
+permissions:
+  contents: read
+
+jobs:
+  child-retirement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - name: Prepare the verified Gradle distribution
+        run: python3 .github/scripts/prepare-gradle.py "$RUNNER_TEMP/gradle-distribution"
+      - name: Run the 32 child retirement scenarios
+        run: >-
+          ./gradlew --no-daemon :libp2p:test
+          --tests io.libp2p.core.ChildRetirementWhileCallbackHeldTest
+          --tests io.libp2p.core.ChildRetirementMatrixTest
+      - name: Upload JUnit XML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: q06-child-retirement-junit
+          path: libp2p/build/test-results/test/*.xml
+          if-no-files-found: error

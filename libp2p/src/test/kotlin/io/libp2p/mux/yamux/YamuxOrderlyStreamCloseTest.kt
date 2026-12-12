@@ -1,5 +1,6 @@
 package io.libp2p.mux.yamux
 
+import io.libp2p.core.ConnectionHandler
 import io.libp2p.core.P2PChannel
 import io.libp2p.core.P2PChannelHandler
 import io.libp2p.core.Stream
@@ -8,9 +9,11 @@ import io.libp2p.core.multistream.StrictProtocolBinding
 import io.libp2p.core.mux.StreamMuxerProtocol
 import io.libp2p.protocol.ProtocolMessageHandler
 import io.libp2p.security.noise.NoiseXXSecureChannel
+import io.libp2p.transport.implementation.ConnectionOverNetty
 import io.libp2p.transport.tcp.TcpTransport
 import io.netty.buffer.ByteBuf
 import io.netty.buffer.Unpooled
+import io.netty.channel.ChannelOption
 import io.netty.handler.codec.FixedLengthFrameDecoder
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -77,6 +80,12 @@ class YamuxOrderlyStreamCloseTest {
         }
         val server = createHost()
         val client = createHost()
+        for (node in listOf(server, client)) {
+            node.addConnectionHandler(ConnectionHandler { connection ->
+                // Keep tiny request/reply frames independent of TCP coalescing timers.
+                (connection as ConnectionOverNetty).nettyChannel.config().setOption(ChannelOption.TCP_NODELAY, true)
+            })
+        }
         // Four live children bound the test's payload and per-stream pipeline footprint.
         val workers = Executors.newFixedThreadPool(4)
         try {

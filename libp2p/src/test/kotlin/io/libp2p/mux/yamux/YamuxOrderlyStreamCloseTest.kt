@@ -18,7 +18,7 @@ import io.netty.handler.codec.FixedLengthFrameDecoder
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.RepeatedTest
 import java.lang.management.ManagementFactory
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ConcurrentLinkedQueue
@@ -26,7 +26,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 class YamuxOrderlyStreamCloseTest {
-    @Test
+    @RepeatedTest(10)
     fun `one shot replies close cleanly and leave their parent reusable`() {
         exerciseOneShotCloses(1_000)
     }
@@ -86,8 +86,9 @@ class YamuxOrderlyStreamCloseTest {
                 (connection as ConnectionOverNetty).nettyChannel.config().setOption(ChannelOption.TCP_NODELAY, true)
             })
         }
-        // Four live children bound the test's payload and per-stream pipeline footprint.
-        val workers = Executors.newFixedThreadPool(4)
+        // Leave half of the default ACK backlog for peer/control stream setup.
+        val concurrency = DEFAULT_ACK_BACKLOG_LIMIT / 2
+        val workers = Executors.newFixedThreadPool(concurrency)
         try {
             server.start().get(10, TimeUnit.SECONDS)
             client.start().get(10, TimeUnit.SECONDS)
@@ -95,10 +96,10 @@ class YamuxOrderlyStreamCloseTest {
                 .get(10, TimeUnit.SECONDS)
             val cpu = ManagementFactory.getOperatingSystemMXBean() as com.sun.management.OperatingSystemMXBean
             val before = cpu.processCpuTime
-            val jobs = (0 until 4).map { worker ->
+            val jobs = (0 until concurrency).map { worker ->
                 workers.submit {
                     // Each worker reuses its child slot only after both close callbacks finish.
-                    for (index in worker until iterations step 4) {
+                    for (index in worker until iterations step concurrency) {
                         val endpoint = client.newStream<Endpoint>(listOf(protocol), parent)
                             .controller.get(10, TimeUnit.SECONDS)
                         endpoint.stream.writeAndFlushWithFuture(Unpooled.buffer(4).writeInt(index))

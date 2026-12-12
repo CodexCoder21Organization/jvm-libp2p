@@ -1,0 +1,11 @@
+gradle.projectsEvaluated {
+    def lib = rootProject.project(':libp2p')
+    lib.sourceSets.test.kotlin.srcDir(rootProject.file('benchmarks/noise'))
+    lib.tasks.register('c114Classpath') {
+        dependsOn lib.tasks.named('testClasses')
+        doLast { new File('/tmp/c114-evidence/test-classpath.txt').text = lib.sourceSets.test.runtimeClasspath.asPath }
+    }
+    rootProject.tasks.register('c114Runtime') {
+        doLast { new File('/tmp/c114-evidence/runtime-classpath.txt').text = lib.sourceSets.main.runtimeClasspath.asPath }
+    }
+}

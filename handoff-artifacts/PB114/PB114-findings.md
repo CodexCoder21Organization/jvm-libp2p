@@ -3,11 +3,11 @@
 Started 2026-12-12 15:48 UTC. Hard deadline 17:08 UTC.
 
 ## Plan
-- [in progress] Read required guidance and fork release instructions; verify exact source and unused version.
-- [ ] Build, publish, and download/compare the artifact from commit 5cccc7a3ec01939e4e96759a0542bc24d22e685e.
-- [ ] Discover all direct pins and record transitive consumers.
-- [ ] Bump each direct consumer, checkpoint to wip branches, run targeted tests, review and open non-wip PRs.
-- [ ] Run full suites under the requested shared flock with 40-minute execution deadlines; record XML attempts, PR evidence, and cleanup.
+- [x] Read required guidance and fork release instructions; verify exact source and unused version.
+- [!] NOT COMPLETE: Build, publish, and download/compare the artifact from commit 5cccc7a3ec01939e4e96759a0542bc24d22e685e.
+- [x] Discover at least162 direct-pin repositories and record transitive consumers.
+- [!] NOT COMPLETE: Two branches prepared; bump each remaining direct consumer, checkpoint to wip branches, run targeted tests, review and open non-wip PRs.
+- [!] NOT STARTED: Run full suites under the requested shared flock with 40-minute execution deadlines; record XML attempts, PR evidence, and cleanup.
 
 ## Reading
 Read in full: PHILOSOPHY.md (99 lines).
@@ -457,3 +457,72 @@ The parent independently checked every changed Kotlin-script hunk against exact 
 ## Diff verification complete 16:48 UTC
 Both independent patch audits pass: UrlProtocol4017hunks and UrlResolver3212hunks are exclusively the intended direct-coordinate substitutions and four exact runtime-version/diagnostic strings in the two UrlProtocol native gate tests. All original assertion operators and test constraints remain unchanged. Parent proof JSON files contain no exceptions.
 The outer build deadlines are agent-selected process budgets, not compiler assertion failures. No source compilation error has been reported; the two JDK21 attempts were interrupted before class generation. Do not describe them as failing regression tests or as a proven compiler defect.
+
+## JDK11 compiler-tool error 16:53 UTC
+The canonical-runtime attempt reported `java.lang.RuntimeException: Could not connect to Kotlin compile daemon`. Gradle selected its existing `Compile without Kotlin daemon` path automatically; no build file or JVM option was changed to enable this. The complete stack trace follows (both log occurrences are preserved in PB114-gradle-jdk11.log). This is not a regression-test failure and its cause has not been proven.
+
+```text
+e: Daemon compilation failed: Could not connect to Kotlin compile daemon
+java.lang.RuntimeException: Could not connect to Kotlin compile daemon
+	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.compileWithDaemon(GradleKotlinCompilerWork.kt:218)
+	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.compileWithDaemonOrFallbackImpl(GradleKotlinCompilerWork.kt:175)
+	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.run(GradleKotlinCompilerWork.kt:135)
+	at org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction.execute(GradleCompilerRunnerWithWorkers.kt:73)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
+	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:174)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:194)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:127)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:169)
+	at org.gradle.internal.Factories$1.create(Factories.java:31)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:132)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:164)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:133)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:515)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+```
+- Native Coursier2.1.27 downloaded and verified in out/PB114-cs. Existing coursier/cs launchers are Java bootstrap executables; native launcher avoids that extra startup while preserving application JVM defaults.
+
+## Final outcome 17:02 UTC — NOT COMPLETE
+Published version: NONE. Snapshot58 is an unused candidate, not a released artifact.
+
+The final JDK11 build ended137 at its16-minute outer process deadline, after the daemon-connect error and Gradle's existing non-daemon compilation path. No main JAR was produced. Build attempts:3 total (exit124,137,137). These are compiler/build attempts, not regression-test attempt counts. No upload was attempted and no credential failure was observed. Download/class verification could not run.
+
+Consumer PRs: NONE. Prepared branches are committed and pushed:
+- https://github.com/CodexCoder21Organization/UrlProtocol/tree/pb114-stackless-close at https://github.com/CodexCoder21Organization/UrlProtocol/commit/703c73c4aa0eaac4d1e9c9b5f68796780441f0c1 ; matching wip branch also pushed.
+- https://github.com/CodexCoder21Organization/UrlResolver/tree/pb114-stackless-close at https://github.com/CodexCoder21Organization/UrlResolver/commit/eac9ac7d1eb38b903602f0be0ac227a3743fba40 ; matching wip branch also pushed.
+
+Test results:0 runs for each consumer,0 full-suite runs; no PB114 test XML exists. Therefore XML red/green attempt counts are unavailable, not “all green.” Publication was the prerequisite for resolving the new test annotations. No test assertion, iteration, payload, timeout, size limit, heap or GC setting was weakened. No merge, enqueue or deployment occurred. Explicit gh calls:5; workers used0.
+
+## Brief audit
+- Fresh exact-source clone, required full reading, existing-version probes: DONE with the source/ref and POM probe evidence above.
+- Build/publish/verify next version: NOT DONE; three bounded attempts ended before a main artifact existed. No published version or class comparison is claimed.
+- Every direct-pin repository PR: NOT DONE. At least162 direct repositories identified; two branches prepared,160 other repositories untouched. This was surfaced early with a scope/time question; it was not silently reduced to two repositories. The original80-minute window is insufficient for the discovered fleet plus serialized full-suite checks.
+- Consumer targeted/full tests and XML counts: NOT DONE;0 runs, no XML. No red or green test result is fabricated from build exits.
+- Full manual review of every changed test file: NOT DONE; precise independent diff audits passed, but the distinct full-file manual requirement remains unmet.
+- Findings/inventory and remote checkpoints: DONE. Handoff body and final report are being updated through the central service.
+
+Next continuation must re-verify source and current published versions, diagnose/finish the bounded build without changing protected test/JVM constraints, then verify the published artifact before testing/opening the prepared consumer PRs. Rebase consumers on current origin/main before further builds or PR creation. Resolve the remaining fleet scope/time with the user. Do not blindly retry CI or publish an old artifact as this fix.

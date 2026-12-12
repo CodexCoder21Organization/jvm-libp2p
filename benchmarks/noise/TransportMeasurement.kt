@@ -18,6 +18,9 @@ import io.netty.channel.ChannelDuplexHandler
 import io.netty.channel.ChannelHandlerContext
 import io.netty.channel.ChannelPromise
 import io.netty.channel.SimpleChannelInboundHandler
+import jdk.jfr.Configuration
+import jdk.jfr.Recording
+import java.nio.file.Path
 import java.lang.management.ManagementFactory
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
@@ -32,6 +35,7 @@ object TransportMeasurement {
     @JvmStatic
     fun main(args: Array<String>) {
         val mode = args.firstOrNull() ?: "noise"
+        val recording = if (args.size > 1) Recording(Configuration.getConfiguration("profile")) else null
         val id = "/measurement/noise-throughput/1.0.0"
         val bytes = 64L * 1024 * 1024
         val payload = ByteArray(128 * 1024) { (it * 31 + 7).toByte() }
@@ -137,6 +141,7 @@ object TransportMeasurement {
                 val bytesBefore = cipherBytes.get()
                 val smallBefore = smallFrames.get()
                 val deliveriesBefore = deliveryFrames.get()
+                if (round == 0) recording?.start()
                 val allocBefore = allocated()
                 val cpuBefore = os.processCpuTime
                 val start = System.nanoTime()
@@ -161,6 +166,11 @@ object TransportMeasurement {
         } catch (cause: Throwable) {
             failure = cause
         } finally {
+            if (recording != null) {
+                recording.stop()
+                recording.dump(Path.of(args[1]))
+                recording.close()
+            }
             for (node in listOf(client, server)) try {
                 node.stop().get(30, TimeUnit.SECONDS)
             } catch (cause: Throwable) {

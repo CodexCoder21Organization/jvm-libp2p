@@ -7,7 +7,7 @@ fork='/tmp/c114-noise-fork.jar'
 for f in [old,fork]:
  with zipfile.ZipFile(f) as z:
   print(f, hashlib.sha256(z.read('com/southernstorm/noise/protocol/ChaChaPolyCipherState.class')).hexdigest(),flush=True)
-# Each process has one 64 MiB warmup and five measured 64 MiB transfers.
+# Each process has five 64 MiB warmups and five measured 64 MiB transfers.
 # Conditions are reversed in the second block to expose order and ambient-load effects.
 orders=[('original','noise'),('fork','noise'),('plain','plain'),('plain','plain'),('fork','noise'),('original','noise')]
 results=[]

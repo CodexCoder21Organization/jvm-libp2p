@@ -171,9 +171,12 @@ object TransportMeasurement {
         } catch (cause: Throwable) {
             failure = cause
         } finally {
-            if (recording != null) {
+            if (recording != null) try {
                 recording.stop()
                 recording.dump(Path.of(args[1]))
+            } catch (cause: Throwable) {
+                if (failure == null) failure = cause else failure.addSuppressed(cause)
+            } finally {
                 recording.close()
             }
             for (node in listOf(client, server)) try {

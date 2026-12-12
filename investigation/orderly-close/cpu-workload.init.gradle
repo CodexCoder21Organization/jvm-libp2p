@@ -1,0 +1,9 @@
+gradle.projectsEvaluated {
+    def module = gradle.rootProject.project(':libp2p')
+    module.tasks.register('measureOneShotCpu', JavaExec) {
+        dependsOn module.tasks.named('testClasses')
+        classpath = module.sourceSets.test.runtimeClasspath
+        mainClass = 'io.libp2p.mux.yamux.YamuxOrderlyStreamCloseTest'
+        maxHeapSize = '128m'
+    }
+}

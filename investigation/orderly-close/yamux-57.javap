@@ -1,0 +1,1104 @@
+Compiled from "YamuxHandler.kt"
+final class io.libp2p.mux.yamux.YamuxHandler$YamuxStreamHandler {
+  static final kotlin.reflect.KProperty<java.lang.Object>[] $$delegatedProperties;
+
+  private final io.libp2p.etc.util.netty.mux.MuxId id;
+
+  private final boolean outbound;
+
+  private final java.util.concurrent.atomic.AtomicBoolean acknowledged;
+
+  private final java.util.concurrent.atomic.AtomicInteger sendWindowSize;
+
+  private final java.util.concurrent.atomic.AtomicInteger receiveWindowSize;
+
+  private int deliveredSinceWindowUpdate;
+
+  private final io.libp2p.etc.util.netty.ByteBufQueue sendBuffer;
+
+  private final kotlin.properties.ReadWriteProperty closedForWriting$delegate;
+
+  private io.libp2p.mux.yamux.YamuxHandler$YamuxStreamHandler$PendingWrite pendingWrite;
+
+  private java.lang.Throwable resetCause;
+
+  private boolean resetSent;
+
+  final io.libp2p.mux.yamux.YamuxHandler this$0;
+
+  public io.libp2p.mux.yamux.YamuxHandler$YamuxStreamHandler(io.libp2p.etc.util.netty.mux.MuxId, boolean);
+    Code:
+       0: aload_2
+       1: ldc           #10                 // String id
+       3: invokestatic  #16                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: aload_1
+       8: putfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+      11: aload_0
+      12: invokespecial #23                 // Method java/lang/Object."<init>":()V
+      15: aload_0
+      16: aload_2
+      17: putfield      #26                 // Field id:Lio/libp2p/etc/util/netty/mux/MuxId;
+      20: aload_0
+      21: iload_3
+      22: putfield      #30                 // Field outbound:Z
+      25: aload_0
+      26: new           #32                 // class java/util/concurrent/atomic/AtomicBoolean
+      29: dup
+      30: iconst_0
+      31: invokespecial #35                 // Method java/util/concurrent/atomic/AtomicBoolean."<init>":(Z)V
+      34: putfield      #39                 // Field acknowledged:Ljava/util/concurrent/atomic/AtomicBoolean;
+      37: aload_0
+      38: new           #41                 // class java/util/concurrent/atomic/AtomicInteger
+      41: dup
+      42: aload_0
+      43: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+      46: invokestatic  #47                 // Method io/libp2p/mux/yamux/YamuxHandler.access$getInitialWindowSize$p:(Lio/libp2p/mux/yamux/YamuxHandler;)I
+      49: invokespecial #50                 // Method java/util/concurrent/atomic/AtomicInteger."<init>":(I)V
+      52: putfield      #54                 // Field sendWindowSize:Ljava/util/concurrent/atomic/AtomicInteger;
+      55: aload_0
+      56: new           #41                 // class java/util/concurrent/atomic/AtomicInteger
+      59: dup
+      60: aload_0
+      61: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+      64: invokestatic  #47                 // Method io/libp2p/mux/yamux/YamuxHandler.access$getInitialWindowSize$p:(Lio/libp2p/mux/yamux/YamuxHandler;)I
+      67: invokespecial #50                 // Method java/util/concurrent/atomic/AtomicInteger."<init>":(I)V
+      70: putfield      #57                 // Field receiveWindowSize:Ljava/util/concurrent/atomic/AtomicInteger;
+      73: aload_0
+      74: new           #59                 // class io/libp2p/etc/util/netty/ByteBufQueue
+      77: dup
+      78: invokespecial #60                 // Method io/libp2p/etc/util/netty/ByteBufQueue."<init>":()V
+      81: putfield      #64                 // Field sendBuffer:Lio/libp2p/etc/util/netty/ByteBufQueue;
+      84: aload_0
+      85: getstatic     #70                 // Field kotlin/properties/Delegates.INSTANCE:Lkotlin/properties/Delegates;
+      88: iconst_0
+      89: invokestatic  #76                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      92: invokestatic  #82                 // Method io/libp2p/etc/types/DelegatesKt.writeOnce:(Lkotlin/properties/Delegates;Ljava/lang/Object;)Lkotlin/properties/ReadWriteProperty;
+      95: putfield      #86                 // Field closedForWriting$delegate:Lkotlin/properties/ReadWriteProperty;
+      98: return
+
+  public final io.libp2p.etc.util.netty.mux.MuxId getId();
+    Code:
+       0: aload_0
+       1: getfield      #26                 // Field id:Lio/libp2p/etc/util/netty/mux/MuxId;
+       4: areturn
+
+  public final boolean getOutbound();
+    Code:
+       0: aload_0
+       1: getfield      #30                 // Field outbound:Z
+       4: ireturn
+
+  public final java.util.concurrent.atomic.AtomicBoolean getAcknowledged();
+    Code:
+       0: aload_0
+       1: getfield      #39                 // Field acknowledged:Ljava/util/concurrent/atomic/AtomicBoolean;
+       4: areturn
+
+  public final java.util.concurrent.atomic.AtomicInteger getSendWindowSize();
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field sendWindowSize:Ljava/util/concurrent/atomic/AtomicInteger;
+       4: areturn
+
+  public final java.util.concurrent.atomic.AtomicInteger getReceiveWindowSize();
+    Code:
+       0: aload_0
+       1: getfield      #57                 // Field receiveWindowSize:Ljava/util/concurrent/atomic/AtomicInteger;
+       4: areturn
+
+  public final io.libp2p.etc.util.netty.ByteBufQueue getSendBuffer();
+    Code:
+       0: aload_0
+       1: getfield      #64                 // Field sendBuffer:Lio/libp2p/etc/util/netty/ByteBufQueue;
+       4: areturn
+
+  public final boolean getClosedForWriting();
+    Code:
+       0: aload_0
+       1: getfield      #86                 // Field closedForWriting$delegate:Lkotlin/properties/ReadWriteProperty;
+       4: aload_0
+       5: getstatic     #104                // Field $$delegatedProperties:[Lkotlin/reflect/KProperty;
+       8: iconst_0
+       9: aaload
+      10: invokeinterface #110,  3          // InterfaceMethod kotlin/properties/ReadWriteProperty.getValue:(Ljava/lang/Object;Lkotlin/reflect/KProperty;)Ljava/lang/Object;
+      15: checkcast     #72                 // class java/lang/Boolean
+      18: invokevirtual #113                // Method java/lang/Boolean.booleanValue:()Z
+      21: ireturn
+
+  public final void setClosedForWriting(boolean);
+    Code:
+       0: aload_0
+       1: getfield      #86                 // Field closedForWriting$delegate:Lkotlin/properties/ReadWriteProperty;
+       4: aload_0
+       5: getstatic     #104                // Field $$delegatedProperties:[Lkotlin/reflect/KProperty;
+       8: iconst_0
+       9: aaload
+      10: iload_1
+      11: invokestatic  #76                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      14: invokeinterface #118,  4          // InterfaceMethod kotlin/properties/ReadWriteProperty.setValue:(Ljava/lang/Object;Lkotlin/reflect/KProperty;Ljava/lang/Object;)V
+      19: return
+
+  private final void onFrameWriteFailure(io.libp2p.mux.yamux.YamuxHandler$YamuxStreamHandler$PendingWrite, java.lang.Throwable);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokevirtual #129                // Method io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite.fail:(Ljava/lang/Throwable;)Z
+       5: ifne          9
+       8: return
+       9: aload_0
+      10: getfield      #133                // Field pendingWrite:Lio/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite;
+      13: aload_1
+      14: if_acmpne     22
+      17: aload_0
+      18: aconst_null
+      19: putfield      #133                // Field pendingWrite:Lio/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite;
+      22: nop
+      23: aload_0
+      24: aload_2
+      25: invokevirtual #137                // Method onLocalClose:(Ljava/lang/Throwable;)V
+      28: aload_1
+      29: invokevirtual #141                // Method io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite.getChild:()Lio/libp2p/etc/util/netty/mux/MuxChannel;
+      32: invokevirtual #147                // Method io/libp2p/etc/util/netty/mux/MuxChannel.close:()Lio/netty/channel/ChannelFuture;
+      35: pop
+      36: goto          72
+      39: astore_3
+      40: aload_3
+      41: aload_2
+      42: if_acmpeq     50
+      45: aload_2
+      46: aload_3
+      47: invokestatic  #153                // Method kotlin/ExceptionsKt.addSuppressed:(Ljava/lang/Throwable;Ljava/lang/Throwable;)V
+      50: aload_1
+      51: invokevirtual #141                // Method io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite.getChild:()Lio/libp2p/etc/util/netty/mux/MuxChannel;
+      54: invokevirtual #147                // Method io/libp2p/etc/util/netty/mux/MuxChannel.close:()Lio/netty/channel/ChannelFuture;
+      57: pop
+      58: goto          72
+      61: astore_3
+      62: aload_1
+      63: invokevirtual #141                // Method io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite.getChild:()Lio/libp2p/etc/util/netty/mux/MuxChannel;
+      66: invokevirtual #147                // Method io/libp2p/etc/util/netty/mux/MuxChannel.close:()Lio/netty/channel/ChannelFuture;
+      69: pop
+      70: aload_3
+      71: athrow
+      72: return
+    Exception table:
+       from    to  target type
+          22    28    39   Class java/lang/Throwable
+          22    28    61   any
+          39    50    61   any
+          61    62    61   any
+
+  public final void dispose(java.lang.Throwable);
+    Code:
+       0: aload_1
+       1: ldc           #159                // String cause
+       3: invokestatic  #16                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: getfield      #64                 // Field sendBuffer:Lio/libp2p/etc/util/netty/ByteBufQueue;
+      10: invokevirtual #161                // Method io/libp2p/etc/util/netty/ByteBufQueue.dispose:()V
+      13: aload_0
+      14: getfield      #133                // Field pendingWrite:Lio/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite;
+      17: dup
+      18: ifnull        29
+      21: aload_1
+      22: invokevirtual #129                // Method io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite.fail:(Ljava/lang/Throwable;)Z
+      25: pop
+      26: goto          30
+      29: pop
+      30: aload_0
+      31: aconst_null
+      32: putfield      #133                // Field pendingWrite:Lio/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite;
+      35: return
+
+  public static void dispose$default(io.libp2p.mux.yamux.YamuxHandler$YamuxStreamHandler, java.lang.Throwable, int, java.lang.Object);
+    Code:
+       0: iload_2
+       1: iconst_1
+       2: iand
+       3: ifeq          26
+       6: new           #165                // class io/libp2p/core/ConnectionClosedException
+       9: dup
+      10: aload_0
+      11: getfield      #26                 // Field id:Lio/libp2p/etc/util/netty/mux/MuxId;
+      14: invokedynamic #177,  0            // InvokeDynamic #0:makeConcatWithConstants:(Lio/libp2p/etc/util/netty/mux/MuxId;)Ljava/lang/String;
+      19: invokespecial #180                // Method io/libp2p/core/ConnectionClosedException."<init>":(Ljava/lang/String;)V
+      22: checkcast     #123                // class java/lang/Throwable
+      25: astore_1
+      26: aload_0
+      27: aload_1
+      28: invokevirtual #182                // Method dispose:(Ljava/lang/Throwable;)V
+      31: return
+
+  public final void handleFrameRead(io.libp2p.mux.yamux.YamuxFrame);
+    Code:
+       0: aload_1
+       1: ldc           #186                // String msg
+       3: invokestatic  #16                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_1
+       7: invokevirtual #192                // Method io/libp2p/mux/yamux/YamuxFrame.getType:()Lio/libp2p/mux/yamux/YamuxType;
+      10: getstatic     #198                // Field io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$WhenMappings.$EnumSwitchMapping$0:[I
+      13: swap
+      14: invokevirtual #204                // Method io/libp2p/mux/yamux/YamuxType.ordinal:()I
+      17: iaload
+      18: tableswitch   { // 1 to 2
+                     1: 40
+                     2: 139
+               default: 152
+          }
+      40: aload_1
+      41: invokevirtual #208                // Method io/libp2p/mux/yamux/YamuxFrame.getFlags:()Ljava/util/Set;
+      44: getstatic     #214                // Field io/libp2p/mux/yamux/YamuxFlag.RST:Lio/libp2p/mux/yamux/YamuxFlag;
+      47: invokeinterface #220,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      52: ifeq          83
+      55: nop
+      56: aload_0
+      57: aload_1
+      58: invokespecial #223                // Method handleFlags:(Lio/libp2p/mux/yamux/YamuxFrame;)V
+      61: aload_1
+      62: invokevirtual #227                // Method io/libp2p/mux/yamux/YamuxFrame.getData:()Lio/netty/buffer/ByteBuf;
+      65: invokestatic  #232                // Method io/netty/util/ReferenceCountUtil.release:(Ljava/lang/Object;)Z
+      68: pop
+      69: goto          157
+      72: astore_2
+      73: aload_1
+      74: invokevirtual #227                // Method io/libp2p/mux/yamux/YamuxFrame.getData:()Lio/netty/buffer/ByteBuf;
+      77: invokestatic  #232                // Method io/netty/util/ReferenceCountUtil.release:(Ljava/lang/Object;)Z
+      80: pop
+      81: aload_2
+      82: athrow
+      83: aload_1
+      84: invokevirtual #208                // Method io/libp2p/mux/yamux/YamuxFrame.getFlags:()Ljava/util/Set;
+      87: getstatic     #235                // Field io/libp2p/mux/yamux/YamuxFlag.FIN:Lio/libp2p/mux/yamux/YamuxFlag;
+      90: invokeinterface #220,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      95: ifeq          111
+      98: aload_0
+      99: aload_1
+     100: invokespecial #238                // Method handleDataRead:(Lio/libp2p/mux/yamux/YamuxFrame;)V
+     103: aload_0
+     104: aload_1
+     105: invokespecial #223                // Method handleFlags:(Lio/libp2p/mux/yamux/YamuxFrame;)V
+     108: goto          157
+     111: nop
+     112: aload_0
+     113: aload_1
+     114: invokespecial #223                // Method handleFlags:(Lio/libp2p/mux/yamux/YamuxFrame;)V
+     117: goto          131
+     120: astore_2
+     121: aload_1
+     122: invokevirtual #227                // Method io/libp2p/mux/yamux/YamuxFrame.getData:()Lio/netty/buffer/ByteBuf;
+     125: invokestatic  #232                // Method io/netty/util/ReferenceCountUtil.release:(Ljava/lang/Object;)Z
+     128: pop
+     129: aload_2
+     130: athrow
+     131: aload_0
+     132: aload_1
+     133: invokespecial #238                // Method handleDataRead:(Lio/libp2p/mux/yamux/YamuxFrame;)V
+     136: goto          157
+     139: aload_0
+     140: aload_1
+     141: invokespecial #223                // Method handleFlags:(Lio/libp2p/mux/yamux/YamuxFrame;)V
+     144: aload_0
+     145: aload_1
+     146: invokespecial #241                // Method handleWindowUpdate:(Lio/libp2p/mux/yamux/YamuxFrame;)V
+     149: goto          157
+     152: aload_0
+     153: aload_1
+     154: invokespecial #223                // Method handleFlags:(Lio/libp2p/mux/yamux/YamuxFrame;)V
+     157: return
+    Exception table:
+       from    to  target type
+          55    61    72   any
+          72    73    72   any
+         111   117   120   Class java/lang/Throwable
+
+  private final void handleDataRead(io.libp2p.mux.yamux.YamuxFrame);
+    Code:
+       0: aload_1
+       1: invokevirtual #246                // Method io/libp2p/mux/yamux/YamuxFrame.getLength:()J
+       4: l2i
+       5: istore_2
+       6: iload_2
+       7: ifne          19
+      10: aload_1
+      11: invokevirtual #227                // Method io/libp2p/mux/yamux/YamuxFrame.getData:()Lio/netty/buffer/ByteBuf;
+      14: invokestatic  #232                // Method io/netty/util/ReferenceCountUtil.release:(Ljava/lang/Object;)Z
+      17: pop
+      18: return
+      19: aload_0
+      20: invokespecial #249                // Method acknowledgeInboundStreamIfNeeded:()V
+      23: aload_0
+      24: getfield      #57                 // Field receiveWindowSize:Ljava/util/concurrent/atomic/AtomicInteger;
+      27: iload_2
+      28: ineg
+      29: invokevirtual #253                // Method java/util/concurrent/atomic/AtomicInteger.addAndGet:(I)I
+      32: istore_3
+      33: iload_3
+      34: ifge          83
+      37: aload_1
+      38: invokevirtual #227                // Method io/libp2p/mux/yamux/YamuxFrame.getData:()Lio/netty/buffer/ByteBuf;
+      41: invokestatic  #232                // Method io/netty/util/ReferenceCountUtil.release:(Ljava/lang/Object;)Z
+      44: pop
+      45: aload_0
+      46: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+      49: invokevirtual #257                // Method io/libp2p/mux/yamux/YamuxHandler.getChannelHandlerContext:()Lio/netty/channel/ChannelHandlerContext;
+      52: invokeinterface #260,  1          // InterfaceMethod io/netty/channel/ChannelHandlerContext.close:()Lio/netty/channel/ChannelFuture;
+      57: pop
+      58: new           #262                // class io/libp2p/core/Libp2pException
+      61: dup
+      62: aload_0
+      63: getfield      #26                 // Field id:Lio/libp2p/etc/util/netty/mux/MuxId;
+      66: iload_2
+      67: aload_0
+      68: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+      71: invokestatic  #47                 // Method io/libp2p/mux/yamux/YamuxHandler.access$getInitialWindowSize$p:(Lio/libp2p/mux/yamux/YamuxHandler;)I
+      74: invokedynamic #267,  0            // InvokeDynamic #1:makeConcatWithConstants:(Lio/libp2p/etc/util/netty/mux/MuxId;II)Ljava/lang/String;
+      79: invokespecial #268                // Method io/libp2p/core/Libp2pException."<init>":(Ljava/lang/String;)V
+      82: athrow
+      83: aload_0
+      84: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+      87: aload_1
+      88: invokevirtual #270                // Method io/libp2p/mux/yamux/YamuxFrame.getId:()Lio/libp2p/etc/util/netty/mux/MuxId;
+      91: aload_1
+      92: invokevirtual #227                // Method io/libp2p/mux/yamux/YamuxFrame.getData:()Lio/netty/buffer/ByteBuf;
+      95: dup
+      96: invokestatic  #274                // Method kotlin/jvm/internal/Intrinsics.checkNotNull:(Ljava/lang/Object;)V
+      99: invokestatic  #278                // Method io/libp2p/mux/yamux/YamuxHandler.access$childRead:(Lio/libp2p/mux/yamux/YamuxHandler;Lio/libp2p/etc/util/netty/mux/MuxId;Lio/netty/buffer/ByteBuf;)V
+     102: return
+
+  public final void onBytesDelivered(int);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #285                // Field deliveredSinceWindowUpdate:I
+       5: iload_1
+       6: iadd
+       7: putfield      #285                // Field deliveredSinceWindowUpdate:I
+      10: aload_0
+      11: getfield      #285                // Field deliveredSinceWindowUpdate:I
+      14: aload_0
+      15: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+      18: invokestatic  #47                 // Method io/libp2p/mux/yamux/YamuxHandler.access$getInitialWindowSize$p:(Lio/libp2p/mux/yamux/YamuxHandler;)I
+      21: iconst_2
+      22: idiv
+      23: if_icmple     79
+      26: aload_0
+      27: getfield      #285                // Field deliveredSinceWindowUpdate:I
+      30: istore_2
+      31: aload_0
+      32: iconst_0
+      33: putfield      #285                // Field deliveredSinceWindowUpdate:I
+      36: aload_0
+      37: getfield      #57                 // Field receiveWindowSize:Ljava/util/concurrent/atomic/AtomicInteger;
+      40: iload_2
+      41: invokevirtual #253                // Method java/util/concurrent/atomic/AtomicInteger.addAndGet:(I)I
+      44: pop
+      45: aload_0
+      46: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+      49: new           #188                // class io/libp2p/mux/yamux/YamuxFrame
+      52: dup
+      53: aload_0
+      54: getfield      #26                 // Field id:Lio/libp2p/etc/util/netty/mux/MuxId;
+      57: getstatic     #289                // Field io/libp2p/mux/yamux/YamuxType.WINDOW_UPDATE:Lio/libp2p/mux/yamux/YamuxType;
+      60: getstatic     #293                // Field io/libp2p/mux/yamux/YamuxFlag.Companion:Lio/libp2p/mux/yamux/YamuxFlag$Companion;
+      63: invokevirtual #298                // Method io/libp2p/mux/yamux/YamuxFlag$Companion.getNONE:()Ljava/util/Set;
+      66: iload_2
+      67: i2l
+      68: aconst_null
+      69: bipush        16
+      71: aconst_null
+      72: invokespecial #301                // Method io/libp2p/mux/yamux/YamuxFrame."<init>":(Lio/libp2p/etc/util/netty/mux/MuxId;Lio/libp2p/mux/yamux/YamuxType;Ljava/util/Set;JLio/netty/buffer/ByteBuf;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+      75: invokestatic  #305                // Method io/libp2p/mux/yamux/YamuxHandler.access$writeAndFlushFrame:(Lio/libp2p/mux/yamux/YamuxHandler;Lio/libp2p/mux/yamux/YamuxFrame;)Lio/netty/channel/ChannelFuture;
+      78: pop
+      79: return
+
+  private final void handleWindowUpdate(io.libp2p.mux.yamux.YamuxFrame);
+    Code:
+       0: aload_1
+       1: invokevirtual #246                // Method io/libp2p/mux/yamux/YamuxFrame.getLength:()J
+       4: l2i
+       5: istore_2
+       6: aload_0
+       7: getfield      #54                 // Field sendWindowSize:Ljava/util/concurrent/atomic/AtomicInteger;
+      10: iload_2
+      11: invokevirtual #253                // Method java/util/concurrent/atomic/AtomicInteger.addAndGet:(I)I
+      14: pop
+      15: aload_0
+      16: invokespecial #309                // Method drainBufferAndMaybeClose:()Lio/netty/channel/ChannelFuture;
+      19: pop
+      20: return
+
+  private final void handleFlags(io.libp2p.mux.yamux.YamuxFrame);
+    Code:
+       0: nop
+       1: aload_1
+       2: invokevirtual #208                // Method io/libp2p/mux/yamux/YamuxFrame.getFlags:()Ljava/util/Set;
+       5: getstatic     #312                // Field io/libp2p/mux/yamux/YamuxFlag.SYN:Lio/libp2p/mux/yamux/YamuxFlag;
+       8: invokeinterface #220,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      13: ifeq          52
+      16: aload_0
+      17: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+      20: new           #188                // class io/libp2p/mux/yamux/YamuxFrame
+      23: dup
+      24: aload_1
+      25: invokevirtual #270                // Method io/libp2p/mux/yamux/YamuxFrame.getId:()Lio/libp2p/etc/util/netty/mux/MuxId;
+      28: getstatic     #289                // Field io/libp2p/mux/yamux/YamuxType.WINDOW_UPDATE:Lio/libp2p/mux/yamux/YamuxType;
+      31: getstatic     #315                // Field io/libp2p/mux/yamux/YamuxFlag.ACK:Lio/libp2p/mux/yamux/YamuxFlag;
+      34: invokevirtual #318                // Method io/libp2p/mux/yamux/YamuxFlag.getAsSet:()Ljava/util/Set;
+      37: lconst_0
+      38: aconst_null
+      39: bipush        16
+      41: aconst_null
+      42: invokespecial #301                // Method io/libp2p/mux/yamux/YamuxFrame."<init>":(Lio/libp2p/etc/util/netty/mux/MuxId;Lio/libp2p/mux/yamux/YamuxType;Ljava/util/Set;JLio/netty/buffer/ByteBuf;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+      45: invokestatic  #305                // Method io/libp2p/mux/yamux/YamuxHandler.access$writeAndFlushFrame:(Lio/libp2p/mux/yamux/YamuxHandler;Lio/libp2p/mux/yamux/YamuxFrame;)Lio/netty/channel/ChannelFuture;
+      48: pop
+      49: goto          129
+      52: aload_1
+      53: invokevirtual #208                // Method io/libp2p/mux/yamux/YamuxFrame.getFlags:()Ljava/util/Set;
+      56: getstatic     #315                // Field io/libp2p/mux/yamux/YamuxFlag.ACK:Lio/libp2p/mux/yamux/YamuxFlag;
+      59: invokeinterface #220,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      64: ifeq          74
+      67: aload_0
+      68: invokespecial #321                // Method acknowledgeOutboundStreamIfNeeded:()V
+      71: goto          129
+      74: aload_1
+      75: invokevirtual #208                // Method io/libp2p/mux/yamux/YamuxFrame.getFlags:()Ljava/util/Set;
+      78: getstatic     #235                // Field io/libp2p/mux/yamux/YamuxFlag.FIN:Lio/libp2p/mux/yamux/YamuxFlag;
+      81: invokeinterface #220,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      86: ifeq          103
+      89: aload_0
+      90: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+      93: aload_1
+      94: invokevirtual #270                // Method io/libp2p/mux/yamux/YamuxFrame.getId:()Lio/libp2p/etc/util/netty/mux/MuxId;
+      97: invokestatic  #325                // Method io/libp2p/mux/yamux/YamuxHandler.access$onRemoteDisconnect:(Lio/libp2p/mux/yamux/YamuxHandler;Lio/libp2p/etc/util/netty/mux/MuxId;)V
+     100: goto          129
+     103: aload_1
+     104: invokevirtual #208                // Method io/libp2p/mux/yamux/YamuxFrame.getFlags:()Ljava/util/Set;
+     107: getstatic     #214                // Field io/libp2p/mux/yamux/YamuxFlag.RST:Lio/libp2p/mux/yamux/YamuxFlag;
+     110: invokeinterface #220,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     115: ifeq          129
+     118: aload_0
+     119: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+     122: aload_1
+     123: invokevirtual #270                // Method io/libp2p/mux/yamux/YamuxFrame.getId:()Lio/libp2p/etc/util/netty/mux/MuxId;
+     126: invokestatic  #328                // Method io/libp2p/mux/yamux/YamuxHandler.access$onRemoteClose:(Lio/libp2p/mux/yamux/YamuxHandler;Lio/libp2p/etc/util/netty/mux/MuxId;)V
+     129: return
+
+  private final void acknowledgeInboundStreamIfNeeded();
+    Code:
+       0: aload_0
+       1: getfield      #30                 // Field outbound:Z
+       4: ifne          15
+       7: aload_0
+       8: getfield      #39                 // Field acknowledged:Ljava/util/concurrent/atomic/AtomicBoolean;
+      11: iconst_1
+      12: invokevirtual #331                // Method java/util/concurrent/atomic/AtomicBoolean.set:(Z)V
+      15: return
+
+  private final void acknowledgeOutboundStreamIfNeeded();
+    Code:
+       0: aload_0
+       1: getfield      #30                 // Field outbound:Z
+       4: ifeq          15
+       7: aload_0
+       8: getfield      #39                 // Field acknowledged:Ljava/util/concurrent/atomic/AtomicBoolean;
+      11: iconst_1
+      12: invokevirtual #331                // Method java/util/concurrent/atomic/AtomicBoolean.set:(Z)V
+      15: return
+
+  private final void fillBuffer(io.netty.buffer.ByteBuf);
+    Code:
+       0: aload_0
+       1: getfield      #64                 // Field sendBuffer:Lio/libp2p/etc/util/netty/ByteBufQueue;
+       4: aload_1
+       5: invokevirtual #336                // Method io/libp2p/etc/util/netty/ByteBufQueue.push:(Lio/netty/buffer/ByteBuf;)V
+       8: aload_0
+       9: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+      12: invokestatic  #339                // Method io/libp2p/mux/yamux/YamuxHandler.access$calculateTotalBufferedWrites:(Lio/libp2p/mux/yamux/YamuxHandler;)I
+      15: istore_2
+      16: iload_2
+      17: aload_0
+      18: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+      21: invokestatic  #342                // Method io/libp2p/mux/yamux/YamuxHandler.access$getMaxBufferedConnectionWrites$p:(Lio/libp2p/mux/yamux/YamuxHandler;)I
+      24: aload_0
+      25: getfield      #54                 // Field sendWindowSize:Ljava/util/concurrent/atomic/AtomicInteger;
+      28: invokevirtual #345                // Method java/util/concurrent/atomic/AtomicInteger.get:()I
+      31: iadd
+      32: if_icmple     70
+      35: new           #347                // class io/libp2p/mux/WriteBufferOverflowMuxerException
+      38: dup
+      39: iload_2
+      40: aload_0
+      41: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+      44: invokestatic  #342                // Method io/libp2p/mux/yamux/YamuxHandler.access$getMaxBufferedConnectionWrites$p:(Lio/libp2p/mux/yamux/YamuxHandler;)I
+      47: aload_0
+      48: getfield      #26                 // Field id:Lio/libp2p/etc/util/netty/mux/MuxId;
+      51: invokedynamic #352,  0            // InvokeDynamic #2:makeConcatWithConstants:(IILio/libp2p/etc/util/netty/mux/MuxId;)Ljava/lang/String;
+      56: invokespecial #353                // Method io/libp2p/mux/WriteBufferOverflowMuxerException."<init>":(Ljava/lang/String;)V
+      59: astore_3
+      60: aload_0
+      61: aload_3
+      62: checkcast     #123                // class java/lang/Throwable
+      65: invokevirtual #137                // Method onLocalClose:(Ljava/lang/Throwable;)V
+      68: aload_3
+      69: athrow
+      70: return
+
+  private final io.netty.channel.ChannelFuture drainBufferAndMaybeClose();
+    Code:
+       0: aload_0
+       1: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+       4: invokevirtual #257                // Method io/libp2p/mux/yamux/YamuxHandler.getChannelHandlerContext:()Lio/netty/channel/ChannelHandlerContext;
+       7: astore_1
+       8: aload_0
+       9: getfield      #133                // Field pendingWrite:Lio/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite;
+      12: astore_2
+      13: aload_2
+      14: dup
+      15: ifnull        25
+      18: invokevirtual #361                // Method io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite.getPromise:()Lio/netty/channel/ChannelPromise;
+      21: dup
+      22: ifnonnull     32
+      25: pop
+      26: aload_1
+      27: invokeinterface #364,  1          // InterfaceMethod io/netty/channel/ChannelHandlerContext.newPromise:()Lio/netty/channel/ChannelPromise;
+      32: astore_3
+      33: aload_2
+      34: ifnonnull     53
+      37: new           #366                // class io/netty/util/concurrent/PromiseCombiner
+      40: dup
+      41: aload_1
+      42: invokeinterface #370,  1          // InterfaceMethod io/netty/channel/ChannelHandlerContext.executor:()Lio/netty/util/concurrent/EventExecutor;
+      47: invokespecial #373                // Method io/netty/util/concurrent/PromiseCombiner."<init>":(Lio/netty/util/concurrent/EventExecutor;)V
+      50: goto          54
+      53: aconst_null
+      54: astore        4
+      56: new           #375                // class kotlin/jvm/internal/Ref$IntRef
+      59: dup
+      60: invokespecial #376                // Method kotlin/jvm/internal/Ref$IntRef."<init>":()V
+      63: astore        5
+      65: iconst_0
+      66: aload_0
+      67: getfield      #54                 // Field sendWindowSize:Ljava/util/concurrent/atomic/AtomicInteger;
+      70: invokevirtual #345                // Method java/util/concurrent/atomic/AtomicInteger.get:()I
+      73: invokestatic  #382                // Method java/lang/Math.max:(II)I
+      76: istore        6
+      78: aload_0
+      79: getfield      #64                 // Field sendBuffer:Lio/libp2p/etc/util/netty/ByteBufQueue;
+      82: iload         6
+      84: invokevirtual #386                // Method io/libp2p/etc/util/netty/ByteBufQueue.take:(I)Lio/netty/buffer/ByteBuf;
+      87: astore        7
+      89: aload_0
+      90: getfield      #54                 // Field sendWindowSize:Ljava/util/concurrent/atomic/AtomicInteger;
+      93: aload         7
+      95: invokevirtual #391                // Method io/netty/buffer/ByteBuf.readableBytes:()I
+      98: ineg
+      99: invokevirtual #253                // Method java/util/concurrent/atomic/AtomicInteger.addAndGet:(I)I
+     102: pop
+     103: aload         7
+     105: aload_0
+     106: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+     109: invokevirtual #394                // Method io/libp2p/mux/yamux/YamuxHandler.getMaxFrameDataLength:()I
+     112: invokestatic  #400                // Method io/libp2p/etc/types/ByteBufExtKt.sliceMaxSize:(Lio/netty/buffer/ByteBuf;I)Ljava/util/List;
+     115: astore        8
+     117: iconst_0
+     118: istore        9
+     120: nop
+     121: aload         8
+     123: checkcast     #402                // class java/lang/Iterable
+     126: astore        10
+     128: aload_0
+     129: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+     132: astore        11
+     134: iconst_0
+     135: istore        12
+     137: iconst_0
+     138: istore        13
+     140: aload         10
+     142: invokeinterface #406,  1          // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+     147: astore        14
+     149: aload         14
+     151: invokeinterface #411,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     156: ifeq          350
+     159: aload         14
+     161: invokeinterface #415,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     166: astore        15
+     168: iload         13
+     170: iinc          13, 1
+     173: istore        16
+     175: iload         16
+     177: ifge          183
+     180: invokestatic  #420                // Method kotlin/collections/CollectionsKt.throwIndexOverflow:()V
+     183: iload         16
+     185: aload         15
+     187: checkcast     #388                // class io/netty/buffer/ByteBuf
+     190: astore        17
+     192: istore        18
+     194: iconst_0
+     195: istore        19
+     197: iload         18
+     199: iconst_1
+     200: iadd
+     201: istore        9
+     203: aload         17
+     205: invokevirtual #391                // Method io/netty/buffer/ByteBuf.readableBytes:()I
+     208: istore        20
+     210: aload_2
+     211: aload         4
+     213: aload         5
+     215: aload         11
+     217: new           #188                // class io/libp2p/mux/yamux/YamuxFrame
+     220: dup
+     221: aload_0
+     222: getfield      #26                 // Field id:Lio/libp2p/etc/util/netty/mux/MuxId;
+     225: getstatic     #423                // Field io/libp2p/mux/yamux/YamuxType.DATA:Lio/libp2p/mux/yamux/YamuxType;
+     228: getstatic     #293                // Field io/libp2p/mux/yamux/YamuxFlag.Companion:Lio/libp2p/mux/yamux/YamuxFlag$Companion;
+     231: invokevirtual #298                // Method io/libp2p/mux/yamux/YamuxFlag$Companion.getNONE:()Ljava/util/Set;
+     234: iload         20
+     236: i2l
+     237: aload         17
+     239: invokespecial #426                // Method io/libp2p/mux/yamux/YamuxFrame."<init>":(Lio/libp2p/etc/util/netty/mux/MuxId;Lio/libp2p/mux/yamux/YamuxType;Ljava/util/Set;JLio/netty/buffer/ByteBuf;)V
+     242: invokestatic  #305                // Method io/libp2p/mux/yamux/YamuxHandler.access$writeAndFlushFrame:(Lio/libp2p/mux/yamux/YamuxHandler;Lio/libp2p/mux/yamux/YamuxFrame;)Lio/netty/channel/ChannelFuture;
+     245: invokestatic  #430                // Method drainBufferAndMaybeClose$add:(Lio/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite;Lio/netty/util/concurrent/PromiseCombiner;Lkotlin/jvm/internal/Ref$IntRef;Lio/netty/channel/ChannelFuture;)V
+     248: aload_2
+     249: dup
+     250: ifnull        277
+     253: invokevirtual #361                // Method io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite.getPromise:()Lio/netty/channel/ChannelPromise;
+     256: dup
+     257: ifnull        277
+     260: invokeinterface #435,  1          // InterfaceMethod io/netty/channel/ChannelPromise.isDone:()Z
+     265: iconst_1
+     266: if_icmpne     273
+     269: iconst_1
+     270: goto          279
+     273: iconst_0
+     274: goto          279
+     277: pop
+     278: iconst_0
+     279: ifeq          345
+     282: aload_2
+     283: invokevirtual #361                // Method io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite.getPromise:()Lio/netty/channel/ChannelPromise;
+     286: invokeinterface #438,  1          // InterfaceMethod io/netty/channel/ChannelPromise.isSuccess:()Z
+     291: ifne          345
+     294: iload         9
+     296: istore        21
+     298: aload         8
+     300: invokeinterface #442,  1          // InterfaceMethod java/util/List.size:()I
+     305: istore        22
+     307: iload         21
+     309: iload         22
+     311: if_icmpge     333
+     314: aload         8
+     316: iload         21
+     318: invokeinterface #445,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     323: invokestatic  #232                // Method io/netty/util/ReferenceCountUtil.release:(Ljava/lang/Object;)Z
+     326: pop
+     327: iinc          21, 1
+     330: goto          307
+     333: aload_3
+     334: ldc_w         #447                // String aggregate
+     337: invokestatic  #450                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     340: aload_3
+     341: checkcast     #452                // class io/netty/channel/ChannelFuture
+     344: areturn
+     345: nop
+     346: nop
+     347: goto          149
+     350: nop
+     351: goto          398
+     354: astore        10
+     356: iload         9
+     358: istore        11
+     360: aload         8
+     362: invokeinterface #442,  1          // InterfaceMethod java/util/List.size:()I
+     367: istore        12
+     369: iload         11
+     371: iload         12
+     373: if_icmpge     395
+     376: aload         8
+     378: iload         11
+     380: invokeinterface #445,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     385: invokestatic  #232                // Method io/netty/util/ReferenceCountUtil.release:(Ljava/lang/Object;)Z
+     388: pop
+     389: iinc          11, 1
+     392: goto          369
+     395: aload         10
+     397: athrow
+     398: aload_0
+     399: invokevirtual #454                // Method getClosedForWriting:()Z
+     402: ifeq          455
+     405: aload_0
+     406: getfield      #64                 // Field sendBuffer:Lio/libp2p/etc/util/netty/ByteBufQueue;
+     409: invokevirtual #455                // Method io/libp2p/etc/util/netty/ByteBufQueue.readableBytes:()I
+     412: ifne          455
+     415: aload_2
+     416: aload         4
+     418: aload         5
+     420: aload_0
+     421: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+     424: new           #188                // class io/libp2p/mux/yamux/YamuxFrame
+     427: dup
+     428: aload_0
+     429: getfield      #26                 // Field id:Lio/libp2p/etc/util/netty/mux/MuxId;
+     432: getstatic     #423                // Field io/libp2p/mux/yamux/YamuxType.DATA:Lio/libp2p/mux/yamux/YamuxType;
+     435: getstatic     #235                // Field io/libp2p/mux/yamux/YamuxFlag.FIN:Lio/libp2p/mux/yamux/YamuxFlag;
+     438: invokevirtual #318                // Method io/libp2p/mux/yamux/YamuxFlag.getAsSet:()Ljava/util/Set;
+     441: lconst_0
+     442: aconst_null
+     443: bipush        16
+     445: aconst_null
+     446: invokespecial #301                // Method io/libp2p/mux/yamux/YamuxFrame."<init>":(Lio/libp2p/etc/util/netty/mux/MuxId;Lio/libp2p/mux/yamux/YamuxType;Ljava/util/Set;JLio/netty/buffer/ByteBuf;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+     449: invokestatic  #305                // Method io/libp2p/mux/yamux/YamuxHandler.access$writeAndFlushFrame:(Lio/libp2p/mux/yamux/YamuxHandler;Lio/libp2p/mux/yamux/YamuxFrame;)Lio/netty/channel/ChannelFuture;
+     452: invokestatic  #430                // Method drainBufferAndMaybeClose$add:(Lio/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite;Lio/netty/util/concurrent/PromiseCombiner;Lkotlin/jvm/internal/Ref$IntRef;Lio/netty/channel/ChannelFuture;)V
+     455: aload_2
+     456: ifnull        481
+     459: aload_0
+     460: getfield      #64                 // Field sendBuffer:Lio/libp2p/etc/util/netty/ByteBufQueue;
+     463: invokevirtual #455                // Method io/libp2p/etc/util/netty/ByteBufQueue.readableBytes:()I
+     466: ifne          512
+     469: aload_0
+     470: aconst_null
+     471: putfield      #133                // Field pendingWrite:Lio/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite;
+     474: aload_2
+     475: invokevirtual #458                // Method io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite.finish:()V
+     478: goto          512
+     481: aload         5
+     483: getfield      #461                // Field kotlin/jvm/internal/Ref$IntRef.element:I
+     486: ifne          499
+     489: aload_3
+     490: invokeinterface #464,  1          // InterfaceMethod io/netty/channel/ChannelPromise.trySuccess:()Z
+     495: pop
+     496: goto          512
+     499: aload         4
+     501: dup
+     502: invokestatic  #274                // Method kotlin/jvm/internal/Intrinsics.checkNotNull:(Ljava/lang/Object;)V
+     505: aload_3
+     506: checkcast     #466                // class io/netty/util/concurrent/Promise
+     509: invokevirtual #469                // Method io/netty/util/concurrent/PromiseCombiner.finish:(Lio/netty/util/concurrent/Promise;)V
+     512: aload_3
+     513: ldc_w         #447                // String aggregate
+     516: invokestatic  #450                // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+     519: aload_3
+     520: checkcast     #452                // class io/netty/channel/ChannelFuture
+     523: areturn
+    Exception table:
+       from    to  target type
+         120   351   354   Class java/lang/Throwable
+
+  public final io.netty.channel.ChannelFuture sendData(io.libp2p.etc.util.netty.mux.MuxChannel<io.netty.buffer.ByteBuf>, io.netty.buffer.ByteBuf);
+    Code:
+       0: aload_1
+       1: ldc_w         #497                // String child
+       4: invokestatic  #16                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       7: aload_2
+       8: ldc_w         #498                // String data
+      11: invokestatic  #16                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      14: aload_0
+      15: getfield      #501                // Field resetCause:Ljava/lang/Throwable;
+      18: astore_3
+      19: aload_3
+      20: ifnull        37
+      23: aload_3
+      24: astore        5
+      26: iconst_0
+      27: istore        6
+      29: aload_2
+      30: invokestatic  #232                // Method io/netty/util/ReferenceCountUtil.release:(Ljava/lang/Object;)Z
+      33: pop
+      34: aload         5
+      36: athrow
+      37: aload_0
+      38: invokevirtual #454                // Method getClosedForWriting:()Z
+      41: ifeq          61
+      44: aload_2
+      45: invokestatic  #232                // Method io/netty/util/ReferenceCountUtil.release:(Ljava/lang/Object;)Z
+      48: pop
+      49: new           #503                // class io/libp2p/mux/ClosedForWritingMuxerException
+      52: dup
+      53: aload_0
+      54: getfield      #26                 // Field id:Lio/libp2p/etc/util/netty/mux/MuxId;
+      57: invokespecial #506                // Method io/libp2p/mux/ClosedForWritingMuxerException."<init>":(Lio/libp2p/etc/util/netty/mux/MuxId;)V
+      60: athrow
+      61: aload_0
+      62: invokespecial #249                // Method acknowledgeInboundStreamIfNeeded:()V
+      65: aload_0
+      66: getfield      #133                // Field pendingWrite:Lio/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite;
+      69: ifnonnull     76
+      72: iconst_1
+      73: goto          77
+      76: iconst_0
+      77: ifne          107
+      80: iconst_0
+      81: istore        4
+      83: aload_0
+      84: getfield      #26                 // Field id:Lio/libp2p/etc/util/netty/mux/MuxId;
+      87: invokedynamic #509,  0            // InvokeDynamic #3:makeConcatWithConstants:(Lio/libp2p/etc/util/netty/mux/MuxId;)Ljava/lang/String;
+      92: astore        4
+      94: new           #511                // class java/lang/IllegalStateException
+      97: dup
+      98: aload         4
+     100: invokevirtual #515                // Method java/lang/Object.toString:()Ljava/lang/String;
+     103: invokespecial #516                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     106: athrow
+     107: aload_0
+     108: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+     111: astore_3
+     112: aload_3
+     113: aload_3
+     114: invokestatic  #520                // Method io/libp2p/mux/yamux/YamuxHandler.access$getActiveChildWriteBytes$p:(Lio/libp2p/mux/yamux/YamuxHandler;)J
+     117: aload_1
+     118: new           #522                // class io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$sendData$3
+     121: dup
+     122: aload_0
+     123: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+     126: aload_0
+     127: invokespecial #525                // Method io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$sendData$3."<init>":(Lio/libp2p/mux/yamux/YamuxHandler;Lio/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler;)V
+     130: checkcast     #527                // class kotlin/jvm/functions/Function1
+     133: invokevirtual #531                // Method io/libp2p/etc/util/netty/mux/MuxChannel.onCurrentWriteReleased$libp2p:(Lkotlin/jvm/functions/Function1;)I
+     136: i2l
+     137: ladd
+     138: invokestatic  #535                // Method io/libp2p/mux/yamux/YamuxHandler.access$setActiveChildWriteBytes$p:(Lio/libp2p/mux/yamux/YamuxHandler;J)V
+     141: new           #125                // class io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite
+     144: dup
+     145: aload_0
+     146: aload_0
+     147: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+     150: invokevirtual #257                // Method io/libp2p/mux/yamux/YamuxHandler.getChannelHandlerContext:()Lio/netty/channel/ChannelHandlerContext;
+     153: aload_1
+     154: invokespecial #538                // Method io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite."<init>":(Lio/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler;Lio/netty/channel/ChannelHandlerContext;Lio/libp2p/etc/util/netty/mux/MuxChannel;)V
+     157: astore_3
+     158: aload_0
+     159: aload_3
+     160: putfield      #133                // Field pendingWrite:Lio/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite;
+     163: nop
+     164: aload_0
+     165: aload_2
+     166: invokespecial #540                // Method fillBuffer:(Lio/netty/buffer/ByteBuf;)V
+     169: aload_0
+     170: invokespecial #309                // Method drainBufferAndMaybeClose:()Lio/netty/channel/ChannelFuture;
+     173: pop
+     174: aload_3
+     175: invokevirtual #361                // Method io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite.getPromise:()Lio/netty/channel/ChannelPromise;
+     178: checkcast     #452                // class io/netty/channel/ChannelFuture
+     181: areturn
+     182: astore        4
+     184: aload_0
+     185: getfield      #133                // Field pendingWrite:Lio/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite;
+     188: aload_3
+     189: if_acmpne     204
+     192: aload_0
+     193: aconst_null
+     194: putfield      #133                // Field pendingWrite:Lio/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite;
+     197: aload_3
+     198: aload         4
+     200: invokevirtual #129                // Method io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite.fail:(Ljava/lang/Throwable;)Z
+     203: pop
+     204: aload         4
+     206: athrow
+    Exception table:
+       from    to  target type
+         163   182   182   Class java/lang/Throwable
+
+  public final void onLocalOpen();
+    Code:
+       0: aload_0
+       1: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+       4: new           #188                // class io/libp2p/mux/yamux/YamuxFrame
+       7: dup
+       8: aload_0
+       9: getfield      #26                 // Field id:Lio/libp2p/etc/util/netty/mux/MuxId;
+      12: getstatic     #423                // Field io/libp2p/mux/yamux/YamuxType.DATA:Lio/libp2p/mux/yamux/YamuxType;
+      15: getstatic     #312                // Field io/libp2p/mux/yamux/YamuxFlag.SYN:Lio/libp2p/mux/yamux/YamuxFlag;
+      18: invokevirtual #318                // Method io/libp2p/mux/yamux/YamuxFlag.getAsSet:()Ljava/util/Set;
+      21: lconst_0
+      22: aconst_null
+      23: bipush        16
+      25: aconst_null
+      26: invokespecial #301                // Method io/libp2p/mux/yamux/YamuxFrame."<init>":(Lio/libp2p/etc/util/netty/mux/MuxId;Lio/libp2p/mux/yamux/YamuxType;Ljava/util/Set;JLio/netty/buffer/ByteBuf;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+      29: invokestatic  #305                // Method io/libp2p/mux/yamux/YamuxHandler.access$writeAndFlushFrame:(Lio/libp2p/mux/yamux/YamuxHandler;Lio/libp2p/mux/yamux/YamuxFrame;)Lio/netty/channel/ChannelFuture;
+      32: pop
+      33: return
+
+  public final void onRemoteOpen();
+    Code:
+       0: return
+
+  public final void onLocalDisconnect();
+    Code:
+       0: aload_0
+       1: iconst_1
+       2: invokevirtual #548                // Method setClosedForWriting:(Z)V
+       5: aload_0
+       6: invokespecial #309                // Method drainBufferAndMaybeClose:()Lio/netty/channel/ChannelFuture;
+       9: pop
+      10: return
+
+  public final void recordReadOverflow(java.lang.Throwable);
+    Code:
+       0: aload_1
+       1: ldc           #159                // String cause
+       3: invokestatic  #16                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: aload_1
+       8: putfield      #501                // Field resetCause:Ljava/lang/Throwable;
+      11: return
+
+  public final void sendCapacityReset();
+    Code:
+       0: aload_0
+       1: getfield      #553                // Field resetSent:Z
+       4: ifeq          8
+       7: return
+       8: aload_0
+       9: iconst_1
+      10: putfield      #553                // Field resetSent:Z
+      13: new           #555                // class io/libp2p/core/StreamCapacityException
+      16: dup
+      17: aload_0
+      18: getfield      #26                 // Field id:Lio/libp2p/etc/util/netty/mux/MuxId;
+      21: invokedynamic #558,  0            // InvokeDynamic #4:makeConcatWithConstants:(Lio/libp2p/etc/util/netty/mux/MuxId;)Ljava/lang/String;
+      26: invokespecial #559                // Method io/libp2p/core/StreamCapacityException."<init>":(Ljava/lang/String;)V
+      29: astore_1
+      30: aload_0
+      31: aload_1
+      32: checkcast     #123                // class java/lang/Throwable
+      35: putfield      #501                // Field resetCause:Ljava/lang/Throwable;
+      38: nop
+      39: aload_0
+      40: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+      43: aload_0
+      44: getfield      #26                 // Field id:Lio/libp2p/etc/util/netty/mux/MuxId;
+      47: invokestatic  #562                // Method io/libp2p/mux/yamux/YamuxHandler.access$writeCapacityReset:(Lio/libp2p/mux/yamux/YamuxHandler;Lio/libp2p/etc/util/netty/mux/MuxId;)V
+      50: aload_0
+      51: aload_1
+      52: checkcast     #123                // class java/lang/Throwable
+      55: invokevirtual #182                // Method dispose:(Ljava/lang/Throwable;)V
+      58: goto          72
+      61: astore_2
+      62: aload_0
+      63: aload_1
+      64: checkcast     #123                // class java/lang/Throwable
+      67: invokevirtual #182                // Method dispose:(Ljava/lang/Throwable;)V
+      70: aload_2
+      71: athrow
+      72: return
+    Exception table:
+       from    to  target type
+          38    50    61   any
+          61    62    61   any
+
+  public final void onLocalClose(java.lang.Throwable);
+    Code:
+       0: aload_1
+       1: ldc           #159                // String cause
+       3: invokestatic  #16                 // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: getfield      #501                // Field resetCause:Ljava/lang/Throwable;
+      10: dup
+      11: ifnonnull     16
+      14: pop
+      15: aload_1
+      16: astore_2
+      17: aload_0
+      18: aload_2
+      19: putfield      #501                // Field resetCause:Ljava/lang/Throwable;
+      22: aload_0
+      23: aload_2
+      24: invokevirtual #182                // Method dispose:(Ljava/lang/Throwable;)V
+      27: aload_0
+      28: getfield      #553                // Field resetSent:Z
+      31: ifeq          35
+      34: return
+      35: aload_0
+      36: iconst_1
+      37: putfield      #553                // Field resetSent:Z
+      40: aload_0
+      41: getfield      #20                 // Field this$0:Lio/libp2p/mux/yamux/YamuxHandler;
+      44: new           #188                // class io/libp2p/mux/yamux/YamuxFrame
+      47: dup
+      48: aload_0
+      49: getfield      #26                 // Field id:Lio/libp2p/etc/util/netty/mux/MuxId;
+      52: getstatic     #423                // Field io/libp2p/mux/yamux/YamuxType.DATA:Lio/libp2p/mux/yamux/YamuxType;
+      55: getstatic     #214                // Field io/libp2p/mux/yamux/YamuxFlag.RST:Lio/libp2p/mux/yamux/YamuxFlag;
+      58: invokevirtual #318                // Method io/libp2p/mux/yamux/YamuxFlag.getAsSet:()Ljava/util/Set;
+      61: lconst_0
+      62: aconst_null
+      63: bipush        16
+      65: aconst_null
+      66: invokespecial #301                // Method io/libp2p/mux/yamux/YamuxFrame."<init>":(Lio/libp2p/etc/util/netty/mux/MuxId;Lio/libp2p/mux/yamux/YamuxType;Ljava/util/Set;JLio/netty/buffer/ByteBuf;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+      69: invokestatic  #305                // Method io/libp2p/mux/yamux/YamuxHandler.access$writeAndFlushFrame:(Lio/libp2p/mux/yamux/YamuxHandler;Lio/libp2p/mux/yamux/YamuxFrame;)Lio/netty/channel/ChannelFuture;
+      72: pop
+      73: return
+
+  public static void onLocalClose$default(io.libp2p.mux.yamux.YamuxHandler$YamuxStreamHandler, java.lang.Throwable, int, java.lang.Object);
+    Code:
+       0: iload_2
+       1: iconst_1
+       2: iand
+       3: ifeq          26
+       6: new           #165                // class io/libp2p/core/ConnectionClosedException
+       9: dup
+      10: aload_0
+      11: getfield      #26                 // Field id:Lio/libp2p/etc/util/netty/mux/MuxId;
+      14: invokedynamic #568,  0            // InvokeDynamic #5:makeConcatWithConstants:(Lio/libp2p/etc/util/netty/mux/MuxId;)Ljava/lang/String;
+      19: invokespecial #180                // Method io/libp2p/core/ConnectionClosedException."<init>":(Ljava/lang/String;)V
+      22: checkcast     #123                // class java/lang/Throwable
+      25: astore_1
+      26: aload_0
+      27: aload_1
+      28: invokevirtual #137                // Method onLocalClose:(Ljava/lang/Throwable;)V
+      31: return
+
+  private static final void drainBufferAndMaybeClose$add(io.libp2p.mux.yamux.YamuxHandler$YamuxStreamHandler$PendingWrite, io.netty.util.concurrent.PromiseCombiner, kotlin.jvm.internal.Ref$IntRef, io.netty.channel.ChannelFuture);
+    Code:
+       0: aload_0
+       1: ifnonnull     33
+       4: aload_1
+       5: dup
+       6: invokestatic  #274                // Method kotlin/jvm/internal/Intrinsics.checkNotNull:(Ljava/lang/Object;)V
+       9: aload_3
+      10: checkcast     #570                // class io/netty/util/concurrent/Future
+      13: invokevirtual #574                // Method io/netty/util/concurrent/PromiseCombiner.add:(Lio/netty/util/concurrent/Future;)V
+      16: aload_2
+      17: getfield      #461                // Field kotlin/jvm/internal/Ref$IntRef.element:I
+      20: istore        4
+      22: aload_2
+      23: iload         4
+      25: iconst_1
+      26: iadd
+      27: putfield      #461                // Field kotlin/jvm/internal/Ref$IntRef.element:I
+      30: goto          38
+      33: aload_0
+      34: aload_3
+      35: invokevirtual #577                // Method io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite.add:(Lio/netty/channel/ChannelFuture;)V
+      38: return
+
+  public static final void access$onFrameWriteFailure(io.libp2p.mux.yamux.YamuxHandler$YamuxStreamHandler, io.libp2p.mux.yamux.YamuxHandler$YamuxStreamHandler$PendingWrite, java.lang.Throwable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokespecial #583                // Method onFrameWriteFailure:(Lio/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler$PendingWrite;Ljava/lang/Throwable;)V
+       6: return
+
+  static {};
+    Code:
+       0: iconst_1
+       1: anewarray     #587                // class kotlin/reflect/KProperty
+       4: astore_0
+       5: aload_0
+       6: iconst_0
+       7: new           #589                // class kotlin/jvm/internal/MutablePropertyReference1Impl
+      10: dup
+      11: ldc           #2                  // class io/libp2p/mux/yamux/YamuxHandler$YamuxStreamHandler
+      13: ldc_w         #591                // String closedForWriting
+      16: ldc_w         #593                // String getClosedForWriting()Z
+      19: iconst_0
+      20: invokespecial #596                // Method kotlin/jvm/internal/MutablePropertyReference1Impl."<init>":(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;I)V
+      23: checkcast     #598                // class kotlin/jvm/internal/MutablePropertyReference1
+      26: invokestatic  #604                // Method kotlin/jvm/internal/Reflection.mutableProperty1:(Lkotlin/jvm/internal/MutablePropertyReference1;)Lkotlin/reflect/KMutableProperty1;
+      29: aastore
+      30: aload_0
+      31: putstatic     #104                // Field $$delegatedProperties:[Lkotlin/reflect/KProperty;
+      34: return
+}

@@ -425,3 +425,35 @@ Fresh default-branch root build files across773 repositories, supplemented with 
 The documented publishToMavenLocal command ended124 at its25-minute outer execution deadline. Generated POM and sources exist; no main JAR yet, so nothing was uploaded. It was executing compileKotlin and Dokka when stopped. Two owned workers outlived Gradle's shutdown; sent TERM to exact known PIDs1880195/1880232. No timeout/heap/GC/test constraint raised.
 Next attempt builds only :libp2p:jar and :libp2p:generatePomFileForMavenJavaPublication, the two files FORK.md stages for HTTP publishing. This omits ancillary source/Javadoc packaging, not tests or assertions; same exact source commit and external version-only init script. Fresh20-minute outer deadline. If this cannot finish, report publication incomplete rather than substitute an old artifact.
 - UrlResolver checkpoint: https://github.com/CodexCoder21Organization/UrlResolver/tree/wip/pb114-stackless-close at https://github.com/CodexCoder21Organization/UrlResolver/commit/eac9ac7d1eb38b903602f0be0ac227a3743fba40 .
+
+## Durable evidence checkpoint 16:20 UTC
+- Inventory and release preparation: https://github.com/CodexCoder21Organization/jvm-libp2p/tree/wip/pb114-release-evidence at https://github.com/CodexCoder21Organization/jvm-libp2p/commit/2829f3a7a278662930dcd76bdc8fba20bb5b8d45 . This evidence-only branch includes handoff-artifacts/PB114 and is not the publication source. Producer build checkout stays exactly5cccc7a3 with no tracked edits.
+- UrlResolver final branch https://github.com/CodexCoder21Organization/UrlResolver/tree/pb114-stackless-close at eac9ac7d1eb38b903602f0be0ac227a3743fba40.
+- UrlProtocol final branch https://github.com/CodexCoder21Organization/UrlProtocol/tree/pb114-stackless-close at2040356195aa2f1ec5a75c11ba693c680c6b951b (fresh main rebase included six added test pins).
+- Handoff CLI health returned OK/exit0. Handoff skill and canonical handoffs/README.md (98lines) read in full in case the unresolved fleet scope needs transfer.
+- Exact stopped worker PIDs1880195 and1880232 confirmed exited. No lingering workers from the timed-out first build.
+
+## Handoff checkpoint 16:28 UTC
+Created via create-handoff skill: url://handoff/handoffs/hf-2026-12-12-finish-jvm-libp2p-publication-and-direct-consumer-pin-prs
+WUI: https://www.handoff.wasmserver.com/handoffs/hf-2026-12-12-finish-jvm-libp2p-publication-and-direct-consumer-pin-prs
+The handoff records the full mission,162 direct-pin inventory, two prepared branches, exact source/version preparation and explicit uncompleted review/testing/fleet items. It will be updated with publication and test outcomes before the deadline.
+
+## Publication blocked 16:42 UTC
+- The smaller main-JAR/POM Gradle attempt also reached its20-minute outer deadline and ended137 after forced cleanup. It remained in :libp2p:compileKotlin; zero main Kotlin class files were generated, and no main JAR exists. No artifact was uploaded.
+- The first attempt ended124 at25minutes; the second ended137 at20minutes. These are build attempts, not red regression-test runs: no test executed and no XML attempt evidence exists.
+- Compiler dump shows Kotlin source analysis. Local cgroup counter has17 accumulated OOM kills, but no before/after baseline ties any kill to this task; do not state it as the proven cause. No heap/GC/limit/timeout settings were changed.
+- Consumer test attempts: UrlProtocol0, UrlResolver0. Full-suite attempts0; no test was skipped or relaxed. Tests could not resolve the requested new artifact because publication did not complete.
+- Consumer PRs: none. The prepared branches remain pushed; opening a supposedly verified pin PR against an unpublished artifact would misstate readiness.
+- Both full manual changed-file reviews remain incomplete. Parent's independent whole-file replacement check passed all3209 UrlResolver test files; the UrlProtocol parent pass hit its3-minute deadline. Workers' mechanical checks passed, with the manual review limitation retained.
+- Handoff create succeeded, but subsequent2-minute claim and status-report commands ended137 without output. The handoff exists but those claim/report updates are unconfirmed. Stop build workers, then update the handoff with this final state.
+
+## Final documented-runtime experiment 16:44 UTC
+The fork's FORK.md native verification uses JDK11. The two local build attempts used JDK21. With24minutes still available under the original deadline, try the canonical JDK11 runtime for the same exact-source main-JAR/POM Gradle command. This is a build-runtime experiment, not a proven diagnosis. No heap/GC/test settings change; a fresh shorter16-minute outer deadline leaves time to publish/verify if it finishes. JDK download/setup has its own3-minute deadline. Do not claim publication if this attempt also fails.
+- Canonical-runtime experiment started16:45 with Temurin11.0.33.1 and the existing project JVM settings. Main-JAR/POM Gradle command has16-minute outer deadline, ending17:01, within the original17:08 task limit. Producer HEAD remains5cccc7a3.
+
+## Independent diff audit 16:47 UTC
+The parent independently checked every changed Kotlin-script hunk against exact allowed literal substitutions. UrlResolver3212hunks passed. UrlProtocol4017hunks contain only direct-coordinate substitutions and four exact expected-version/diagnostic literals in the two native runtime-JAR tests; the initial audit flagged those two diagnostic sentences for manual inspection, which confirmed that the original assertion and full descriptive message remain equally strict. No test-body logic, limits, payloads, iterations, assertions or error semantics changed. This is a complete diff audit, not a claim to have manually read every unchanged test body.
+
+## Diff verification complete 16:48 UTC
+Both independent patch audits pass: UrlProtocol4017hunks and UrlResolver3212hunks are exclusively the intended direct-coordinate substitutions and four exact runtime-version/diagnostic strings in the two UrlProtocol native gate tests. All original assertion operators and test constraints remain unchanged. Parent proof JSON files contain no exceptions.
+The outer build deadlines are agent-selected process budgets, not compiler assertion failures. No source compilation error has been reported; the two JDK21 attempts were interrupted before class generation. Do not describe them as failing regression tests or as a proven compiler defect.

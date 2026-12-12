@@ -100,15 +100,16 @@ class YamuxResetDiagnosticsTcpTest {
         val transportError = CompletableFuture<Triple<Throwable, String?, List<StackTraceElement>>>()
         val reportedError = CompletableFuture<Triple<Throwable, String?, List<StackTraceElement>>>()
         val logger = LogManager.getRootLogger() as Logger
-        val appender = object : AbstractAppender("yamux-reset-${java.util.UUID.randomUUID()}", null, null, false, null) {
-            override fun append(event: LogEvent) {
-                val cause = event.thrown ?: return
-                if (cause === transportError.getNow(null)?.first) {
-                    // Snapshot at reporting time: a later change to Throwable must not alter the evidence.
-                    reportedError.complete(Triple(cause, cause.message, cause.stackTrace.toList()))
+        val appender =
+            object : AbstractAppender("yamux-reset-${java.util.UUID.randomUUID()}", null, null, false, null) {
+                override fun append(event: LogEvent) {
+                    val cause = event.thrown ?: return
+                    if (cause === transportError.getNow(null)?.first) {
+                        // Snapshot at reporting time: a later change to Throwable must not alter the evidence.
+                        reportedError.complete(Triple(cause, cause.message, cause.stackTrace.toList()))
+                    }
                 }
             }
-        }
         try {
             appender.start()
             logger.addAppender(appender)

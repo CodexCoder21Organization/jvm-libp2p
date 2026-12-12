@@ -83,3 +83,25 @@ https://kotlin.directory/community/kotlin/libp2p/jvm-libp2p/1.3.0-codexcoder21-s
 
 ## Progress 17:45 UTC
 Fresh bounded-root target runs are progressing: task cache has9351 small files/15.7MB, recent buildscript metadata updates within2seconds, and both Java processes use CPU while preparing scripts. No XML yet, and no test assertion failure reported. Earlier remote-side connection-close notices are infrastructure notices from the build race, not consumer test failures. Default local/remote mode remains unchanged.
+
+## Narrow selection 17:49 UTC
+Function-name selection remained in whole-repository test metadata preparation (recent buildscript.json writes; no XML). Stopped only the two owned runner Java processes before any test result. Restart using documented --test ./tests/<scenario>.kts selectors for exactly the same three scenarios per consumer, retaining the same bounded cache, default local/remote mode and10-minute outer bound. This tests whether file-path selection avoids function-name registry preparation. No source, assertion, payload, test timeout or cache size budget changed; no failing consumer test was retried, because no test had run.
+
+## File-selector hypothesis refuted 17:56 UTC
+A second20-second JFR recording sampled WorkspaceKt.contentFingerprint, WorkspaceKt.findAllTestFiles and BuildscriptCacheKt.findTestsDirectoryFiles even with explicit test-file selectors. Therefore the hypothesis that file selection avoids whole-workspace preparation is refuted; no consumer test result has yet been produced.
+Next bounded execution uses fresh sparse checkouts of the exact pushed consumer heads, with production build inputs plus exactly the same3 selected test files. Tests are byte-compared to the complete checkouts. This is selection of the already-authorized targeted scenarios, with no repository/test changes or weakened assertions; full-suite attempts continue to use the complete repositories. No extra test is represented as executed, and no source implementation changes are made around the build harness.
+
+## PR milestone 18:00 UTC
+Both current non-wip branches fetched/rebased current main and pushed successfully, with no new base changes:
+- https://github.com/CodexCoder21Organization/UrlProtocol/pull/1454 — OPEN DRAFT, head63ddc2e7675a2dadccb5b47c01924a462700dc74.
+- https://github.com/CodexCoder21Organization/UrlResolver/pull/2155 — OPEN DRAFT, heade1a892db5f82f14f5e9a13b83f46a4a5019b1553.
+Descriptions lead with the request/profile reason, link the upstream fix and merge commit, and end with the required Claude Code footer. Draft state reflects pending targeted validation. gh calls used5; no CI check polling.
+Fresh sparse checkouts contain full production inputs and exactly3 selected tests per consumer, byte-identical to the complete pushed head; test selection evidence JSON records their exact commits. They fetch/rebase main again before invoking the same pinned0.0.138 runner.
+Full-suite attempts use complete repositories and the required shared flock. The per-run ceiling remains40minutes; the overall85-minute task limit requires earlier stop. Allocated first phase until18:12UTC and second until18:28UTC, leaving time to record results, update PRs and clean up. These are outer execution budgets, not changes to any test timeout, iteration, payload, assertion, heap/GC or cache size limit. Report actual durations and XML outcomes; never call an unfinished suite green.
+
+## Progress 18:13 UTC
+- UrlProtocol first focused run reached compiler/bootstrap preparation, then ended124 at its10-minute outer bound without test XML. Focused cache contains compiled bootstrap runners and a compiled buildscript impl.jar. One final invocation uses that concrete warmed state with the same10-minute budget and same3 tests; no failed assertion is being retried.
+- UrlResolver main advanced to c499874e187047c7da999c2ecb433d6c6bc6a627 (one existing test changed upstream). Rebasing the complete PR branch gives d0336b14a858804c8693c32bac31d5612701bd7f. Whole-file normalization against new main passes3210 files with zero exceptions. PR branch force-with-lease push succeeded; focused checkout reset to that same exact commit and rebase reports up-to-date. Its targeted run is active. The first focused setup stopped on missing local git committer identity; this was a setup error, not a red test.
+- Wip alias update initially rejected stale lease information because that remote alias was not tracked locally; PR branch already safely checkpointed. Updating alias only with an explicit lease for its known previous e1a892db head, never an unconditional force push.
+- UrlProtocol full-suite command waited on the shared flock for10m58s, then stopped at18:12 by the overall task allocation. It never acquired the lock, never launched a suite and produced no XML. UrlResolver command is now waiting under its18:28 hard phase deadline; do not describe either wait as a completed full suite.
+- Five gh calls used. PR state reads request no CI checks. Both remain OPEN DRAFT at this snapshot.

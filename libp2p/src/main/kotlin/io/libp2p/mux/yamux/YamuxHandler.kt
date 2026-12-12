@@ -112,9 +112,9 @@ open class YamuxHandler(
             }
         }
 
-        fun dispose(cause: Throwable = ConnectionClosedException("Yamux connection closed with buffered data: $id")) {
+        fun dispose(cause: Throwable? = null) {
             sendBuffer.dispose()
-            pendingWrite?.fail(cause)
+            pendingWrite?.fail(cause ?: ConnectionClosedException("Yamux connection closed with buffered data: $id"))
             pendingWrite = null
         }
 
@@ -349,11 +349,12 @@ open class YamuxHandler(
             }
         }
 
-        fun onLocalClose(
-            cause: Throwable = ConnectionClosedException("Yamux stream was reset with buffered data: $id")
-        ) {
+        fun onLocalClose(cause: Throwable? = null) {
             // close stream immediately so not transferring buffered data
-            val terminalCause = resetCause ?: cause
+            // A drained child has no writer to receive a close cause.
+            val terminalCause = resetCause ?: cause ?: pendingWrite?.let {
+                ConnectionClosedException("Yamux stream was reset with buffered data: $id")
+            }
             resetCause = terminalCause
             dispose(terminalCause)
             if (resetSent) return

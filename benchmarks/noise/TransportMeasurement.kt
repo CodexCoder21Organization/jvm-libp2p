@@ -23,6 +23,8 @@ import jdk.jfr.Recording
 import java.nio.file.Path
 import java.lang.management.ManagementFactory
 import java.util.Locale
+import java.util.Arrays
+import kotlin.math.min
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
@@ -56,6 +58,7 @@ object TransportMeasurement {
                     val ack = CompletableFuture<Unit>()
                     stream.pushHandler(object : SimpleChannelInboundHandler<ByteBuf>() {
                         private var received = 0L
+                        private val scratch = ByteArray(payload.size)
                         override fun channelRead0(ctx: ChannelHandlerContext, msg: ByteBuf) {
                             try {
                                 if (stream.isInitiator) {
@@ -64,9 +67,11 @@ object TransportMeasurement {
                                 } else {
                                     deliveryFrames.incrementAndGet()
                                     while (msg.isReadable) {
-                                        val actual = msg.readByte()
-                                        check(actual == ((received * 31 + 7).toByte())) { "Wrong byte at $received" }
-                                        received++
+                                        val offset = (received % payload.size).toInt()
+                                        val count = min(msg.readableBytes(), payload.size - offset)
+                                        msg.readBytes(scratch, 0, count)
+                                        check(Arrays.equals(payload, offset, offset + count, scratch, 0, count)) { "Wrong bytes at $received" }
+                                        received += count
                                     }
                                     check(received <= bytes)
                                     if (received == bytes) stream.writeAndFlushWithFuture(Unpooled.wrappedBuffer(byteArrayOf(1)))
@@ -131,8 +136,8 @@ object TransportMeasurement {
             server.start().get(30, TimeUnit.SECONDS)
             client.start().get(30, TimeUnit.SECONDS)
             println("RUNTIME,${System.getProperty("java.runtime.version")},mode=$mode")
-            // Each sample follows a full warm transfer; the stream itself is unidirectional plus one final acknowledgement.
-            for (round in -1 until 5) {
+            // Five full warm transfers precede the measured samples; each stream has one final acknowledgement.
+            for (round in -5 until 5) {
                 val controller = client.newStream<Controller>(listOf(id), server.peerId, server.listenAddresses().first())
                     .controller.get(30, TimeUnit.SECONDS)
                 val encryptedBefore = snapshot(encryptedSizes.mapKeys { it.key.toString() })

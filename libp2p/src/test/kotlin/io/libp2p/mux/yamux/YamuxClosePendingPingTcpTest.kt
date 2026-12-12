@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertThrows
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
 import java.util.concurrent.CompletableFuture
@@ -26,17 +27,25 @@ class YamuxClosePendingPingTcpTest {
     @ValueSource(booleans = [true, false])
     fun `local and remote child closes preserve pending call failure`(local: Boolean) {
         val requestReceived = CompletableFuture<Stream>()
-        val binding = PingBinding(object : PingProtocol() {
-            override fun onStartResponder(stream: Stream): CompletableFuture<PingController> {
-                stream.pushHandler(object : ProtocolMessageHandler<ByteBuf> {
-                    override fun onMessage(stream: Stream, msg: ByteBuf) {
-                        // Receipt proves the call is in flight before either endpoint closes.
-                        requestReceived.complete(stream)
+        val binding =
+            PingBinding(
+                object : PingProtocol() {
+                    override fun onStartResponder(stream: Stream): CompletableFuture<PingController> {
+                        stream.pushHandler(
+                            object : ProtocolMessageHandler<ByteBuf> {
+                                override fun onMessage(
+                                    stream: Stream,
+                                    msg: ByteBuf
+                                ) {
+                                    // Receipt proves the call is in flight before either endpoint closes.
+                                    requestReceived.complete(stream)
+                                }
+                            }
+                        )
+                        return CompletableFuture.completedFuture(PingResponder())
                     }
-                })
-                return CompletableFuture.completedFuture(PingResponder())
-            }
-        })
+                }
+            )
         val createHost = {
             host {
                 transports { +::TcpTransport }
@@ -51,9 +60,12 @@ class YamuxClosePendingPingTcpTest {
         try {
             server.start().get(10, TimeUnit.SECONDS)
             client.start().get(10, TimeUnit.SECONDS)
-            val opened = client.newStream<PingController>(
-                listOf("/ipfs/ping/1.0.0"), server.peerId, server.listenAddresses().first()
-            )
+            val opened =
+                client.newStream<PingController>(
+                    listOf("/ipfs/ping/1.0.0"),
+                    server.peerId,
+                    server.listenAddresses().first()
+                )
             val controller = opened.controller.get(10, TimeUnit.SECONDS)
             val outgoing = opened.stream.get(10, TimeUnit.SECONDS)
             val call = controller.ping()
@@ -63,9 +75,11 @@ class YamuxClosePendingPingTcpTest {
             val failure = assertThrows(ExecutionException::class.java) { call.get(10, TimeUnit.SECONDS) }.cause
             assertInstanceOf(ConnectionClosedException::class.java, failure)
             assertEquals("Connection is closed", failure!!.message)
+            assertTrue(failure.stackTrace.isNotEmpty(), "A failed pending Ping must retain stack diagnostics")
             val closedCall = assertThrows(ExecutionException::class.java) { controller.ping().get(10, TimeUnit.SECONDS) }.cause
             assertInstanceOf(ConnectionClosedException::class.java, closedCall)
             assertEquals("Connection is closed", closedCall!!.message)
+            assertTrue(closedCall.stackTrace.isNotEmpty(), "A failed closed-controller call must retain stack diagnostics")
             outgoing.closeFuture().get(10, TimeUnit.SECONDS)
             incoming.closeFuture().get(10, TimeUnit.SECONDS)
             assertFalse(outgoing.connection.closeFuture().isDone)

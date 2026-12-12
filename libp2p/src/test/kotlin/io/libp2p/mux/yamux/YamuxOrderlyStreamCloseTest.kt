@@ -82,10 +82,12 @@ class YamuxOrderlyStreamCloseTest {
         val servers = List(4) { createHost() }
         val client = createHost()
         for (node in servers + client) {
-            node.addConnectionHandler(ConnectionHandler { connection ->
-                // Keep tiny request/reply frames independent of TCP coalescing timers.
-                (connection as ConnectionOverNetty).nettyChannel.config().setOption(ChannelOption.TCP_NODELAY, true)
-            })
+            node.addConnectionHandler(
+                ConnectionHandler { connection ->
+                    // Keep tiny request/reply frames independent of TCP coalescing timers.
+                    (connection as ConnectionOverNetty).nettyChannel.config().setOption(ChannelOption.TCP_NODELAY, true)
+                }
+            )
         }
         // Leave half of the default ACK backlog for peer/control stream setup.
         val concurrency = DEFAULT_ACK_BACKLOG_LIMIT / 2

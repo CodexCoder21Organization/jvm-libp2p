@@ -59,3 +59,18 @@ Observed: in-process build session ended143 before its 20-minute outer deadline,
 - Separate adversarial diff pass: no test behavior, constraint, limit, payload or assertion was changed; exact runtime guard strength is retained. Frozen doNotUpgrade fixtures and transport32 variant remain unchanged. Corrected inaccurate README prose in own commits63ddc2e (UrlProtocol) ande1a892db (UrlResolver); these commits have required attribution trailers.
 - Consumer README overview/build/runtime-dependency sections read; no claim to a full manual read of their combined10289 lines. Source release README and all three required guidance documents were read in full.
 - Both pinned runner --help preparations completed exit0, no tests run by --help. Targeted XML remains pending publication.
+
+## Publication milestone 17:32 UTC
+- Runner artifact built by https://github.com/CodexCoder21Organization/jvm-libp2p/actions/runs/49003934319 downloaded successfully. source-commit.txt equals5cccc7a3ec01939e4e96759a0542bc24d22e685e. POM coordinates exactly community.kotlin.libp2p:jvm-libp2p:1.3.0-codexcoder21-snapshot-58, with27 dependencies.
+- Main JAR SHA2565bd636d2c7c97056fa8893016726d5f0a4418214b9d43495c65753d06b4d5b1f.
+- javap confirms YamuxHandler$YamuxStreamHandler.dispose reads pendingWrite and jumps over ConnectionClosedException construction when null (ifnull47, new21); onLocalClose also checks pendingWrite first (ifnull46, new27). This is the requested new-code-path alternative to comparison with a local build that did not finish.
+- Re-probed snapshot58 POM immediately before upload:404. Staged exactly main.jar and POM, excluding source record and Gradle module metadata, per FORK.md step4; using documented publisher0.0.6 HTTP method. Explicit task already authorizes this publish.
+- Download friction: urllib carried the GitHub authorization header into the redirected storage request, causing HTTP401. Fetching the302 location without that header succeeds. No credential values or temporary storage URL printed. Durable improvement: use origin-scoped authorization on artifact redirects.
+
+## PUBLISHED AND VERIFIED 17:33 UTC
+Published community.kotlin.libp2p:jvm-libp2p:1.3.0-codexcoder21-snapshot-58 by FORK.md step4 CLI0.0.6; process exit0.
+Downloaded public .jar and .pom each return HTTP200 and are byte-identical to the exact-source runner artifacts. JAR SHA2565bd636d2c7c97056fa8893016726d5f0a4418214b9d43495c65753d06b4d5b1f; POM SHA256a84495ee97084c6771988ec8259f894e9058d8a64edca51b706900bb14c14583. All7 YamuxHandler-related class byte arrays match. Main YamuxHandler.class SHA25667339ed35ab4942ef40f4434cb6e0724d8009e0f482508961a9f09969f60cd7a; changed YamuxStreamHandler class SHA25624aced3739d98ca6bf9df74a8ff192fa38f136502a58b218fb81cd960ba6a366. Bytecode independently demonstrates the new conditional construction path.
+Temporary remote wip/gha-pb114b branch deletion succeeded. Workflow source is preserved only as release evidence in out/PB114b-temporary-publication-workflow.yml. No producer source/test/JVM setting modified; no merge/enqueue/deploy.
+Public files:
+https://kotlin.directory/community/kotlin/libp2p/jvm-libp2p/1.3.0-codexcoder21-snapshot-58/jvm-libp2p-1.3.0-codexcoder21-snapshot-58.jar
+https://kotlin.directory/community/kotlin/libp2p/jvm-libp2p/1.3.0-codexcoder21-snapshot-58/jvm-libp2p-1.3.0-codexcoder21-snapshot-58.pom

@@ -20,10 +20,15 @@ import io.netty.buffer.Unpooled
 import io.netty.channel.ChannelHandlerContext
 import io.netty.channel.ChannelInboundHandlerAdapter
 import io.netty.channel.ChannelOption
+import org.apache.logging.log4j.LogManager
+import org.apache.logging.log4j.core.LogEvent
+import org.apache.logging.log4j.core.Logger
+import org.apache.logging.log4j.core.appender.AbstractAppender
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertNotSame
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -92,7 +97,21 @@ class YamuxResetPendingOperationsTcpTest {
         val server = createHost()
         val client = createHost()
         val payload = Unpooled.buffer(INITIAL_WINDOW_SIZE + 1).writeZero(INITIAL_WINDOW_SIZE + 1)
+        val transportError = CompletableFuture<Triple<Throwable, String?, List<StackTraceElement>>>()
+        val reportedError = CompletableFuture<Triple<Throwable, String?, List<StackTraceElement>>>()
+        val logger = LogManager.getRootLogger() as Logger
+        val appender = object : AbstractAppender("yamux-reset-${java.util.UUID.randomUUID()}", null, null, false, null) {
+            override fun append(event: LogEvent) {
+                val cause = event.thrown ?: return
+                if (cause === transportError.getNow(null)?.first) {
+                    // Snapshot at reporting time: a later change to Throwable must not alter the evidence.
+                    reportedError.complete(Triple(cause, cause.message, cause.stackTrace.toList()))
+                }
+            }
+        }
         try {
+            appender.start()
+            logger.addAppender(appender)
             server.start().get(10, TimeUnit.SECONDS)
             client.start().get(10, TimeUnit.SECONDS)
             val outgoing =
@@ -101,7 +120,6 @@ class YamuxResetPendingOperationsTcpTest {
             val incoming = received.get(10, TimeUnit.SECONDS)
             val parent = outgoing.connection as ConnectionOverNetty
             val remoteParent = incoming.connection as ConnectionOverNetty
-            val transportError = CompletableFuture<Throwable>()
             parent.nettyChannel.pipeline().addFirst(
                 object : ChannelInboundHandlerAdapter() {
                     @Deprecated("Deprecated in Java")
@@ -109,7 +127,7 @@ class YamuxResetPendingOperationsTcpTest {
                         ctx: ChannelHandlerContext,
                         cause: Throwable
                     ) {
-                        transportError.complete(cause)
+                        transportError.complete(Triple(cause, cause.message, cause.stackTrace.toList()))
                         ctx.fireExceptionCaught(cause)
                     }
                 }
@@ -127,7 +145,17 @@ class YamuxResetPendingOperationsTcpTest {
 
             assertTrue(remoteParent.nettyChannel.config().setOption(ChannelOption.SO_LINGER, 0))
             remoteParent.close().get(10, TimeUnit.SECONDS)
-            assertInstanceOf(IOException::class.java, transportError.get(10, TimeUnit.SECONDS))
+            val original = transportError.get(10, TimeUnit.SECONDS)
+            assertInstanceOf(IOException::class.java, original.first)
+            assertFalse(original.second.isNullOrBlank(), "The real socket reset must supply a diagnostic message")
+            assertTrue(original.third.isNotEmpty(), "The real socket reset must supply a diagnostic stack")
+            parent.closeFuture().get(10, TimeUnit.SECONDS)
+            parent.nettyChannel.eventLoop().submit {}.get(10, TimeUnit.SECONDS)
+            assertTrue(reportedError.isDone, "The original transport failure must be reported")
+            val reported = reportedError.getNow(null)
+            assertSame(original.first, reported.first, "The original transport failure must be reported")
+            assertEquals(original.second, reported.second, "Reporting must preserve the complete transport message")
+            assertEquals(original.third, reported.third, "Reporting must preserve the complete transport stack")
             val writeFailure = assertThrows(ExecutionException::class.java) { write.get(10, TimeUnit.SECONDS) }.cause
             assertInstanceOf(ClosedChannelException::class.java, writeFailure)
             assertEquals(null, writeFailure!!.message)
@@ -166,6 +194,8 @@ class YamuxResetPendingOperationsTcpTest {
                 try {
                     server.stop().get(10, TimeUnit.SECONDS)
                 } finally {
+                    logger.removeAppender(appender)
+                    appender.stop()
                     if (payload.refCnt() > 0) payload.release()
                 }
             }

@@ -8,7 +8,7 @@ import io.libp2p.core.dsl.host
 import io.libp2p.core.multistream.StrictProtocolBinding
 import io.libp2p.core.mux.StreamMuxerProtocol
 import io.libp2p.protocol.ProtocolMessageHandler
-import io.libp2p.security.noise.NoiseXXSecureChannel
+import io.libp2p.security.plaintext.PlaintextInsecureChannel
 import io.libp2p.transport.implementation.ConnectionOverNetty
 import io.libp2p.transport.tcp.TcpTransport
 import io.netty.buffer.ByteBuf
@@ -72,7 +72,8 @@ class YamuxOrderlyStreamCloseTest {
         val createHost = {
             host {
                 transports { +::TcpTransport }
-                secureChannels { add(::NoiseXXSecureChannel) }
+                // Use a real plaintext binding to focus this workload on Yamux stream handling.
+                secureChannels { add(::PlaintextInsecureChannel) }
                 muxers { +StreamMuxerProtocol.getYamux() }
                 network { listen("/ip4/127.0.0.1/tcp/0") }
                 protocols { +binding }

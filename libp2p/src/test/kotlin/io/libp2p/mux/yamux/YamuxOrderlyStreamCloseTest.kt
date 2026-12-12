@@ -78,9 +78,9 @@ class YamuxOrderlyStreamCloseTest {
                 protocols { +binding }
             }
         }
-        val server = createHost()
+        val servers = List(4) { createHost() }
         val client = createHost()
-        for (node in listOf(server, client)) {
+        for (node in servers + client) {
             node.addConnectionHandler(ConnectionHandler { connection ->
                 // Keep tiny request/reply frames independent of TCP coalescing timers.
                 (connection as ConnectionOverNetty).nettyChannel.config().setOption(ChannelOption.TCP_NODELAY, true)
@@ -90,14 +90,16 @@ class YamuxOrderlyStreamCloseTest {
         val concurrency = DEFAULT_ACK_BACKLOG_LIMIT / 2
         val workers = Executors.newFixedThreadPool(concurrency)
         try {
-            server.start().get(10, TimeUnit.SECONDS)
-            client.start().get(10, TimeUnit.SECONDS)
-            val parent = client.network.connect(server.peerId, server.listenAddresses().first())
+            CompletableFuture.allOf(*(servers + client).map { it.start() }.toTypedArray())
                 .get(10, TimeUnit.SECONDS)
+            val parents = servers.map { server ->
+                client.network.connect(server.peerId, server.listenAddresses().first()).get(10, TimeUnit.SECONDS)
+            }
             val cpu = ManagementFactory.getOperatingSystemMXBean() as com.sun.management.OperatingSystemMXBean
             val before = cpu.processCpuTime
             val jobs = (0 until concurrency).map { worker ->
                 workers.submit {
+                    val parent = parents[worker % parents.size]
                     // Each worker reuses its child slot only after both close callbacks finish.
                     for (index in worker until iterations step concurrency) {
                         val endpoint = client.newStream<Endpoint>(listOf(protocol), parent)
@@ -118,7 +120,9 @@ class YamuxOrderlyStreamCloseTest {
                 it.stream.closeFuture().get(10, TimeUnit.SECONDS)
             }
             val elapsed = cpu.processCpuTime - before
-            assertFalse(parent.closeFuture().isDone, "Child closure must preserve the shared connection")
+            parents.forEach { parent ->
+                assertFalse(parent.closeFuture().isDone, "Child closure must preserve the shared connection")
+            }
             assertTrue(failures.isEmpty(), "Routine closes must not surface errors: $failures")
             return elapsed
         } finally {
@@ -129,7 +133,7 @@ class YamuxOrderlyStreamCloseTest {
                 try {
                     client.stop().get(10, TimeUnit.SECONDS)
                 } finally {
-                    server.stop().get(10, TimeUnit.SECONDS)
+                    CompletableFuture.allOf(*servers.map { it.stop() }.toTypedArray()).get(10, TimeUnit.SECONDS)
                 }
             }
         }

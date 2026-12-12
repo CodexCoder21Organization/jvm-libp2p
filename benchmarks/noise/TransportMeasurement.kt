@@ -20,6 +20,7 @@ import io.netty.channel.ChannelPromise
 import io.netty.channel.SimpleChannelInboundHandler
 import java.lang.management.ManagementFactory
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicLong
@@ -38,6 +39,11 @@ object TransportMeasurement {
         val cipherBytes = AtomicLong()
         val smallFrames = AtomicLong()
         val deliveryFrames = AtomicLong()
+        val encryptedSizes = ConcurrentHashMap<Int, AtomicLong>()
+        val encodedSizes = ConcurrentHashMap<String, AtomicLong>()
+        fun snapshot(map: Map<String, AtomicLong>) = map.mapValues { it.value.get() }
+        fun delta(map: Map<String, AtomicLong>, before: Map<String, Long>) =
+            map.mapValues { (k, v) -> v.get() - (before[k] ?: 0L) }.filterValues { it != 0L }.toSortedMap()
         val binding = object : StrictProtocolBinding<Controller>(
             id,
             object : P2PChannelHandler<Controller> {
@@ -97,10 +103,17 @@ object TransportMeasurement {
                 channel.pipeline().addBefore("NoiseXXCodec", "count-cipher-frames", object : ChannelDuplexHandler() {
                     override fun write(ctx: ChannelHandlerContext, msg: Any, promise: ChannelPromise) {
                         if (msg is ByteBuf) {
+                            encryptedSizes.computeIfAbsent(msg.readableBytes()) { AtomicLong() }.incrementAndGet()
                             cipherFrames.incrementAndGet()
                             cipherBytes.addAndGet(msg.readableBytes().toLong())
                             if (msg.readableBytes() < 256) smallFrames.incrementAndGet()
                         }
+                        ctx.write(msg, promise)
+                    }
+                })
+                channel.pipeline().addAfter("NoisePacketSplitter", "count-yamux-buffer", object : ChannelDuplexHandler() {
+                    override fun write(ctx: ChannelHandlerContext, msg: Any, promise: ChannelPromise) {
+                        if (msg is ByteBuf) encodedSizes.computeIfAbsent("${msg.readableBytes()}/${msg.capacity()}") { AtomicLong() }.incrementAndGet()
                         ctx.write(msg, promise)
                     }
                 })
@@ -118,6 +131,8 @@ object TransportMeasurement {
             for (round in -1 until 5) {
                 val controller = client.newStream<Controller>(listOf(id), server.peerId, server.listenAddresses().first())
                     .controller.get(30, TimeUnit.SECONDS)
+                val encryptedBefore = snapshot(encryptedSizes.mapKeys { it.key.toString() })
+                val encodedBefore = snapshot(encodedSizes)
                 val framesBefore = cipherFrames.get()
                 val bytesBefore = cipherBytes.get()
                 val smallBefore = smallFrames.get()
@@ -139,6 +154,8 @@ object TransportMeasurement {
                     allocation.toDouble() / (bytes / 1e6), elapsed / 1e6,
                     cipherFrames.get() - framesBefore, cipherBytes.get() - bytesBefore,
                     smallFrames.get() - smallBefore, deliveryFrames.get() - deliveriesBefore)
+                if (round >= 0) println("FRAME_SIZES,$round,encrypted=" + delta(encryptedSizes.mapKeys { it.key.toString() }, encryptedBefore) +
+                    ",yamux_readable_capacity=" + delta(encodedSizes, encodedBefore))
                 controller.stream.close().get(30, TimeUnit.SECONDS)
             }
         } catch (cause: Throwable) {

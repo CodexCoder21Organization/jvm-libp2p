@@ -2,9 +2,9 @@
 Started 2026-12-12 17:10 UTC; hard deadline 18:35 UTC.
 
 ## Plan
-- [in progress] Read required guidance, previous evidence, fork build/publish method; diagnose compiler build.
-- [ ] Build exact 5cccc7a3, probe next unused version, publish and verify POM/JAR/class bytes.
-- [ ] Rebase prepared UrlProtocol and UrlResolver branches, verify pins, run 3–6 stream/RPC tests per consumer and record XML attempts.
+- [x] Read required guidance, previous evidence, fork build/publish method; diagnose compiler build.
+- [x] Build exact 5cccc7a3, probe next unused version, publish and verify POM/JAR/class bytes.
+- [in progress] Rebase prepared UrlProtocol and UrlResolver branches, verify pins, run 3–6 stream/RPC tests per consumer and record XML attempts.
 - [ ] Push checkpoints and final branches; full-suite runs under shared flock (40-minute bounds), open two PRs, preserve evidence and stop owned processes.
 
 ## Reading and decisions
@@ -74,3 +74,12 @@ Temporary remote wip/gha-pb114b branch deletion succeeded. Workflow source is pr
 Public files:
 https://kotlin.directory/community/kotlin/libp2p/jvm-libp2p/1.3.0-codexcoder21-snapshot-58/jvm-libp2p-1.3.0-codexcoder21-snapshot-58.jar
 https://kotlin.directory/community/kotlin/libp2p/jvm-libp2p/1.3.0-codexcoder21-snapshot-58/jvm-libp2p-1.3.0-codexcoder21-snapshot-58.pom
+
+## Target startup diagnosis 17:42 UTC
+- Initial targeted commands spent several minutes after the local/remote race notice without XML or test execution. A20-second JFR CPU recording (not a thread/heap dump) sampled SharedCacheRootKt.sharedCacheBytes/measureSharedCache/prepareSharedCacheAdmission and filesystem directory walking. No completed network read events were captured.
+- Changing test behavior, resource budgets or production code is unnecessary for this run: runner --help documents --shared-cache-root as a bounded cache root retaining the default10GiB global/4GiB per-repository budgets. Restart both targeted commands with a fresh task-specific bounded root; no --cache-location (which would remove budgets), no size flag, no heap/GC change.
+- Interrupted the exact owned timeout trees1914591/1914584. Initial startup attempts produced no test XML; zero red/green test attempts, not a claimed test failure. This is a measured harness-startup change, not a blind retry of a failing test.
+- Ecosystem friction recorded here because report-challenge CLI would enqueue/merge contrary to the brief: shared-cache admission recursively scans cache history before starting selected tests. Durable owner-side improvement should maintain bounded cache accounting incrementally rather than recounting all stored files at each admission.
+
+## Progress 17:45 UTC
+Fresh bounded-root target runs are progressing: task cache has9351 small files/15.7MB, recent buildscript metadata updates within2seconds, and both Java processes use CPU while preparing scripts. No XML yet, and no test assertion failure reported. Earlier remote-side connection-close notices are infrastructure notices from the build race, not consumer test failures. Default local/remote mode remains unchanged.
